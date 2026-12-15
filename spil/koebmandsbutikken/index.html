@@ -1,0 +1,105 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="game:title" content="Købmandsbutikken"><meta name="game:grades" content="0,1,2,3,4"><meta name="game:subject" content="Matematik"><meta name="game:description" content="Køb ind, betal og giv penge tilbage alene eller sammen."><title>Købmandsbutikken</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(10px,2vw,28px);max-width:1180px;background:radial-gradient(ellipse at top left,#ffedc5,transparent 58%),linear-gradient(140deg,#fffaf2 55%,#ffdcc9);min-height:100vh;color:#302837;font:600 17px 'Trebuchet MS',system-ui,sans-serif}
+header,nav,.row,.wrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-1.6px;margin:0}button,input,select{font:inherit;color:inherit;background:white;border:2px solid #ecdecd;padding:11px 14px;border-radius:15px;min-height:45px}button,select{cursor:pointer}button:hover{border-color:#e68154}button:active{transform:translateY(2px)}:focus-visible{outline:3px solid #2481b7;outline-offset:3px}nav{margin:19px 0}nav button{flex:auto;font-size:16px;padding:11px}button[aria-pressed=true],.red{background:#ce402e;color:white;border-color:#ce402e}main{border:1px solid #ead8c7;border-radius:30px;background:#fffefa;overflow:hidden;text-align:center;box-shadow:0 12px 40px #55220c14}main:before{content:'';display:block;height:24px;background:repeating-linear-gradient(90deg,#eb5945 0 42px,#ffe9cd 42px 84px);mask:radial-gradient(22px 24px at 50% 0,#000 98%,transparent) 0 0/42px 100%}
+h2{font-size:clamp(22px,3vw,31px);margin:8px 0}p{color:#755d53;margin:6px;line-height:1.45}#badge{display:inline-block;margin-top:12px;background:#dcf6e8;color:#146447;padding:6px 15px;border-radius:25px;font-size:15px}.wrap{align-items:stretch;padding:16px;gap:16px}.wrap>div{flex:1 1 350px;border-radius:23px;background:#fff4df;padding:16px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px}.wrap>div+div{background:#e9f6f1}.row{justify-content:center}h3{margin:0;font-size:18px}.item{display:grid;place-items:center;gap:6px;min-width:105px;background:#fffefa;padding:12px;border:2px solid #f1dfc5;border-radius:18px;box-shadow:0 4px #ead4b5}.pic{font-size:clamp(46px,6vw,78px);line-height:1.2;filter:drop-shadow(0 4px 2px #6d441420)}.price{background:#ffdf88;padding:5px 10px;border-radius:8px}.cash{display:inline-grid;place-items:center;position:relative;width:65px;height:65px;border-radius:50%;border:3px double #956915;background:linear-gradient(135deg,#fff2b6,#efb849);color:#553809;box-shadow:0 3px #ab762a;font-size:21px;padding:4px;line-height:1}.cash small{font-size:12px}.silver{background:linear-gradient(135deg,white,#becad4);color:#354555;border-color:#84929e;box-shadow:0 3px #85949e}.bronze{background:#efb18a;border-color:#b6663e;box-shadow:0 3px #aa6241}.note{width:93px;height:55px;border-radius:7px;background:var(--paper);border:4px double #34465477;box-shadow:0 3px #24314344;color:#253541}.drop{padding:10px;border:2px dashed #85afa1;min-height:98px;border-radius:16px;color:#37685b;background:#ffffff88}.display{font:700 clamp(24px,3vw,34px) monospace;background:#153e39;color:#ccffe1;padding:13px;border-radius:13px;overflow-wrap:anywhere}input{width:130px;text-align:center;font-size:22px}#msg{min-height:25px;color:#964526;margin:0 12px 10px}#actions{margin-bottom:17px}.ok{background:#166a52;color:white;border-color:#166a52}.drag{position:fixed;pointer-events:none;z-index:5;opacity:.85;transform:translate(-50%,-50%)}[data-pick]{touch-action:none;user-select:none;cursor:grab}del{color:#975145}label input{display:block;width:100px;margin:auto;font-size:17px}small{font-size:14px}button:disabled{opacity:.7;cursor:default}
+@media(max-width:770px){body{font-size:15px}nav{gap:4px;margin:10px 0}nav button,button,select{padding:7px;font-size:14px;min-height:40px}.wrap{padding:9px;gap:8px}.wrap>div{padding:10px;gap:9px}.pic{font-size:38px}.item{min-width:79px;padding:7px;gap:3px}.cash{width:53px;height:53px;font-size:17px}.note{width:74px;height:45px}.row{gap:7px}.drop{min-height:67px}main:before{height:13px}h2{margin:4px}.price{padding:4px}#badge{margin-top:5px}}
+</style>
+<style>
+body{color:#263f39;background:radial-gradient(#93b39b45 1px,transparent 1.5px) 0 0/19px 19px,linear-gradient(#e0f1df,#fff2d6);font-family:'Trebuchet MS',system-ui,sans-serif}
+header{padding:0 6px}h1{font-family:Georgia,serif;letter-spacing:-1px;display:flex;align-items:center;gap:12px;color:#164e40}h1:before{content:'🍎';font:30px system-ui;background:#fff9dc;border:3px solid #28755c;outline:2px solid #fff9dc;border-radius:50%;padding:3px 7px;transform:rotate(-10deg)}
+nav{gap:5px;margin:15px 0}nav button,select{border:1px solid #c0d0b8;background:#fffdf4;box-shadow:0 2px #a5bba4}nav button[aria-pressed=true]{background:#17604e;border-color:#17604e;box-shadow:0 3px #103d33}
+main{border:3px solid #b67842;background:#fffaf0;box-shadow:0 6px #96552c,0 16px 30px #6b411f25;border-radius:20px}
+main:before{height:44px;background:linear-gradient(#ffffff35,transparent 44%,#76360e1a 46%,#fff2 53%,transparent),repeating-linear-gradient(90deg,#dc4734 0 4.16667%,#ffedcb 4.16667% 8.33333%);mask:linear-gradient(black,black) top/100% 52% no-repeat,radial-gradient(ellipse 50% 50% at 50% 50%,black 99%,transparent 100%) 0 0/4.16667% 100%;filter:drop-shadow(0 3px #ae7148)}
+#badge{background:#ffedbb;color:#795023}h2{margin:5px 0}#help{color:#605443}
+.wrap{padding:13px 18px 17px;gap:18px}
+#left,#right{border:2px solid #bc804d;border-radius:16px;box-shadow:0 4px #a86436,inset 0 3px 10px #6f401b16;justify-content:flex-start;align-items:stretch;padding:13px 15px 16px;gap:14px}
+#left{background:repeating-linear-gradient(90deg,#fff1ce 0 37px,#f6dfb4 38px,#fff6e2 40px)}
+#right{background:linear-gradient(90deg,#c7845111,#fff5,#c7845111),repeating-linear-gradient(#edbf86 0 4px,#efc58d 5px 10px,#ebbd83 11px 12px)}
+#left:before,#right:before{content:attr(data-sign);font-size:13px;font-weight:800;letter-spacing:2px;background:#215247;color:#fff4d5;padding:6px 20px;align-self:center;border:2px solid #fcdfac;border-radius:8px;box-shadow:0 0 0 2px #91552b,0 3px 4px #8e572a66}
+#left>.row:first-child{margin:auto 0;gap:17px 10px;align-items:stretch}
+.item{border:1px solid #e8c691;border-bottom:6px solid #dc9956;box-shadow:0 4px #955631,0 7px 6px #93451928;border-radius:11px;background:linear-gradient(#fffefa,#fff9e8);padding:10px 8px;min-width:clamp(94px,10vw,128px)}
+button.item:hover{background:#fff5be;transform:translateY(-2px);border-color:#b97441}
+.pic{font-size:clamp(42px,5vw,68px)}.price{background:#fff0af;border:1px dashed #c58230;border-radius:6px;color:#643814;font-weight:800}
+#right>.row:first-child{margin-top:auto}#right>:last-child{margin-bottom:auto}
+#tray{background:#ecf8eb;border:3px dashed #558979;box-shadow:0 0 0 5px #ecf8eb,inset 0 0 14px #15504510;margin:6px;min-height:110px}
+.display{border:4px solid #35443b;box-shadow:0 3px #23312c,inset 0 3px 5px #0004;background:#153730;color:#bcffcd}
+#actions{padding:13px;margin:0;background:repeating-linear-gradient(45deg,#d94a3010 0 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,#d94a3010 0 10px,transparent 10px 20px),#fff6dd;border-top:3px solid #da9956}
+#actions button{min-width:120px;box-shadow:0 3px #a56843}#msg:empty{display:none}#msg{padding:6px}
+@media(max-width:770px){h1:before{font-size:20px}header{justify-content:center}h1{font-size:24px}nav{margin:10px 0}nav button{padding:6px}main:before{height:23px}.wrap{padding:7px 8px 13px;gap:12px}#left,#right{padding:10px 6px;gap:8px}#left:before,#right:before{font-size:11px;padding:3px 8px}.item{min-width:78px;padding:5px 3px}.pic{font-size:35px}#tray{min-height:65px}#left>.row:first-child{gap:11px 5px}#actions{padding:8px}}
+</style>
+<header><h1>Købmandsbutikken</h1><select id="level" aria-label="Niveau"><option>1 · Op til 10 kr.</option><option selected>2 · Op til 20 kr.</option><option>3 · Op til 50 kr.</option><option>4 · Op til 100 kr.</option><option>5 · Op til 500 kr.</option><option>6 · Kroner og øre</option></select></header>
+<nav id="tabs"></nav><main><span id="badge"></span><h2 id="title"></h2><p id="help"></p><div class="wrap"><div id="left"></div><div id="right"></div></div><div role="status" id="msg"></div><div class="row" id="actions"></div></main>
+<script>
+const $=id=>document.getElementById(id), modes=['Tæl penge','Betal','Køb ind','Giv tilbage','Har du råd?','Tilbud','To spillere','Fri butik'],stock=['🍎 Æble','🍌 Banan','🥕 Gulerod','🍞 Brød','🥛 Mælk','🧀 Ost','🍓 Jordbær','🍐 Pære','🍉 Melon','🥚 Æg','🥨 Kringle','🥦 Broccoli','🍯 Honning','🍇 Druer','🍪 Kiks','🥐 Croissant'],rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)],sum=a=>a.reduce((s,n)=>s+n,0),money=n=>n.toLocaleString('da-DK',{minimumFractionDigits:n%1?2:0})+' kr.',row=x=>'<div class="row">'+x+'</div>',display=n=>'<div class="display">'+money(n)+'</div>',parse=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s.trim())?Number(s.replace(',','.')):NaN;
+let mode=1,score=0,level,max,unit,coins,items,prices,goal,total,paid,basket,phase,turn=0,done,shown,previous=[],freePrices=[3,6,9],budget;
+$('tabs').innerHTML=modes.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('');
+function start(i){mode=i;score=turn=0;previous=[];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fresh()}
+function fresh(){
+ level=$('level').selectedIndex;max=[10,20,50,100,500,500][level];unit=level===5?.5:1;coins=[.5,1,2,5,10,20,50,100,200,500].filter(n=>n>=unit&&n<=max);
+ done=false;phase=0;basket=[];items=[];while(items.length<3){let x=pick(stock);if(!items.includes(x))items.push(x)}
+ for(let k=0;k<50;k++){
+ total=rand(3,max-(mode===3||mode===6?1:0))-(level===5?.5:0);
+ let a=rand(1,Math.floor(total)-2),b=rand(1,Math.floor(total)-a-1);
+ prices=level<2?[a,total-a]:[a,b,total-a-b];if(mode===1||mode===5)prices=[total];
+ paid=pick(coins.filter(x=>x>total))||max;goal=total;
+ if(mode===0){shown=[];let rest=total;while(rest>0){let possible=coins.filter(n=>n<=rest);let n=shown.length<2&&possible.length>1?possible.at(-2):possible.at(-1);shown.push(n);rest-=n}if(shown.length>10)continue}
+ if(mode===3)goal=paid-total;
+ if(mode===4){
+  const count=[3,4,4,5,6,6][level], parts=level<2?2:level<4?rand(2,3):rand(3,4);
+  while(items.length<count){let x=pick(stock);if(!items.includes(x))items.push(x)}
+  budget=goal=rand(Math.ceil(max*.55),max);
+  let pool=Array.from({length:budget/unit-1},(_,i)=>(i+1)*unit);
+  do{
+   prices=[];let rest=budget;
+   for(let j=parts;j>1;j--){let x=rand(1,Math.floor(rest/unit)-j+1)*unit;prices.push(x);rest-=x}
+   prices.push(rest)
+  }while(new Set(prices).size!==parts||(level===5&&prices.every(Number.isInteger)));
+  if(parts===2)prices.push(pick(pool.filter(x=>x<Math.max(...prices)&&!prices.includes(x))));
+  while(prices.length<count){let x=pick(pool);if(!prices.includes(x))prices.push(x)}
+  for(let i=count-1;i>0;i--){let j=rand(0,i);[prices[i],prices[j]]=[prices[j],prices[i]]}
+ }
+ if(mode===5){let sale=rand(1,Math.floor(total)-1);goal=total-sale;prices=[sale]}
+ if(!previous.includes(goal))break
+ }
+ if(mode===7)prices=freePrices.slice();previous=[goal,...previous].slice(0,3);render()
+}
+function cash(n,action='',index=n){let tag=action?'button':'span';return '<'+tag+' class="cash '+(n<1?'bronze':n<10?'silver':n>=50?'note':'')+'" style="--paper:'+({50:'#e8d1ff',100:'#b2dfff',200:'#c8efc4',500:'#ffcac3'}[n]||'white')+'" '+(action?'aria-label="'+(action==='add'?'Vælg ':'Fjern ')+money(n)+'" onclick="'+action+'('+index+')" '+(action==='add'?'data-pick="'+n+'"':''):'')+'>'+(n===.5?50:n)+'<small>'+(n===.5?'øre':'kr.')+'</small></'+tag+'>'}
+function item(i,action=false,edit=false){let [pic,name]=items[i].split(' '),tag=action?'button':'div';return '<'+tag+' class="item" '+(action?'data-pick="'+i+'" onclick="add('+i+')"':'')+'><span class="pic">'+pic+'</span>'+name+(edit?'<label><input aria-label="Pris for '+name+'" inputmode="decimal" value="'+freePrices[i].toString().replace('.',',')+'" id="p'+i+'"> kr.</label>':(mode===5?'<del>'+money(total)+'</del>':'')+'<span class="price">'+money(prices[i])+'</span>')+'</'+tag+'>'}
+function add(n){if(done)return;if((mode===4||mode===7)&&!phase&&basket.includes(n))return;basket.push(n);tray()}
+function removeOne(n){if(!done){basket.splice(n,1);tray()}}
+function tray(){let goods=(mode===4||mode===7)&&!phase;$('msg').textContent='';$('tray').innerHTML=basket.length?basket.map((n,i)=>goods?'<button onclick="removeOne('+i+')">'+items[n]+(mode===4?' · '+money(prices[n]):'')+' ×</button>':cash(n,'removeOne',i)).join(''):goods?'Læg varer her':'Læg penge her';if($('amount'))$('amount').innerHTML=display(sum(basket))}
+function render(){
+ $('left').dataset.sign=['PENGEKASSEN','PÅ HYLDEN','DINE VARER','DINE VARER','PÅ HYLDEN','UGENS TILBUD','DINE VARER','PÅ HYLDEN'][mode];
+ $('right').dataset.sign=[0,2,5].includes(mode)?'VED KASSEN':(mode===4||mode===7&&!phase)?'INDKØB':'KASSEDISKEN';
+ let free=mode===7,duo=mode===6,goods=(mode===4||free)&&!phase,numeric=[0,2,5].includes(mode),change=mode===3||duo&&phase;
+ $('msg').textContent='';$('badge').textContent=free?'Lærertavle':duo?'Spiller '+(1+(turn+phase)%2)+' · '+(phase?'Købmand':'Kunde'):'★ '+score+' rigtige';
+ $('title').textContent=['Hvor mange penge er der?','Betal præcis '+money(total),'Hvad koster varerne i alt?','Hvad skal kunden have tilbage?','Køb ind for højst '+money(budget||0),'Hvor meget sparer du?',phase?'Giv kunden penge tilbage':'Køb varer for '+money(total),phase?'Betal '+money(total):'Lav dit eget indkøb'][mode];
+ $('help').textContent=goods?(free?'Ret priserne, og vælg de varer, du vil købe.':'Vælg mindst to forskellige varer. Du må gerne have penge tilovers.') : numeric?['Tæl mønter og sedler sammen.','', 'Læg priserne sammen.','','','Træk tilbudsprisen fra den gamle pris.'][mode]:duo&&!phase?'Betal med mere end prisen, så købmanden skal give tilbage.':'Tryk eller træk. Tryk på pengene igen for at fjerne dem.';
+ $('left').innerHTML=mode===0?row(shown.map(x=>cash(x)).join('')):row(prices.map((_,i)=>item(i,goods,free&&!phase)).join(''))+(change?'<h3>Pris i alt '+money(total)+'</h3>'+display(paid)+'Kunden betalte':mode===4?'<h3>Dit samlede budget</h3>'+display(budget):'');
+ $('right').innerHTML=numeric?'<h3>Dit svar</h3>'+row('<input id="answer" aria-label="Svar i kroner" inputmode="decimal" autocomplete="off" placeholder="?"> kr.'): (goods?'<h3>🛒 Din kurv</h3>':row(coins.map(n=>cash(n,'add')).join('')))+'<div class="drop row" id="tray"></div>'+(!goods&&!change?'<div id="amount"></div>':'');
+ if(!numeric)tray();else $('answer').onkeydown=e=>{if(e.key==='Enter'&&!done)check()};
+ $('actions').innerHTML=(!numeric?'<button onclick="basket=[];tray()">Ryd</button>':'')+'<button class="red" onclick="check()">'+(free&&!phase?'Til kassen':duo&&!phase?'Giv turen videre':'Tjek svar')+'</button>'+(free?'<button onclick="fresh()">Nye varer</button>':'')
+}
+function check(){
+ if(done)return;let val=$('answer')?parse($('answer').value):sum(basket),msg=s=>$('msg').textContent=s;
+ if(!Number.isFinite(val))return msg('Skriv et beløb i kroner.');
+ if(mode===7&&!phase){let p=[0,1,2].map(i=>parse($('p'+i).value));if(!basket.length)return msg('Vælg en vare først.');if(p.some(x=>!(x>0&&x<=max&&Number.isInteger(x/unit))))return msg('Brug '+(unit===1?'hele kroner':'hele eller halve kroner')+' fra '+money(unit)+' til '+money(max)+'.');freePrices=p;prices=basket.map(i=>p[i]);items=basket.map(i=>items[i]);goal=total=sum(prices);phase=1;basket=[];return render()}
+ if(mode===6&&!phase){if(val<=total||val>max)return msg('Betal mere end '+money(total)+' og højst '+money(max)+'.');paid=val;goal=paid-total;phase=1;basket=[];return render()}
+ if(mode===4){
+  let cost=sum(basket.map(i=>prices[i]));
+  if(basket.length<2)return msg('Vælg mindst to forskellige varer.');if(cost>budget)return msg('Du bruger for mange penge. Fjern eller byt en vare.')
+ }
+ else if(val!==goal)return msg(val<goal?'Beløbet er for lille. Prøv igen.':'Beløbet er for stort. Prøv igen.');
+ done=true;score++;if(mode===6)turn++;
+ msg('Godt klaret! '+(mode===4?basket.map(i=>money(prices[i])).join(' + ')+' = '+money(sum(basket.map(i=>prices[i])))+'. Du har '+money(budget-sum(basket.map(i=>prices[i])))+' tilbage.':mode===3||mode===6?money(paid)+' − '+money(total)+' = '+money(goal):mode===5?money(total)+' − '+money(prices[0])+' = '+money(goal):mode===2?prices.map(money).join(' + ')+' = '+money(goal):'Det er '+money(goal)+'.'));
+ if(mode<6)$('badge').textContent='★ '+score+' rigtige';if($('answer'))$('answer').disabled=true;
+ $('actions').innerHTML='<button class="ok" onclick="fresh()">'+(mode===6?'Byt roller':mode===7?'Nyt indkøb':'Næste opgave')+' →</button>'
+}
+let drag=null;
+document.addEventListener('pointerdown',e=>{let b=e.target.closest('[data-pick]');if(!b||done)return;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};b.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;if(!d.copy&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>9){d.copy=d.b.cloneNode(true);d.copy.classList.add('drag');document.body.append(d.copy)}if(d.copy){d.copy.style.left=e.clientX+'px';d.copy.style.top=e.clientY+'px'}});
+document.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;drag=null;if(!d.copy)return;d.copy.remove();if($('tray')?.contains(document.elementFromPoint(e.clientX,e.clientY)))add(+d.b.dataset.pick);let stop=x=>{x.stopImmediatePropagation();x.preventDefault()};d.b.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>d.b.removeEventListener('click',stop,true),350)});
+document.addEventListener('pointercancel',()=>{drag?.copy?.remove();drag=null});
+$('level').onchange=()=>{freePrices=[3,6,9];start(mode)};start(1)
+</script></html>
