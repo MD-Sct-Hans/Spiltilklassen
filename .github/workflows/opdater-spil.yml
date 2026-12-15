@@ -16,10 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  udgiv:
-    environment:
-      name: github-pages
-      url: ${{ steps.udgiv.outputs.page_url }}
+  byg:
     runs-on: ubuntu-latest
 
     steps:
@@ -42,6 +39,18 @@ jobs:
         with:
           name: github-pages
           path: '.'
+
+  udgiv:
+    needs: byg
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.udgiv.outputs.page_url }}
+
+    steps:
+      - name: Vent på pakken
+        run: sleep 30
 
       - name: Udgiv hjemmesiden
         id: udgiv
