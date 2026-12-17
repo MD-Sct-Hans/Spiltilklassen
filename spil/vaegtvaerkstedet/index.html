@@ -1,0 +1,312 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="game:title" content="Vægtværkstedet"><meta name="game:grades" content="1,2,3,4,5"><meta name="game:subject" content="Matematik"><meta name="game:description" content="Få vægten i balance, find ukendte vægte, og regn med gram og kilo."><title>Vægtværkstedet</title><style>:root{color:#193d3b;--ink:#193d3b;--deep:#205b50;--paper:#fffaf0;--line:#bb9b70}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#d2c4a0}
+body{margin:0;height:100vh;height:100dvh;padding:clamp(4px,1.3vmin,14px);display:flex;flex-direction:column;gap:clamp(4px,1.4vmin,12px);font:650 clamp(14px,1.55vw,19px)/1.2 system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--room) center/cover no-repeat,#d2c4a0}
+header,main{width:min(100%,1170px);margin-inline:auto}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px 9px;padding:4px 8px;border:1px solid #f6e5c4;border-radius:16px;background:#fff9e8ef;box-shadow:0 4px 12px #2b362429}
+h1{font:800 clamp(18px,2.4vw,30px)/1.08 Georgia,serif;letter-spacing:-.3px;margin:0;white-space:nowrap}h1 span{color:#205b50;margin-right:4px}
+.controls,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}.controls{justify-content:flex-end;min-width:0}
+button,select{font:inherit;color:inherit;min-height:38px;cursor:pointer;background:#fffdf5;border:1px solid var(--line);border-radius:11px;padding:5px 9px;min-width:0}
+button:hover:not(:disabled){background:#e8f4e3;border-color:#62907a}button:disabled{opacity:.52;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #1267a0;outline-offset:1px}
+.controls button,.controls select{min-height:33px;border-radius:99px;font-size:clamp(12px,1.19vw,15px);padding:3px 8px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(5px,1.4vmin,13px)}
+.scene,.panel{min-width:0;min-height:0;border:1px solid #fbebcd;border-radius:clamp(13px,3vmin,25px);box-shadow:0 10px 24px #2b362429}
+.scene{padding:clamp(4px,1.3vmin,13px);background:#faf0d35e;display:flex;flex-direction:column;gap:3px}
+.scale-holder{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+#scale{display:block;width:min(100cqw,100cqh * 2.06);height:auto;max-width:100%;aspect-ratio:500/242;max-height:100%;filter:drop-shadow(0 9px 10px #4f39273f);overflow:visible}
+#beam,#leftPan,#rightPan{transition:transform .35s ease-out}
+.scene-foot{flex:none;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.scene-foot span{font-size:clamp(12px,1.3vw,16px);font-weight:780;padding:4px 8px;border:1px solid #bba072;background:#fff7e2ee;border-radius:99px}
+#balance[data-balanced=true]{background:#e1f1d8;color:#17553c;border-color:#83a77b}
+.panel{padding:clamp(7px,1.8vmin,18px);background:#fffaf0ee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(4px,1.1vmin,10px)}
+h2{font:800 clamp(20px,3.2vw,38px)/1.07 Georgia,serif;margin:0}p{margin:0;font:650 clamp(13px,1.4vw,18px)/1.25 system-ui,sans-serif;max-width:39ch;color:#425950}
+#taskNumber{font-size:clamp(19px,3vw,35px);font-variant-numeric:tabular-nums;font-weight:840;color:#135d57}
+#score{font-size:clamp(12px,1.1vw,15px);padding:3px 8px;border-radius:99px;background:#e4eedc;border:1px solid #99b796;color:#235d46}
+#weightButtons button b{font-size:1.04em}#weightButtons button{min-height:37px;padding:4px 7px;background:#e9f2ee;border-color:#9bb7aa}
+#loaded button{min-height:33px;background:#fff2d6;padding:3px 7px;border-color:#caad77;font-size:clamp(12px,1.2vw,15px)}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(100%,390px)}
+#choices button{padding-inline:3px;font-size:clamp(13px,1.5vw,19px);font-variant-numeric:tabular-nums}
+#choices .correct{background:#dcefd7;border-color:#7ba883}
+#choices .incorrect{background:#ffe5cb;border-color:#bb7240}
+#feedback{font-size:clamp(13px,1.3vw,16px);font-weight:750;color:#803d21}#feedback[data-success=true]{color:#14563f}
+#feedback:empty,#taskNumber:empty,#loaded:empty{display:none}
+#check,#next{background:#205b50;border-color:#205b50;color:#fff;border-radius:99px}
+#check:hover:not(:disabled),#next:hover:not(:disabled){background:#15453d}
+#reset{border-radius:99px;font-size:clamp(12px,1.15vw,15px);min-height:34px}
+@media(max-aspect-ratio:4/5){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) max-content}.panel{gap:4px}.scene{padding:4px}.scene-foot span{padding:3px 6px}}
+@media(max-width:550px){header{flex-wrap:wrap}.controls{width:100%;justify-content:flex-start}.controls select,.controls button{min-height:31px}}
+@media(max-height:460px){.panel{gap:4px;padding:5px}h2{font-size:20px}#weightButtons button,#choices button,#check,#next,#reset,#loaded button{min-height:30px;padding:3px 5px}}
+@media(prefers-reduced-motion:reduce){#beam,#leftPan,#rightPan{transition:none}}
+header h1{flex:1}
+header #score{white-space:nowrap;line-height:1.05}
+.scene-foot{justify-content:space-between;align-items:center;padding-inline:5px}
+.scene-foot span{padding:3px 7px}
+.scene-foot #balance[data-balanced=false]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.scene-foot #balance[data-balanced=true]{order:0}
+#leftMass{order:-1}#rightMass{order:1}
+#guide[hidden]{display:none}
+#weightButtons{width:100%;gap:3px;flex-wrap:nowrap}
+#weightButtons .weight-piece{width:clamp(42px,8.4vw,70px);height:clamp(43px,9dvh,67px);padding:0 1px 2px;background:#fffcf044;border:1px solid #caba9a;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#weightButtons .weight-piece:hover,#weightButtons .weight-piece.is-held{background:#e5efdd;border-color:#649286}
+.weight-piece svg{display:block;width:100%;height:100%;max-width:60px;pointer-events:none}
+#dropZone{fill:transparent;stroke:transparent;stroke-width:2.5;stroke-dasharray:6 5}
+body.is-dragging #dropZone{fill:#fff0bf66;stroke:#71894f}
+body.is-dragging.is-over #dropZone{fill:#d7edbcaa;stroke:#2e6d50}
+#rightLoad .loaded-lod{cursor:pointer;touch-action:none;outline:none}
+#rightLoad .loaded-lod:focus-visible .loaded-outline{stroke:#0b69a0;stroke-width:3}
+#reset{min-width:36px;font-size:19px;line-height:1;padding:2px 6px}
+#dragGhost{position:fixed;z-index:5;pointer-events:none;left:0;top:0;width:58px;height:56px;display:grid;place-items:center;filter:drop-shadow(0 5px 5px #26413160);transform:translate(-50%,-55%)}
+#dragGhost svg{width:100%;height:100%}
+body.is-dragging,body.is-dragging .weight-piece{cursor:grabbing!important;user-select:none}
+@media(max-aspect-ratio:4/5){
+ .panel{background:#fffaf0f0}
+ .panel:has(#weightButtons:not([hidden])){min-height:0;gap:6px;padding:7px}
+ .panel:has(#weightButtons:not([hidden])) h2{font-size:clamp(19px,4.7vw,23px)}
+}
+@media(max-height:460px){
+ #weightButtons .weight-piece{height:42px}
+}
+.scene-foot{justify-content:center;min-height:26px}
+.scene-foot #balance[data-balanced=false]{margin:0;padding:0;border:0}
+.panel:has(#weightButtons:not([hidden])) #guide{line-height:1.12;font-size:clamp(12px,1.3vw,16px)}
+:root{--room:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjgwIDc2MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0id2FsbCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNzc5Zjg5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGVjYzliIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InN1biI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZWRiYSIgc3RvcC1vcGFjaXR5PSIuODUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmVkYmEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ3b29kIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjYmE4NzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4ZjY0NDkiLz48L2xpbmVhckdyYWRpZW50PjxwYXR0ZXJuIGlkPSJncmFpbiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjIyIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMCA0cTE2IDQgMzYgMHQzNiAwTTUgMTZxMTcgNCAzMiAwdDM1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU3M2QyZCIgc3Ryb2tlLW9wYWNpdHk9Ii4yMiIvPjwvcGF0dGVybj48L2RlZnM+CjxwYXRoIGQ9Ik0wIDBoMTI4MHY3NjBIMHoiIGZpbGw9InVybCgjd2FsbCkiLz48ZWxsaXBzZSBjeD0iNTQwIiBjeT0iMzIwIiByeD0iNzIwIiByeT0iNjEwIiBmaWxsPSJ1cmwoI3N1bikiLz4KPHBhdGggZD0iTTUwIDB2NjIwTTE1NyAwdjYyME0yNjIgMHY2MjBNMzY3IDB2NjIwTTQ3MiAwdjYyME01NzcgMHY2MjBNNjgyIDB2NjIwTTc4NyAwdjYyME04OTIgMHY2MjBNOTk3IDB2NjIwTTExMDIgMHY2MjBNMTIwNyAwdjYyMCIgc3Ryb2tlPSIjNGI3NDVhIiBzdHJva2Utb3BhY2l0eT0iLjIxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTI0IDM5NVYxODBhMTM0IDEzNCAwIDAgMSAyNjggMHYyMTV6IiBmaWxsPSIjNzk1ZDQ3Ii8+PHBhdGggZD0iTTM1IDM4NFYxODBhMTIzIDEyMyAwIDAgMSAyNDYgMHYyMDR6IiBmaWxsPSIjZjNlZGM2Ii8+PHBhdGggZD0iTTM1IDI1NHE2Ny01OSAxMzAtMTZ0MTE2LTE1djE2MUgzNXoiIGZpbGw9IiNhOGJmOTEiLz48cGF0aCBkPSJNMzUgMzAzcTY1LTQ2IDEzMC0yOXQxMTYtMTJ2MTIySDM1eiIgZmlsbD0iIzczOWU4NSIvPjxwYXRoIGQ9Ik0xNTggNjB2MzI0TTM1IDIwNGgyNDYiIHN0cm9rZT0iIzk2Nzc1NiIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHJlY3QgeD0iMTQiIHk9IjM4MiIgd2lkdGg9IjI5MCIgaGVpZ2h0PSIxNiIgcng9IjYiIGZpbGw9InVybCgjd29vZCkiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA0MCAxMjUpIHJvdGF0ZSg1KSI+PHJlY3Qgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNDUiIHJ4PSIxMiIgZmlsbD0iIzgwNWQ0MyIvPjxyZWN0IHg9IjgiIHk9IjkiIHdpZHRoPSIxOTMiIGhlaWdodD0iMTI2IiByeD0iNyIgZmlsbD0iIzM0NWU1NSIvPjxwYXRoIGQ9Ik0yNiAxMTJoMTU3TTEwNiA0MnY1M002NyA1NGg3OE02NyA1NGwtMTQgMzBoMjh6bTc4IDAtMTQgMzBoMjh6IiBzdHJva2U9IiNlY2RmYjAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjEwNyIgY3k9IjM5IiByPSI2IiBmaWxsPSIjZWNkZmIwIi8+PC9nPgo8cmVjdCB4PSI5NjIiIHk9IjM4OCIgd2lkdGg9IjMxOCIgaGVpZ2h0PSIxNiIgcng9IjYiIGZpbGw9InVybCgjd29vZCkiLz4KPGcgZmlsbD0iIzRhNzk2MSIgc3Ryb2tlPSIjM2E2NjUyIiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xMTI2IDM4M3EtMTktNDktMzMtODNtMzcgODNxMTEtNTIgMjktNzhtLTMxIDcwcS00LTY3LTExLTg5IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTEwOTcgMzEzcS0zNS03LTQwLTI5IDMwIDEgNDAgMjl6bTE5LTE1cS0yMi0yMS0xOS00MSAyNCAxMCAxOSA0MXptMjkgMjhxNS0zNCAzNC00NS0zIDMyLTM0IDQ1em0tMzYgMTdxLTMwLTQtMzgtMjUgMjgtMiAzOCAyNXoiLz48L2c+PHBhdGggZD0iTTEwOTYgMzUzaDY0bC0xMiAzNWgtNDB6IiBmaWxsPSIjYmQ4NTYzIi8+CjxwYXRoIGQ9Ik0wIDU2NGgxMjgwdjE5NkgweiIgZmlsbD0idXJsKCN3b29kKSIvPjxwYXRoIGQ9Ik0wIDU2NWgxMjgwdjE5NUgweiIgZmlsbD0idXJsKCNncmFpbikiLz48cGF0aCBkPSJNMCA1OTBoMTI4MG0tMTI4MCA1NWgxMjgwbS0xMjgwIDYxaDEyODAiIHN0cm9rZT0iIzgwNjA0NCIgc3Ryb2tlLW9wYWNpdHk9Ii40NCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgzIDY0NCkiPjxlbGxpcHNlIHJ4PSIxMDEiIHJ5PSIyNyIgZmlsbD0iIzc1NTM0MSIgb3BhY2l0eT0iLjM3Ii8+PHBhdGggZD0iTS03MC00OEg2NEw1MSAyMkgtNTJaIiBmaWxsPSIjYTg3ODUyIiBzdHJva2U9IiM3ODU4M2MiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0tNjUtMzJINTlNLTYxLTE4SDU3TS01OC00SDU0TS01NSAxMEg1MiIgc3Ryb2tlPSIjZGJhZDczIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNLTMzLTUycS0yLTM2IDMxLTM3IDM0IDMgMzUgMzciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E2Nzc1MCIgc3Ryb2tlLXdpZHRoPSI4Ii8+PGNpcmNsZSBjeD0iLTI0IiBjeT0iLTQ5IiByPSIxOCIgZmlsbD0iI2MzNmQ1MSIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iLTUyIiByPSIxOSIgZmlsbD0iI2QzOWE1NSIvPjxwYXRoIGQ9Ik0tMjUtNjdxNC0xMiAxNC05TTEwLTcxcTItOSAxMi0xMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjI4MzViIiBzdHJva2Utd2lkdGg9IjUiLz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExNzAgNjQ3KSIgc3Ryb2tlPSIjNjY0OTNiIiBzdHJva2Utd2lkdGg9IjMiPjxwYXRoIGQ9Ik0tNTMgMTVoMTA2bC0xNS01NUgtMzZ6IiBmaWxsPSIjNmQ4YzgyIi8+PGNpcmNsZSByPSIxMyIgY3k9Ii00MCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0tMzIgNmg2NCIgb3BhY2l0eT0iLjYiLz48L2c+Cjwvc3ZnPgo=")}</style></head>
+<body><header><h1><span aria-hidden="true">⚖</span> Vægtværkstedet</h1><span id="score" aria-label="0 opgaver løst" title="Opgaver løst">★ 0</span><div class="controls"><select id="mode" aria-label="Vælg aktivitet"></select><select id="level" aria-label="Sværhedsgrad"><option value="0">Let</option><option value="1">Øvet</option><option value="2">Udfordring</option></select><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
+<main><div class="scene"><div class="scale-holder">
+<svg id="scale" viewBox="0 53 500 242" role="group" aria-label="Vippevægt" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="frame" x2="0" y2="1"><stop stop-color="#f4d18c"/><stop offset="1" stop-color="#ab7745"/></linearGradient><linearGradient id="green" x2="0" y2="1"><stop stop-color="#81a998"/><stop offset="1" stop-color="#2a6056"/></linearGradient><linearGradient id="tray" x2="0" y2="1"><stop stop-color="#ffe4a8"/><stop offset="1" stop-color="#bd8c53"/></linearGradient></defs>
+<ellipse cx="250" cy="278" rx="179" ry="18" fill="#5f5237" opacity=".23"/>
+<path d="M175 270h150l-13-24H188z" fill="url(#green)" stroke="#31594e" stroke-width="4" stroke-linejoin="round"/><rect x="162" y="266" width="176" height="15" rx="6" fill="url(#green)" stroke="#31594e" stroke-width="3"/>
+<path d="M229 249h42l-12-139h-18z" fill="url(#frame)" stroke="#805d43" stroke-width="4"/><path d="M244 137v105" stroke="#ffedba" stroke-width="4" opacity=".6"/>
+<g id="beam" style="transform-origin:250px 109px"><path d="M120 105q52-14 120-6h20q68-8 120 6v11q-61 8-120 2h-20q-59 6-120-2z" fill="url(#frame)" stroke="#805d43" stroke-width="3"/><path d="M131 108q48-8 97-4m44 0q49-4 97 4" fill="none" stroke="#ffebae" stroke-width="3"/></g>
+<g id="leftPan"><path d="M126 109L62 206m64-97 64 97" fill="none" stroke="#6b795c" stroke-width="3"/><circle cx="126" cy="109" r="6" fill="#fff1bc" stroke="#845f38" stroke-width="2"/><g id="leftLoad" transform="translate(126 205)"></g><path d="M54 204h144q-13 26-72 26t-72-26Z" fill="url(#tray)" stroke="#8a603e" stroke-width="3"/><path d="M60 207h132" stroke="#f8dfa2" stroke-width="3"/></g>
+<g id="rightPan"><rect x="292" y="126" width="164" height="111" rx="14" id="dropZone" aria-hidden="true"/><path d="M374 109l-64 97m64-97 64 97" fill="none" stroke="#6b795c" stroke-width="3"/><circle cx="374" cy="109" r="6" fill="#fff1bc" stroke="#845f38" stroke-width="2"/><g id="rightLoad" transform="translate(374 205)"></g><path d="M302 204h144q-13 26-72 26t-72-26Z" fill="url(#tray)" stroke="#8a603e" stroke-width="3"/><path d="M308 207h132" stroke="#f8dfa2" stroke-width="3"/></g>
+<circle cx="250" cy="109" r="17" fill="url(#green)" stroke="#426456" stroke-width="3"/><circle cx="250" cy="109" r="7" fill="#fae2a2" stroke="#8c6b3f" stroke-width="2"/>
+</svg></div>
+<div class="scene-foot"><span id="balance" role="status"></span></div></div>
+<section class="panel" aria-labelledby="question"><h2 id="question"></h2><output id="taskNumber"></output><p id="guide"></p><div class="row" id="weightButtons" role="group" aria-label="Tilføj lodder"></div><div id="choices" role="group" aria-label="Svarmuligheder"></div><p id="feedback" role="status"></p><div class="row"><button id="reset" type="button" aria-label="Fjern alle lodder" title="Fjern alle lodder">↺</button><button id="check" type="button">Tjek</button><button id="next" type="button" hidden>Næste opgave →</button></div></section></main>
+<div id="dragGhost" hidden aria-hidden="true"></div><script>'use strict';
+const $=id=>document.getElementById(id);
+const positions={left:126,right:374,y:109,cx:250};
+const weights=[50,100,200,500,1000];
+const names=['Balance','Ukendt vægt','Gram og kilo'];
+const products=[['Æblepose','apple'],['Melpose','flour'],['Gulerodskurv','carrot'],['Skovens nøddepose','nut']];
+const masses=[[100,150,200,250,300,350,400,450,500],[550,650,750,850,950,1000,1050,1150],[1150,1250,1450,1550,1750,1950,2250,2450]];
+let score=0,mode=0,level=0,task=null,phase='weigh',loaded=new Map(),done=false,last=null;
+const rnd=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const kg=n=>String(n/1000).replace('.',',')+' kg';
+const grams=n=>String(n)+' g';
+const readable=n=>n%1000===0&&n>=1000?kg(n):grams(n);
+function convert(l,previous){
+ let set=l===0?[1000,2000,3000,4000,5000]:l===1?[500,1000,1500,2000,2500,3500]:[1050,1250,1750,2050,2300,2750,3150];
+ let n=rnd(set.filter(v=>v!==previous));
+ let toGrams=l===0?Math.random()<.58:Math.random()<.5;
+ const left=Math.floor(n/1000),rem=n%1000;
+ let input=toGrams?(l===2&&rem?left+' kg + '+rem+' g':kg(n)):grams(n);
+ let render=toGrams?grams:kg;
+ let wrong=l===0?[n/10,n*10]:n>=1000?[left*1000,n+500]:[n+100,n+1000];
+ if(wrong.includes(n)||new Set(wrong).size<2)wrong=[n+100,n+1000];
+ return {n,input,render,answers:shuffle([n,...wrong]),prompt:toGrams?'Hvor mange gram er det?':'Hvor mange kilo er det?'};
+}
+const stock=products.flatMap(([label,kind],i)=>[
+ [100,150,200,300,450], [200,250,450,500,700,1000,1200], [50,100,150,250,400,550], [50,100,200,350,500,650,850]
+][i].map(g=>({label,kind,g})));
+const recipes=masses.map((range,lv)=>{
+ const batches=[];const count=lv===2?3:2;
+ function collect(items,first,total){
+  if(items.length===count){
+   if(total>=range[0]&&total<=range.at(-1))batches.push({items,n:total});
+   return;
+  }
+  for(let i=first;i<stock.length;i++){
+   const item=stock[i];
+   if(!items.some(x=>x.kind===item.kind)&&total+item.g<=range.at(-1))collect([...items,item],i+1,total+item.g);
+  }
+ }
+ collect([],0,0);
+ return batches;
+});
+
+function make(){
+ const prev=last;
+ if(mode===2){let item=convert(level,prev); return {...item,product:rnd(products)}}
+ if(mode===0){const {items,n}=rnd(recipes[level].filter(b=>b.n!==prev));return {items:shuffle([...items]),n};}
+ const n=rnd(masses[level].filter(v=>v!==prev));
+ return {n,product:rnd(products),hidden:mode===1};
+}
+function sum(){return [...loaded].reduce((r,[w,n])=>r+w*n,0)}
+function productSVG(kind){
+ if(kind==='apple')return '<path d="M-39-45 38-45 30-7Q0 3-30-7Z" fill="#b8875e" stroke="#674f3e" stroke-width="2"/><path d="M-35-32h68m-66 10h64m-63 10h60" stroke="#dfb982" stroke-width="3"/><g fill="#cc7259"><circle cx="-24" cy="-46" r="13"/><circle cx="2" cy="-50" r="15"/><circle cx="26" cy="-47" r="13"/></g><path d="M-24-58q3-10 11-7m15 0q1-8 9-9m14 14q3-9 10-9" fill="none" stroke="#437452" stroke-width="4"/>';
+ if(kind==='carrot')return '<path d="M-39-42H39L27-9Q0 1-27-9Z" fill="#bd9267" stroke="#75553d" stroke-width="2"/><path d="M-35-32h70m-66 10h62m-60 10h58" stroke="#e1b979" stroke-width="3"/><g fill="#d98944" stroke="#ac6536" stroke-width="1.5"><path d="M-25-57q18 1 11 11l-19 15zM4-62q17 3 12 13L-4-31zM25-56q13 4 9 10L18-32z"/></g><path d="M-23-56q-3-13 9-13m20 9q-5-17 8-18m14 22q4-11 13-9" fill="none" stroke="#537d50" stroke-width="4"/>';
+ if(kind==='unknown')return '<rect x="-34" y="-62" width="68" height="57" rx="8" fill="#b98356" stroke="#74553c" stroke-width="3"/><path d="M-30-53H29M-30-16H29M-24-56v37m48-37v37" stroke="#deb183" stroke-width="3"/><rect x="-19" y="-53" width="38" height="34" rx="5" fill="#ffefc8"/><text y="-29" text-anchor="middle" fill="#563d29" font-size="27" font-weight="800">?</text>';
+ const nut=kind==='nut';return '<path d="M-24-75Q0-67 24-75L16-55Q38-42 32-16Q14 2-1-3Q-27 4-33-16Q-39-42-16-55Z" fill="'+(nut?'#d1a26d':'#f3d9a5')+'" stroke="#8c684e" stroke-width="3"/><path d="M-16-55H16" stroke="#8c684e" stroke-width="4"/><circle cy="-29" r="13" fill="#fff4cb"/><path d="M-7-32q0-9 11-6 10 5 1 14-9 7-12-8z" fill="'+(nut?'#93653d':'#d7ad5f')+'"/>';
+}
+function goodsTag(text){
+ const width=text.length>5?58:54;
+ return '<rect class="goods-tag" x="'+(-width/2)+'" y="-25" width="'+width+'" height="20" rx="4" fill="#fff3cd" stroke="#75553d" stroke-width="1.5"/>'+
+  '<text class="goods-grams" y="-11" text-anchor="middle" fill="#3c3724" font-size="14.5" font-weight="850">'+text+'</text>';
+}
+function taggedGoods(item,x,scale){
+ return '<g class="weighted-goods" role="img" aria-label="'+item.label+': '+readable(item.g)+'" transform="translate('+x+' 0) scale('+scale+')">'+
+  '<g transform="translate(0 -3) scale(.71)">'+productSVG(item.kind)+'</g>'+goodsTag(readable(item.g))+'</g>';
+}
+function leftObjects(){
+ if(mode===0){
+   const {items}=task, s=items.length===3?.80:1.04, dx=items.length===3?49:66;
+   return items.map((item,i)=>taggedGoods(item,(i-(items.length-1)/2)*dx,s)).join('');
+ }
+ if(mode===1){
+   return '<g role="img" aria-label="'+(done?'Kassen vejer '+readable(task.n):'Kasse med ukendt vægt')+'">'+
+    (done?productSVG('unknown').replace(/<text[^>]+>\?<\/text>/,'')+goodsTag(readable(task.n)):productSVG('unknown'))+'</g>';
+ }
+ return productSVG(task.product[1]);
+}
+
+function rightObjects(){
+ if(mode===2)return productSVG(task.product[1]);
+ const all=weights.flatMap(w=>Array.from({length:loaded.get(w)||0},()=>w));
+ const n=all.length;
+ if(!n)return '';
+ // Keep each physical weight distinct. Use extra rows only when the pan needs them.
+ const cols=n<=4?n:n<=8?4:Math.ceil(Math.sqrt(n*1.6));
+ const rows=Math.ceil(n/cols);
+ const scale=Math.min(1.14,136/(cols*38),104/(rows*35));
+ return all.map((w,i)=>{
+  const row=Math.floor(i/cols), col=i%cols, rowLength=Math.min(cols,n-row*cols);
+  const x=(col-(rowLength-1)/2)*38*scale, y=-5-row*35*scale;
+  const half=w===1000?16:w>=500?15:w>=200?14:13, s=readable(w);
+  const active=!done&&phase==='weigh';
+  return '<g class="loaded-lod" '+(active?'data-remove="'+w+'" role="button" tabindex="0" aria-label="Fjern lod på '+s+'"':'aria-label="'+s+'"')+
+   ' transform="translate('+x+' '+y+') scale('+scale+')">'+
+   '<rect class="loaded-outline" x="-17" y="-33" width="34" height="34" rx="4" fill="transparent" stroke="transparent"/>'+
+   '<circle cy="-24" r="5.5" fill="#fff1cb" stroke="#385850" stroke-width="2.5"/>'+
+   '<path d="M-'+half+' 0H'+half+'L'+(half-4)+' -23H-'+(half-4)+'Z" fill="#4a7569" stroke="#385850" stroke-width="1.8" stroke-linejoin="round"/>'+
+   '<path d="M-'+(half-4)+' -20H'+(half-4)+'" stroke="#bad4b7" stroke-width="1.2"/>'+
+   '<text y="-7" text-anchor="middle" fill="#fff6d8" font-size="8.5" font-weight="830">'+s+'</text></g>';
+ }).join('');
+}
+let drag=null,suppressUntil=0;
+function weightArt(w){
+ const c=w>=1000?'#315a51':w>=500?'#3b6b60':w>=200?'#4b7f70':w>=100?'#548879':'#639383';
+ return '<svg viewBox="0 0 74 59" aria-hidden="true"><ellipse cx="37" cy="51" rx="30" ry="3" fill="#46675c22"/><circle cx="37" cy="15" r="8" fill="#fff3cc" stroke="#30574f" stroke-width="4"/><path d="M11 49h52L55 19H19Z" fill="'+c+'" stroke="#2b5149" stroke-width="2.5" stroke-linejoin="round"/><path d="M21 22h33" stroke="#cbdcb5" stroke-width="2"/><text x="37" y="40" fill="#fff8d9" font-size="15" font-weight="850" text-anchor="middle" font-family="system-ui,sans-serif">'+readable(w)+'</text></svg>';
+}
+function withinDrop(x,y){
+ const r=$('dropZone').getBoundingClientRect();
+ return x>=r.left-7&&x<=r.right+7&&y>=r.top-7&&y<=r.bottom+12;
+}
+function beginDrag(e,from,w){
+ if(drag||done||phase!=='weigh'||mode===2||!e.isPrimary||e.button!==0)return;
+ suppressUntil=0;drag={from,w,x:e.clientX,y:e.clientY,id:e.pointerId,el:e.currentTarget,active:false};
+ try{drag.el.setPointerCapture(e.pointerId)}catch{}
+}
+function moveDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+ const ghost=$('dragGhost');
+ if(!drag.active){
+  drag.active=true;ghost.innerHTML=weightArt(drag.w);ghost.hidden=false;
+  document.body.classList.add('is-dragging');drag.el.classList.add('is-held');
+ }
+ ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+ document.body.classList.toggle('is-over', withinDrop(e.clientX,e.clientY));
+ if(e.cancelable)e.preventDefault();
+}
+function cancelDrag(){
+ if(!drag)return;
+ const d=drag;drag=null;d.el.classList.remove('is-held');$('dragGhost').hidden=true;
+ document.body.classList.remove('is-dragging','is-over');
+ try{if(d.el.hasPointerCapture(d.id))d.el.releasePointerCapture(d.id)}catch{}
+ return d;
+}
+function endDrag(e,isCancel=false){
+ if(!drag||e.pointerId!==drag.id)return;
+ const d=cancelDrag();
+ if(!d.active)return;
+ suppressUntil=performance.now()+410;
+ if(isCancel)return;
+ const onPan=withinDrop(e.clientX,e.clientY);
+ if(d.from==='shelf'&&onPan)add(d.w);
+ else if(d.from==='pan'&&!onPan)remove(d.w,false);
+}
+window.addEventListener('pointermove',moveDrag,{passive:false});
+window.addEventListener('pointerup',e=>endDrag(e));
+window.addEventListener('pointercancel',e=>endDrag(e,true));
+window.addEventListener('blur',cancelDrag);
+function drawScore(){
+ $('score').textContent='★ '+score;$('score').setAttribute('aria-label',score+' opgaver løst');
+}
+function bindLoaded(){
+ $('rightLoad').querySelectorAll('[data-remove]').forEach(el=>{
+  const w=Number(el.getAttribute('data-remove'));
+  el.onpointerdown=e=>beginDrag(e,'pan',w);
+  el.onclick=e=>{if(e.detail!==0&&performance.now()<suppressUntil)return;remove(w,e.detail===0)};
+  el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();remove(w,true)}};
+ });
+}
+
+function balance(){
+ let right=mode===2?task.n:sum(),diff=right-task.n,rad=Math.atan(diff/540)*.26;
+ const deg=rad*180/Math.PI,offset=Math.sin(rad)*(positions.right-positions.cx),spread=(1-Math.cos(rad))*(positions.right-positions.cx);
+ $('beam').style.transform='rotate('+deg+'deg)';
+ $('leftPan').style.transform='translate('+spread+'px,'+(-offset)+'px)';
+ $('rightPan').style.transform='translate('+(-spread)+'px,'+offset+'px)';
+ $('leftLoad').innerHTML=leftObjects();
+ $('rightLoad').innerHTML=rightObjects();bindLoaded();
+ const b=$('balance');b.dataset.balanced=String(diff===0);b.textContent=diff===0?'⚖ I balance':diff>0?'Højre side er tungest':'Venstre side er tungest';
+ $('scale').setAttribute('aria-label','Vippevægt. '+b.textContent);
+}
+function feedback(msg='',success=false){$('feedback').textContent=msg;$('feedback').dataset.success=String(success)}
+function add(n){
+ if(!task||done||phase!=='weigh'||mode===2)return;
+ if(sum()+n>4000){feedback('Vægten kan højst have 4 kg. Fjern et lod.');return}
+ loaded.set(n,(loaded.get(n)||0)+1);balance();feedback();
+}
+function remove(n,keep){if(!loaded.has(n)||done||phase!=='weigh')return;let k=loaded.get(n)-1;if(k)loaded.set(n,k);else loaded.delete(n);balance();if(keep)($('rightLoad').querySelector('[data-remove="'+n+'"]')||$('weightButtons').querySelector('[data-add="'+n+'"]'))?.focus({preventScroll:true});feedback()}
+function finish(){
+ done=true;score++;drawScore();$('check').hidden=true;$('next').hidden=false;
+ $('reset').hidden=true;$('weightButtons').hidden=true;
+ feedback(mode===2?'Rigtigt! '+task.input+' = '+task.render(task.n)+'.':mode===1?'Rigtigt! Kassen vejer '+readable(task.n)+'.':'Rigtigt! '+task.items.map(item=>grams(item.g)).join(' + ')+' = '+grams(task.n)+'.',true);
+ balance();$('next').focus({preventScroll:true});
+}
+function answers(values,fmt){
+ const box=$('choices');box.replaceChildren();box.hidden=false;
+ for(const v of values){
+  const btn=document.createElement('button');btn.type='button';btn.dataset.answer=String(v);btn.textContent=fmt(v);
+  btn.onclick=()=>{if(done)return;if(v!==task.n){btn.classList.add('incorrect');feedback(mode===2?'Husk: 1 kg = 1.000 g. Prøv igen.':'Se, hvad lodderne på højre side vejer tilsammen.');return} btn.classList.add('correct');[...box.children].forEach(b=>b.disabled=true);finish()};box.append(btn);
+ }
+}
+function check(){
+ if(mode===2||done||phase!=='weigh')return;
+ if(sum()!==task.n){feedback(sum()<task.n?'Højre side er for let. Prøv at lægge et lod på.':'Højre side er for tung. Prøv at fjerne et lod.');return}
+ if(mode===0){finish();return}
+ phase='decide';$('check').hidden=true;$('reset').hidden=true;$('weightButtons').hidden=true;
+ $('question').textContent='Hvad vejer kassen?';$('guide').hidden=true;balance();
+ answers(shuffle([task.n,task.n+100,task.n>=200?task.n-50:task.n+200]),readable);
+ feedback('Vægten er i balance.');$('choices').firstElementChild?.focus({preventScroll:true});
+}
+function start(focus=false){
+ cancelDrag();done=false;phase='weigh';loaded=new Map();task=make();last=task.n;
+ const conv=mode===2;
+ $('choices').hidden=true;$('choices').replaceChildren();$('weightButtons').hidden=conv;$('check').hidden=conv;$('reset').hidden=conv;$('next').hidden=true;
+ $('question').textContent=conv?task.prompt:mode===0?'Match varernes vægt':'Vej kassen med lodder';
+ $('guide').hidden=mode===1;$('guide').textContent=conv?'Vælg samme vægt.':'Træk lodder til højre skål.';
+ $('taskNumber').textContent=conv?task.input:'';
+ if(conv)answers(task.answers,task.render);balance();feedback();
+ if(focus)($('choices').hidden?$('weightButtons'): $('choices')).firstElementChild?.focus({preventScroll:true});
+}
+function switchTask(){mode=+$('mode').value;level=+$('level').value;score=0;last=null;drawScore();start()}
+names.forEach((v,i)=>$('mode').add(new Option(v,i)));
+weights.forEach(w=>{
+ const btn=document.createElement('button');btn.type='button';btn.className='weight-piece';btn.dataset.add=String(w);
+ btn.innerHTML=weightArt(w);btn.setAttribute('aria-label','Tilføj lod på '+readable(w));btn.title=readable(w);
+ btn.onpointerdown=e=>beginDrag(e,'shelf',w);
+ btn.onclick=e=>{if(e.detail!==0&&performance.now()<suppressUntil)return;add(w)};
+ $('weightButtons').append(btn);
+});
+$('mode').onchange=$('level').onchange=switchTask;$('check').onclick=check;$('next').onclick=()=>start(true);$('reset').onclick=()=>{loaded.clear();balance();feedback()};
+const full=$('full');full.hidden=!document.documentElement.requestFullscreen;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{feedback('Fuld skærm er ikke tilgængelig her.')}};
+document.addEventListener('fullscreenchange',()=>{let s=document.fullscreenElement?'Forlad fuld skærm':'Fuld skærm';full.title=s;full.setAttribute('aria-label',s)});
+start();
+</script></body></html>
