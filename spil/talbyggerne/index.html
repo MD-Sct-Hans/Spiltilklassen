@@ -26,7 +26,7 @@
 .models svg{display:block;filter:drop-shadow(1px 2px 0 #23334738)}
 @container(max-width:87px){.splitView strong{display:none}.splitView small{display:block;color:#20364a;font-size:clamp(9px,20cqw,15px)}}
 @container(max-width:72px){.models{gap:4px}}
-</style><header><h1>🏗️ Tal<span>byggerne</span></h1><div class="row"><button onclick="home()">Min by</button><button onclick="teacher()">Lærerværksted</button><span class="tag" id="stars"></span></div></header>
+</style><header class="ks-top"><h1 class="ks-title">🏗️ Tal<span>byggerne</span></h1><div class="row ks-tools"><button onclick="home()"><span aria-hidden="true">⌂ </span>Min by</button><button onclick="teacher()"><span aria-hidden="true">⚙ </span>Lærerværksted</button><span class="tag" id="stars"></span></div></header>
 <main id="city" class="shell"><div class="map"><div class="between"><select id="district" aria-label="Område" onchange="area=+this.value;home()"></select><span id="limit" class="tag"></span></div><div id="scene"></div></div><aside class="panel stack" id="side"></aside></main>
 <main id="work" class="panel" hidden></main><div id="note"><small id="save"></small></div>
 <style>
@@ -295,4 +295,13 @@ if(needed>room+1&&room>0)content.style.zoom=String(room/needed);
 const run=()=>{if(!frame)frame=requestAnimationFrame(fit)};
 new MutationObserver(run).observe(work,{childList:true,subtree:true,characterData:true,attributes:false});addEventListener('resize',run);run();
 })();
-</script></html>
+</script><style id="klasse-menu">
+.ks-top{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;padding:4px 9px;margin:0 0 5px;border:1px solid var(--ks-line,#d4ddc6);border-radius:16px;background:var(--ks-tint,#fffbeb);box-shadow:0 2px 6px #3036261c;min-width:0}
+.ks-top .ks-title{font:800 clamp(16px,2.1vw,25px)/1.13 Georgia,serif;letter-spacing:-.25px;color:inherit;margin:0;width:auto}
+.ks-tools{display:flex;gap:4px;justify-content:flex-end;align-items:center;flex-wrap:wrap;min-width:0}
+.ks-top button,.ks-top select{font:750 clamp(12px,1.3vw,15px)/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid var(--ks-line,#d4ddc6);border-radius:99px;background:#fffdf6;color:inherit;min-height:33px;padding:4px 9px;box-shadow:none}
+.ks-top button[aria-pressed=true]{background:var(--ks-active,#e1f1dc);border-color:#a1b99a}
+.ks-top output,.ks-top .tag{font-size:.77rem;white-space:nowrap;margin:0}
+.ks-top button:focus-visible,.ks-top select:focus-visible{outline:2px solid #406e61;outline-offset:2px}
+@media(max-width:520px){.ks-top{padding:4px 6px;gap:3px;flex-wrap:wrap}.ks-tools{flex:1 1 100%;justify-content:flex-start}.ks-top button,.ks-top select{font-size:12px;padding:3px 6px;min-height:32px}.ks-tools select{max-width:49%}}
+</style><style>.ks-top{--ks-tint:#fff8e5;--ks-line:#e2d5b6}.ks-tools #stars{padding:3px 5px}</style></html>

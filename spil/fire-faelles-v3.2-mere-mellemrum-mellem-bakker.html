@@ -479,10 +479,23 @@ body.karen-mode #splitTrays{row-gap:4px!important}
  .game-controls .control-buttons button{flex:1 1 0!important;min-width:0!important;height:auto!important}
  .game-controls .control-buttons{align-items:center}
 }
+</style><style id="klasse-menu">
+header.top{min-height:0;padding:1px 5px;flex-wrap:wrap;gap:3px 7px}
+header.top .brand{gap:5px}
+header.top .brand h1{font-size:clamp(17px,2vw,24px);line-height:1.05}
+header.top .brand .logo{background:none;box-shadow:none;width:auto;height:auto;font-size:1.35rem;line-height:1.05}
+header.top .brand small{display:none}
+header.top .top-actions{margin-left:auto;gap:4px}
+header.top .top-actions .softbutton{border-radius:99px;min-height:36px;padding:4px 9px;font-size:12px}
+@media(max-width:500px){
+ header.top .top-actions .softbutton{min-height:32px;min-width:32px;padding:2px 6px}
+ header.top #fullscreenBtn{font-size:16px}
+ header.top #fullscreenBtn span{display:none}
+}
 </style></head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">✦</div><div><h1>Fire fælles</h1><small>Se mønsteret · Vind spillet</small></div></div><div class="top-actions"><button class="softbutton" id="rulesBtn">ⓘ Regler</button><button class="softbutton" id="fullscreenBtn">⛶ Fuld skærm</button></div></header>
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">✦</div><div><h1>Fire fælles</h1><small>Se mønsteret · Vind spillet</small></div></div><div class="top-actions"><button class="softbutton" id="rulesBtn">ⓘ Regler</button><button class="softbutton" id="fullscreenBtn" aria-label="Fuld skærm">⛶ <span>Fuld skærm</span></button></div></header>
 <main class="game-layout">
   <div class="arena">
     <section class="player-side player-one" aria-label="Spiller 1">

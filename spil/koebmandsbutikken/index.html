@@ -28,13 +28,14 @@ button.item:hover{background:#fff5be;transform:translateY(-2px);border-color:#b9
 #actions button{min-width:120px;box-shadow:0 3px #a56843}#msg:empty{display:none}#msg{padding:6px}
 @media(max-width:770px){h1:before{font-size:20px}header{justify-content:center}h1{font-size:24px}nav{margin:10px 0}nav button{padding:6px}main:before{height:23px}.wrap{padding:7px 8px 13px;gap:12px}#left,#right{padding:10px 6px;gap:8px}#left:before,#right:before{font-size:11px;padding:3px 8px}.item{min-width:78px;padding:5px 3px}.pic{font-size:35px}#tray{min-height:65px}#left>.row:first-child{gap:11px 5px}#actions{padding:8px}}
 </style>
-<header><h1>Købmandsbutikken</h1><select id="level" aria-label="Niveau"><option>1 · Op til 10 kr.</option><option selected>2 · Op til 20 kr.</option><option>3 · Op til 50 kr.</option><option>4 · Op til 100 kr.</option><option>5 · Op til 500 kr.</option><option>6 · Kroner og øre</option></select></header>
-<nav id="tabs"></nav><main><span id="badge"></span><h2 id="title"></h2><p id="help"></p><div class="wrap"><div id="left"></div><div id="right"></div></div><div role="status" id="msg"></div><div class="row" id="actions"></div></main>
+<header class="ks-top"><h1 class="ks-title">Købmandsbutikken</h1><div class="ks-tools"><select id="ksMode" aria-label="Vælg opgave"></select><select id="level" aria-label="Niveau"><option>1 · Op til 10 kr.</option><option selected>2 · Op til 20 kr.</option><option>3 · Op til 50 kr.</option><option>4 · Op til 100 kr.</option><option>5 · Op til 500 kr.</option><option>6 · Kroner og øre</option></select></div></header>
+<main><span id="badge"></span><h2 id="title"></h2><p id="help"></p><div class="wrap"><div id="left"></div><div id="right"></div></div><div role="status" id="msg"></div><div class="row" id="actions"></div></main>
 <style id="fit-second-css">main,main .wrap{overflow:visible!important} main>.wrap{flex:none}main{align-self:start}@media(max-width:600px){main>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wrap .item{min-width:0;width:58px;font-size:11px}.wrap .item input{min-width:0;width:100%;padding:2px}.wrap .cash{width:32px;height:32px;min-height:31px}.wrap .note{width:44px;height:31px}.wrap .display{font-size:15px}#tray{min-height:42px;margin:2px}.wrap h3{font-size:14px}}</style><script>
 const $=id=>document.getElementById(id), modes=['Tæl penge','Betal','Køb ind','Giv tilbage','Har du råd?','Tilbud','To spillere','Fri butik'],stock=['🍎 Æble','🍌 Banan','🥕 Gulerod','🍞 Brød','🥛 Mælk','🧀 Ost','🍓 Jordbær','🍐 Pære','🍉 Melon','🥚 Æg','🥨 Kringle','🥦 Broccoli','🍯 Honning','🍇 Druer','🍪 Kiks','🥐 Croissant'],rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)],sum=a=>a.reduce((s,n)=>s+n,0),money=n=>n.toLocaleString('da-DK',{minimumFractionDigits:n%1?2:0})+' kr.',row=x=>'<div class="row">'+x+'</div>',display=n=>'<div class="display">'+money(n)+'</div>',parse=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s.trim())?Number(s.replace(',','.')):NaN;
 let mode=1,score=0,level,max,unit,coins,items,prices,goal,total,paid,basket,phase,turn=0,done,shown,previous=[],freePrices=[3,6,9],budget;
-$('tabs').innerHTML=modes.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('');
-function start(i){mode=i;score=turn=0;previous=[];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fresh()}
+$('ksMode').innerHTML=modes.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');
+$('ksMode').onchange=e=>start(Number(e.target.value));
+function start(i){mode=i;score=turn=0;previous=[];$('ksMode').value=String(i);fresh()}
 function fresh(){
  level=$('level').selectedIndex;max=[10,20,50,100,500,500][level];unit=level===5?.5:1;coins=[.5,1,2,5,10,20,50,100,200,500].filter(n=>n>=unit&&n<=max);
  done=false;phase=0;basket=[];items=[];while(items.length<3){let x=pick(stock);if(!items.includes(x))items.push(x)}
@@ -108,4 +109,13 @@ let pending=false,last='';
 function fit(){pending=false;const old=target.style.zoom;target.style.zoom='1';const r=target.getBoundingClientRect();const available=Math.max(1,innerHeight-r.top-14);let need=r.height;document.querySelectorAll('main,.wrap').forEach(n=>{const s=n.getBoundingClientRect();if(s.width&&s.height&&n.scrollHeight>n.clientHeight+1)need=Math.max(need,s.bottom-r.top+(n.scrollHeight-n.clientHeight));});if(need>available){target.style.height=need+'px';target.style.zoom=String(Math.min(1,available/need));}else{target.style.height='';target.style.zoom='1';}}
 function run(){if(!pending){pending=true;requestAnimationFrame(fit)}}
 addEventListener('resize',()=>{target.style.height='';run()});new MutationObserver(m=>{if(m.some(x=>x.type!=='attributes'||x.attributeName!=='style'||x.target!==target)){target.style.height='';run()}}).observe(target,{childList:true,subtree:true,attributes:true,characterData:true});run();})();
-</script></html>
+</script><style id="klasse-menu">
+.ks-top{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;padding:4px 9px;margin:0 0 5px;border:1px solid var(--ks-line,#d4ddc6);border-radius:16px;background:var(--ks-tint,#fffbeb);box-shadow:0 2px 6px #3036261c;min-width:0}
+.ks-top .ks-title{font:800 clamp(16px,2.1vw,25px)/1.13 Georgia,serif;letter-spacing:-.25px;color:inherit;margin:0;width:auto}
+.ks-tools{display:flex;gap:4px;justify-content:flex-end;align-items:center;flex-wrap:wrap;min-width:0}
+.ks-top button,.ks-top select{font:750 clamp(12px,1.3vw,15px)/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid var(--ks-line,#d4ddc6);border-radius:99px;background:#fffdf6;color:inherit;min-height:33px;padding:4px 9px;box-shadow:none}
+.ks-top button[aria-pressed=true]{background:var(--ks-active,#e1f1dc);border-color:#a1b99a}
+.ks-top output,.ks-top .tag{font-size:.77rem;white-space:nowrap;margin:0}
+.ks-top button:focus-visible,.ks-top select:focus-visible{outline:2px solid #406e61;outline-offset:2px}
+@media(max-width:520px){.ks-top{padding:4px 6px;gap:3px;flex-wrap:wrap}.ks-tools{flex:1 1 100%;justify-content:flex-start}.ks-top button,.ks-top select{font-size:12px;padding:3px 6px;min-height:32px}.ks-tools select{max-width:49%}}
+</style><style>body{grid-template-rows:auto minmax(0,1fr)}.ks-top{--ks-tint:#fffae5;--ks-line:#dfcb9e;margin-bottom:5px}.ks-top h1:before{font-size:18px;padding:2px 4px;border-width:2px;outline:0}.ks-top h1{gap:5px}@media(max-width:520px){.ks-top h1:before{display:block;font-size:14px}.ks-top h1{font-size:17px}}</style></html>
