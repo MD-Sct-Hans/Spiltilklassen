@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kometkamp</title><meta name="game:title" content="Kometkamp"><meta name="game:subject" content="Matematik"><meta name="game:grades" content="2,3,4,5,6"><meta name="game:description" content="Slyng kometer mod planeter og bonusfelter. To spillere eller hold på samme tavle.">
+<style>
+:root{color:#f7f5ff;background:#0c1327;--play:#ffd381;--line:#3a4d76;--nav:#182749}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;padding:clamp(4px,1.3vmin,16px);display:flex;flex-direction:column;gap:clamp(4px,1.05vmin,11px);font:650 clamp(14px,1.35vw,19px)/1.22 system-ui,sans-serif;background:radial-gradient(ellipse at 86% 20%,#2c2146,transparent 58%),radial-gradient(ellipse at 12% 90%,#16294a,transparent 65%),#0c1327}
+header,.hud,.arena,footer{width:min(100%,1650px);margin-inline:auto}
+header{display:flex;flex:none;justify-content:space-between;align-items:center;gap:5px 12px;border:1px solid #536792;border-radius:16px;background:#1a2a4bec;padding:4px 9px}
+h1{font:850 clamp(20px,2.25vw,35px)/1.08 Georgia,serif;margin:0;white-space:nowrap;letter-spacing:-.3px}.titlemark{color:#ffcb83}
+.tools{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#26375c;border:1px solid #6983b0;border-radius:99px;padding:5px 10px;min-height:36px}
+button:hover:not(:disabled),select:hover{background:#324973}button:disabled,select:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid #ffdc99;outline-offset:2px}
+.tools button,.tools select{min-height:35px;font-size:clamp(12px,1.25vw,16px)}
+.hud{display:grid;grid-template-columns:1fr minmax(0,1.04fr) 1fr;gap:5px;flex:none}
+.team,.turnbox{min-width:0;background:#172746e8;border:1px solid #465981;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.35vw,15px);padding:4px 7px;min-height:44px}
+.team{--team:#ffd381}.team.moon{--team:#a3dcff}
+.team.active{background:#29314a;border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team)}
+.team strong{color:var(--team);font-size:clamp(15px,2vw,28px);font-variant-numeric:tabular-nums}.team span{white-space:nowrap;color:var(--team)}
+.team .boost{font-size:.8em;border:1px solid currentColor;padding:2px 4px;border-radius:6px;color:#edc8ff}
+.turnbox{flex-direction:column;gap:0;text-align:center;padding:2px;line-height:1.04}.turnbox strong{color:var(--play);font-size:clamp(13px,1.95vw,23px)}.turnbox small{color:#c6d1ed;font-size:clamp(11px,1.2vw,15px);margin-top:3px}
+.arena{position:relative;flex:1;min-height:0;display:grid;place-items:center;container-type:size;border:1px solid #415580;border-radius:clamp(12px,2.45vmin,25px);overflow:hidden;background:radial-gradient(ellipse at 20% 12%,#293960 0,transparent 55%),#10192f}
+#board{display:block;width:min(100cqw,100cqh * 1.923);height:auto;max-height:100%;aspect-ratio:1000/520;touch-action:none;user-select:none;-webkit-user-select:none}
+#grab{cursor:grab}body.drag #grab{cursor:grabbing}
+#drawAway{pointer-events:none}
+#shot,#impact,#aimDots,#trail{pointer-events:none}
+footer{display:flex;flex:none;justify-content:space-between;align-items:center;gap:4px 8px;padding:3px 4px;min-height:37px}
+#status{margin:0;color:#e5e9fb;line-height:1.18;font-size:clamp(12px,1.45vw,18px)}
+#aimOpen{font-size:clamp(12px,1.2vw,16px);min-height:32px;white-space:nowrap}
+#again,#launchButton{background:#edb971;color:#221b2f;border-color:#ffe2ab;font-weight:840}
+#again:hover,#launchButton:hover:not(:disabled){background:#ffcf86}
+.dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 16px);overflow:visible;padding:clamp(10px,2vmin,18px);border:1px solid #7088b8;border-radius:18px;color:#faf8ff;background:#1d2949;box-shadow:0 12px 45px #060e26ba}
+.dialog::backdrop{background:#080f22a9}.dialog h2{margin:0;color:#ffe4a8;font-size:clamp(18px,4.7vmin,26px)}.dialog p{margin:5px 0;font-size:clamp(13px,3.8vmin,17px)}
+.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}.hintlist{display:grid;gap:5px;font-size:clamp(13px,3.7vmin,17px);margin:7px 0 0;padding-left:18px}.hintlist b{color:#f8cb89}.aimlabel{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#e6eeff}.dialog input[type=range]{width:100%;height:28px;accent-color:#ffc47b}
+#finalTitle{font-size:clamp(22px,6vmin,36px)}#finalText{font-size:clamp(16px,4.3vmin,22px)}
+@media(min-aspect-ratio:3/2){#board{width:min(100cqw,100cqh * 2.45);aspect-ratio:2.45}}
+@media(max-width:550px){header{flex-wrap:wrap}.tools{justify-content:flex-start}.tools button,.tools select{min-height:31px;padding-inline:7px}.team,.turnbox{min-height:38px;gap:3px}.team{flex-wrap:wrap}.team span{font-size:12px}.team .boost{font-size:10px}.hud{gap:3px}footer{min-height:43px}#status{max-width:37ch}}
+@media(max-height:385px){body{padding:3px;gap:3px}header{padding:3px 6px}.team,.turnbox{min-height:36px}.tools button,.tools select{min-height:29px}footer{min-height:28px;padding:0 3px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.field-changed .target-outline{animation:field-flash .5s ease-out}
+@keyframes field-flash{0%{stroke-width:9;stroke:#fff8ce}100%{stroke-width:2.5}}
+@media(prefers-reduced-motion:reduce){.field-changed .target-outline{animation:none}}
+body{padding:0;gap:0}
+header,.hud,.arena,footer{width:100%;max-width:none}
+header,.arena{border-radius:0}
+header{border-width:0 0 1px}
+.hud{padding:4px 5px}
+.arena{display:block;border:0}
+#board{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto}
+footer{padding:3px 7px;background:#142343}
+#grab{cursor:pointer}body.drag #grab{cursor:pointer}
+#walls{pointer-events:none}
+.bounce-mark{fill:none;stroke:#ffe6a9;stroke-width:4;animation:bounce-glow .28s ease-out both}
+@keyframes bounce-glow{0%{opacity:1}100%{opacity:0}}
+@media(max-height:385px){.hud{padding:2px 3px}}
+</style></head>
+<body>
+<header><h1><span class="titlemark" aria-hidden="true">✦</span> Kometkamp</h1><div class="tools"><select id="length" aria-label="Kast pr. hold"><option value="5">5 kast</option><option value="8">8 kast</option><option value="12">12 kast</option></select><button id="info" type="button">Sådan spilles</button><button id="restart" type="button" aria-label="Start ny kamp" title="Start ny kamp">↺</button><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
+<div class="hud" aria-label="Pointtavle"><div class="team sun" id="team0"><span>☀ Sol</span><strong id="score0">0</strong><span id="boost0" class="boost" hidden>×2 på næste</span></div><div class="turnbox"><strong id="turn">Sol kaster</strong><small id="round">Runde 1 af 5</small></div><div class="team moon" id="team1"><span>☾ Måne</span><strong id="score1">0</strong><span id="boost1" class="boost" hidden>×2 på næste</span></div></div>
+<main class="arena">
+<svg id="board" viewBox="0 0 1000 520" preserveAspectRatio="none" tabindex="0" role="group" aria-label="Kastebane. Svirp kometen frem, eller tryk Enter for kast med knapper.">
+<defs>
+<linearGradient id="space" x2="1" y2="1"><stop stop-color="#142443"/><stop offset=".58" stop-color="#1b2451"/><stop offset="1" stop-color="#392649"/></linearGradient>
+<radialGradient id="nebula"><stop stop-color="#9c70b7" stop-opacity=".5"/><stop offset="1" stop-color="#687cc4" stop-opacity="0"/></radialGradient>
+<radialGradient id="ballLight" cx=".35" cy=".29" r=".72"><stop stop-color="#fff5c8"/><stop offset=".42" stop-color="var(--play)"/><stop offset="1" stop-color="#8e5771"/></radialGradient>
+<linearGradient id="halo"><stop stop-color="#fbdd92" stop-opacity=".55"/><stop offset="1" stop-color="#fbdd92" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7998d8" stroke-opacity=".14" stroke-width="1"/></pattern>
+</defs>
+<rect width="1000" height="520" rx="18" fill="url(#space)"/>
+<ellipse cx="695" cy="234" rx="480" ry="296" fill="url(#nebula)" transform="rotate(-13 695 234)"/>
+<path d="M10 403Q258 375 427 254Q659 88 996 110M11 448Q294 382 459 278Q650 148 1000 140" fill="none" stroke="#9eb1ee" stroke-opacity=".09" stroke-width="21"/>
+<rect width="1000" height="520" fill="url(#grid)" rx="18"/><g id="scenery" aria-hidden="true"></g>
+<path d="M249 24v472" stroke="#96b1e6" stroke-dasharray="6 10" stroke-opacity=".48"/>
+<g aria-hidden="true"><text x="123" y="52" text-anchor="middle" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">FÆLLES START</text><text x="982" y="45" text-anchor="end" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">MÅLFELTER</text></g>
+<g id="launchArt" aria-hidden="true">
+<circle cx="142" cy="260" r="52" fill="#263c62" opacity=".8" stroke="#799fd3" stroke-width="2" stroke-dasharray="4 7"/>
+<ellipse cx="142" cy="287" rx="39" ry="13" fill="#101d37" opacity=".75"/>
+<path d="M88 312q-5-7 0-13l9-10-12-10q-4-4 0-8 3-4 8-1l16 11 15-15q5-4 8 0 3 3 0 7l-6 7 11 1q8 2 6 9l-3 15q-2 7-9 12l-9 6q-5 4-10 0z" fill="#e1efff" stroke="#7ea7db" stroke-width="3"/>
+<path d="M166 300h50m0 0-12-10m12 10-12 10" fill="none" stroke="#d4e4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143" y="361" text-anchor="middle" font-size="20" font-weight="800" fill="#d9e7ff">Svirp frem</text>
+</g>
+<g id="fields" aria-hidden="true"></g>
+<g id="aimDots"></g>
+<g id="walls" aria-hidden="true"></g><g id="trail"></g><g id="impact"></g>
+<g id="shot" transform="translate(142 260)"><circle r="31" fill="var(--play)" opacity=".21"/><circle r="20" fill="url(#ballLight)" stroke="#fff0b8" stroke-width="2"/><path d="M-9-5l4-6 7 4 5 7-5 8-7-4z" fill="#7d5571" opacity=".45"/><circle cx="-6" cy="-10" r="4" fill="#fffae7"/></g>
+<circle id="grab" cx="142" cy="260" r="63" fill="transparent" aria-hidden="true"/>
+</svg>
+</main>
+<footer><p id="status" role="status" aria-live="polite">Svirp kometen frem med fingeren. Brug også kanterne!</p><button id="aimOpen" type="button">Kast med knapper</button></footer>
+<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Sol og Måne svirper kometen frem fra samme sted. Kometen springer tilbage fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2:</b> 10 point nu, dobbelt point på holdets næste kast.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> 0 point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
+<dialog id="aimDialog" class="dialog"><h2>Kast med knapper</h2><p>Vælg retning og kraft, og tryk Kast. Brug evt. piletasterne på skyderne.</p><label class="aimlabel" for="angle">Retning <output id="angleOut"></output></label><input id="angle" type="range" min="-30" max="30" value="0">
+<label class="aimlabel" for="power">Kraft <output id="powerOut"></output></label><input id="power" type="range" min="15" max="100" value="40">
+<div class="actions"><button id="cancelAim" type="button">Tilbage</button><button id="launchButton" type="button">Kast</button></div></dialog>
+<dialog id="resetDialog" class="dialog"><h2>Start en ny kamp?</h2><p>Pointene i den nuværende kamp nulstilles.</p><form method="dialog" class="actions"><button value="nej">Fortsæt spil</button><button value="ja">Ny kamp</button></form></dialog>
+<dialog id="finish" class="dialog"><h2 id="finalTitle">Kampen er slut</h2><p id="finalText"></p><form method="dialog" class="actions"><button value="vis">Se banen</button><button value="igen" id="again">Spil igen</button></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const O={x:142,y:260}, range=7.15, maxPush=178;
+const teams=[{name:'Sol',color:'#ffd381'},{name:'Måne',color:'#a3dcff'}];
+const fields=[
+ {id:'lagune',x:384,y:261,r:72,base:20,kind:'points',name:'Lagune',a:'#55b4b1',b:'#1e596e',rim:'#9ee6d7'},
+ {id:'rav',x:552,y:140,r:67,base:35,kind:'points',name:'Rav',a:'#e49d6e',b:'#9e4f61',rim:'#ffd59b'},
+ {id:'is',x:529,y:389,r:67,base:35,kind:'points',name:'Is',a:'#94bce1',b:'#475e95',rim:'#c6ecff'},
+ {id:'koral',x:725,y:244,r:64,base:60,kind:'points',name:'Koral',a:'#d7799c',b:'#834e8f',rim:'#ffc0cd'},
+ {id:'diamant',x:896,y:119,r:45,base:100,kind:'points',name:'Diamant',a:'#f4cf90',b:'#a47375',rim:'#fff0af'},
+ {id:'bonus',x:690,y:415,r:52,base:15,kind:'extra',name:'Ekstra kast',a:'#74cba0',b:'#2f776c',rim:'#b1f1b3'},
+ {id:'dobbel',x:871,y:368,r:57,base:10,kind:'double',name:'Dobbelt point',a:'#b190e2',b:'#695596',rim:'#eacdff'},
+ {id:'hul',x:908,y:246,r:42,base:0,kind:'hole',name:'Sort hul',a:'#3a3b6d',b:'#1d1b3b',rim:'#a69bd2'}
+];
+const orb=$('shot'),board=$('board'),grab=$('grab'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+let shapeX=1,shapeY=1;
+let phase='ready',current=0,limit=5,pendingLength=5,bonus=false,normal=[0,0],score=[0,0],double=[false,false],drag=null,playCount=0,animationId=0;
+const cycles={
+ lagune:[35,15,20],rav:[50,25,35],is:[20,40,35],koral:[45,75,60],diamant:[70,90,100],
+ bonus:[45,'double',25,'extra'],dobbel:[60,'extra',30,'double'],hul:[40,'double','hole']
+};
+const palette={
+ mint:['#66c4ae','#306e70','#bcf3ce'],blue:['#83adda','#414d8e','#c3eaff'],plum:['#d096d8','#864b91','#f1c3fb'],
+ orange:['#e19669','#97536d','#ffd19f'],double:['#c29ae9','#5c4d99','#eacbff'],extra:['#78c69a','#36786c','#b3f1ac'],
+ hole:['#3a3b6d','#1d1b3b','#a69bd2']
+};
+const pointColors=['mint','blue','plum','orange'];
+const defaults=fields.map(f=>({...f}));
+function changeField(hit){
+ const list=cycles[hit.id], step=(hit.step||0)+1;
+ const next=list[(step-1)%list.length];
+ const kind=typeof next==='number'?'points':next;
+ const base=kind==='points'?next:kind==='double'?10:kind==='extra'?15:0;
+ const original=defaults.find(f=>f.id===hit.id);
+ const chosen=kind==='points'?pointColors[(fields.indexOf(hit)+step)%pointColors.length]:kind;
+ const [a,b,rim]=kind===original.kind&&base===original.base?[original.a,original.b,original.rim]:palette[chosen];
+ Object.assign(hit,{step,kind,base,a,b,rim});
+ const el=$('fields').querySelector('[data-field="'+hit.id+'"]');
+ el.outerHTML=fieldMarkup(hit,true);
+ return kind==='points'?base+' point':kind==='double'?'×2':kind==='extra'?'ekstrakast':'sort hul';
+}
+function art(){
+ let seed=8127;
+ const random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
+ $('scenery').innerHTML=Array.from({length:123},(_,i)=>{
+  let x=(random()*970+15).toFixed(1),y=(random()*482+18).toFixed(1),r=(random()*1.7+.3).toFixed(1),color=i%13===0?'#ffe9b0':'#b8cbff';
+  return i%27===0?'<path d="M'+x+' '+y+'m-6 0h12m-6-6v12" fill="none" stroke="'+color+'" stroke-opacity=".63" stroke-linecap="round"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" opacity=".62"/>';
+ }).join('')+'<circle cx="747" cy="72" r="13" fill="#8095cb" opacity=".32"/><ellipse cx="747" cy="72" rx="27" ry="7" stroke="#beaee7" stroke-opacity=".45" fill="none" transform="rotate(-24 747 72)"/>';
+}
+function fieldMarkup(f,changed=false){
+  const label=f.kind==='double'?'×2':f.kind==='extra'?'↻':f.kind==='hole'?'0':f.base;
+  const sub=f.kind==='double'?'NÆSTE KAST':f.kind==='extra'?'EKSTRA KAST':f.kind==='hole'?'SORT HUL':'POINT';
+  return `<g class="field${changed?' field-changed':''}" data-field="${f.id}" data-reward="${f.kind}:${f.base}" transform="translate(${f.x} ${f.y}) scale(${shapeX} ${shapeY})">
+   <defs><radialGradient id="grad-${f.id}" cx=".34" cy=".24" r=".88"><stop stop-color="${f.a}"/><stop offset="1" stop-color="${f.b}"/></radialGradient><clipPath id="clip-${f.id}"><circle r="${f.r-2}"/></clipPath></defs>
+   <circle r="${f.r+9}" fill="${f.rim}" opacity=".12"/><circle class="target-outline" r="${f.r}" fill="url(#grad-${f.id})" stroke="${f.rim}" stroke-width="2.5"/>
+   <g clip-path="url(#clip-${f.id})" opacity=".34">
+    <path d="M-${f.r} 5Q-${f.r*.5} -30 3 -8T${f.r} -9V5Q${f.r*.59} 35 -7 12T-${f.r} 19Z" fill="${f.rim}"/>
+    <path d="M-${f.r} 37Q-24 13 8 30T${f.r} 27V44Q26 59 -3 45T-${f.r} 58Z" fill="#2b3456"/>
+    <circle cx="-${f.r*.52}" cy="-${f.r*.52}" r="${f.r*.15}" fill="#f2f4ff" opacity=".67"/><circle cx="${f.r*.64}" cy="-${f.r*.45}" r="${f.r*.09}" fill="#202c50"/>
+   </g>
+   <circle r="${f.r-9}" fill="none" stroke="${f.rim}" stroke-opacity=".54" stroke-width="1" stroke-dasharray="3 5"/>
+   <text y="${f.kind==='extra'?7:9}" fill="#fffbed" font-family="system-ui,sans-serif" font-weight="900" font-size="${f.kind==='extra'?53:f.r<=45?34:49}" text-anchor="middle" paint-order="stroke" stroke="#211b3c70" stroke-width="2.4">${label}</text>
+   <text y="${f.r<=45?25:32}" fill="#fff5df" font-family="system-ui,sans-serif" font-weight="850" font-size="${f.r<=45?11.8:f.kind==='points'?13:11.5}" letter-spacing=".8" text-anchor="middle">${sub}</text>
+  </g>`;
+}
+function updateHUD(){
+ document.documentElement.style.setProperty('--play',teams[current].color);
+ teams.forEach((t,i)=>{
+  $('score'+i).textContent=String(score[i]);
+  $('team'+i).classList.toggle('active',phase!=='over'&&i===current);
+  $('boost'+i).hidden=!double[i];
+ });
+ $('turn').textContent=phase==='over'?'Kampen er slut':teams[current].name+(bonus?' · bonuskast':' kaster');
+ $('round').textContent='Runde '+Math.min(limit,Math.min(...normal)+1)+' af '+limit;
+ $('aimOpen').disabled=phase!=='ready';
+ $('length').disabled=phase==='flying'||phase==='drag';
+ $('restart').disabled=phase==='flying'||phase==='drag';
+ $('info').disabled=phase==='drag';
+};
+function status(s){$('status').textContent=s}
+function place(x,y,s=1){orb.setAttribute('transform','translate('+x+' '+y+') scale('+s*shapeX+' '+s*shapeY+')')}
+function resetBall(){
+ place(O.x,O.y);orb.style.opacity='1';
+ $('aimDots').replaceChildren();$('trail').replaceChildren();$('walls').replaceChildren();
+}
+function resetGame(n=+$('length').value){
+ cancelAnimationFrame(animationId);phase='ready';current=0;limit=n;pendingLength=n;bonus=false;normal=[0,0];score=[0,0];double=[false,false];drag=null;playCount=0;
+ fields.forEach((f,i)=>Object.assign(f,defaults[i],{step:0}));$('fields').innerHTML=fields.map(f=>fieldMarkup(f)).join('');
+ document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Svirp kometen frem med fingeren. Brug også kanterne!');
+ resetBall();updateHUD();
+}
+function coords(e){
+ const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(board.getScreenCTM().inverse());
+}
+function vector(dx,dy){
+ dx=Math.max(0,dx);
+ const size=Math.hypot(dx,dy);
+ if(size>maxPush){dx*=maxPush/size;dy*=maxPush/size;}
+ return {dx,dy};
+}
+function project(dx,dy){return {x:O.x+dx*range,y:O.y+dy*range}}
+const BOUNDS={left:21,right:979,top:21,bottom:499};
+function reflectAxis(raw,lo,hi){
+ const span=hi-lo,k=((raw-lo)%(span*2)+span*2)%(span*2);
+ return k<=span?lo+k:hi-(k-span);
+}
+function reflected(raw){
+ return {x:reflectAxis(raw.x,BOUNDS.left,BOUNDS.right),y:reflectAxis(raw.y,BOUNDS.top,BOUNDS.bottom)};
+}
+function edgeAt(raw,axis){
+ const lo=axis==='x'?BOUNDS.left:BOUNDS.top,hi=axis==='x'?BOUNDS.right:BOUNDS.bottom;
+ return Math.floor((raw[axis]-lo)/(hi-lo));
+}
+function dimensions(){
+ if(!board.clientWidth||!board.clientHeight)return;
+ const ratio=(board.clientWidth/1000)/(board.clientHeight/520);
+ shapeX=ratio>1.3?1.3/ratio:1;
+ shapeY=ratio<.77?ratio/.77:1;
+ for(const f of fields){
+  $('fields').querySelector('[data-field="'+f.id+'"]')?.setAttribute('transform','translate('+f.x+' '+f.y+') scale('+shapeX+' '+shapeY+')');
+ }
+ const transform='translate('+O.x+' '+O.y+') scale('+shapeX+' '+shapeY+') translate('+(-O.x)+' '+(-O.y)+')';
+ $('launchArt').setAttribute('transform',transform);grab.setAttribute('transform',transform);
+ if(phase==='ready'||phase==='over')place(O.x,O.y);
+}
+function gesture(dx,dy,ms){
+ const length=Math.hypot(dx,dy);
+ const factor=clamp(.9+(length/Math.max(.085,ms/1000))/5600,.92,1.22);
+ return vector(dx*factor,dy*factor);
+}
+function wallMark(raw,axis){
+ if(reduce.matches)return;
+ const hit=reflected(raw);
+ if(axis==='x')hit.x=hit.x<(BOUNDS.left+BOUNDS.right)/2?BOUNDS.left:BOUNDS.right;
+ else hit.y=hit.y<(BOUNDS.top+BOUNDS.bottom)/2?BOUNDS.top:BOUNDS.bottom;
+ const marker=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ marker.setAttribute('cx',hit.x);marker.setAttribute('cy',hit.y);marker.setAttribute('r','15');marker.setAttribute('class','bounce-mark');
+ $('walls').append(marker);setTimeout(()=>marker.remove(),300);
+}
+
+function trailDraw(dx,dy){
+ const p=project(dx,dy);let circles='';
+ for(const t of [.045,.092,.146,.204]){
+  const m=reflected({x:O.x+(p.x-O.x)*t,y:O.y+(p.y-O.y)*t});
+  circles+='<circle cx="'+m.x+'" cy="'+m.y+'" r="'+(5.2-t*5)+'" fill="var(--play)" opacity="'+(.83-t*1.6)+'"/>';
+ }
+ $('aimDots').innerHTML=circles;
+}
+function begin(e){
+ if(phase!=='ready'||!e.isPrimary||e.button!==0)return;
+ e.preventDefault();const p=coords(e);
+ drag={id:e.pointerId,x:p.x,y:p.y,time:performance.now(),dx:0,dy:0};
+ phase='drag';board.setPointerCapture(e.pointerId);document.body.classList.add('drag');$('impact').replaceChildren();updateHUD();
+}
+function motion(e){
+ if(phase!=='drag'||e.pointerId!==drag?.id)return;
+ e.preventDefault();
+ const p=coords(e),v=gesture(p.x-drag.x,p.y-drag.y,performance.now()-drag.time);
+ Object.assign(drag,v);trailDraw(v.dx,v.dy);
+}
+function release(e,cancel=false){
+ if(phase!=='drag'||e.pointerId!==drag?.id)return;
+ if(!cancel)motion(e);
+ const {dx,dy}=drag;drag=null;phase='ready';document.body.classList.remove('drag');
+ if(board.hasPointerCapture(e.pointerId))board.releasePointerCapture(e.pointerId);
+ if(cancel||dx<10){resetBall();updateHUD();if(!cancel)status('Svirp kometen frem mod højre.');return}
+ throwBall(dx,dy);
+}
+grab.addEventListener('pointerdown',begin);
+board.addEventListener('pointermove',motion);board.addEventListener('pointerup',e=>release(e));
+board.addEventListener('pointercancel',e=>release(e,true));board.addEventListener('lostpointercapture',e=>release(e,true));
+function hitAt(x,y){return fields.find(f=>Math.hypot((f.x-x)/shapeX,(f.y-y)/shapeY)<=f.r)||null}
+function throwBall(dx,dy){
+ if(phase!=='ready')return;
+ phase='flying';updateHUD();$('aimDots').replaceChildren();$('impact').replaceChildren();
+ status(teams[current].name+' har kastet…');
+ const dest=project(dx,dy),dur=reduce.matches?160:560+Math.min(600,Math.hypot(dx,dy)*4.15),date=performance.now();
+ let last=O;
+ const rawAt=t=>({x:O.x+(dest.x-O.x)*t,y:O.y+(dest.y-O.y)*t});
+ function frame(now){
+  if(phase!=='flying')return;
+  const t=clamp((now-date)/dur,0,1),t1=1-(1-t)**1.68;
+  const raw=rawAt(t1),p=reflected(raw);
+  place(p.x,p.y,1-.23*t);
+  for(const axis of ['x','y'])if(edgeAt(raw,axis)!==edgeAt(last,axis))wallMark(raw,axis);
+  last=raw;
+  if(!reduce.matches){
+   $('trail').innerHTML=[.023,.049,.078,.115,.151].map((dt,i)=>{
+    const d=reflected(rawAt(Math.max(0,t1-dt*(1-t*.58))));
+    return '<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(12-i*1.8)+'" fill="var(--play)" opacity="'+(.41-i*.066)+'"/>';
+   }).join('');
+  }
+  if(t<1)animationId=requestAnimationFrame(frame);
+  else settle(reflected(dest));
+ }
+ animationId=requestAnimationFrame(frame);
+}
+function settle(dest){
+ const hit=hitAt(dest.x,dest.y),player=current,wasBonus=bonus,spent=double[player],gain=(hit?.base||0)*(spent?2:1);
+ playCount++;score[player]+=gain;double[player]=hit?.kind==='double';
+ if(!wasBonus)normal[player]++;
+ const extra=hit?.kind==='extra'&&!wasBonus;
+ bonus=extra;
+ let verbal=hit?(hit.kind==='hole'?'Sort hul: 0 point.':'+'+gain+' point'+(spent?' med ×2':'')+'.'):'Forbi feltet. 0 point.';
+ if(hit?.kind==='double')verbal+=' Dobbelt point på holdets næste kast.';
+ if(extra)verbal+=' '+teams[player].name+' får et ekstrakast!';
+ else if(hit?.kind==='extra'&&wasBonus)verbal+=' Ét ekstrakast pr. tur.';
+ const next=hit?changeField(hit):null;
+ if(next)verbal+=' Nu: '+next+'.';
+ const over=normal.every(n=>n>=limit)&&!extra;
+ if(!extra&&!over)current=1-current;
+ phase=over?'over':'ready';resetBall();updateHUD();
+ const px=clamp(dest.x,59,941),py=clamp(dest.y,57,466);
+ $('impact').innerHTML=`<circle cx="${px}" cy="${py}" r="22" stroke="${hit?.rim||'#b9c9e8'}" stroke-width="3" fill="none"/><text x="${px}" y="${py-24}" text-anchor="middle" font-size="27" font-weight="950" paint-order="stroke" stroke="#211935" stroke-width="4" fill="#fff2b7">${gain?'+'+gain:'0'}</text>`;
+ status(teams[player].name+': '+verbal);
+ if(over){
+  const winner=score[0]===score[1]?null:score[0]>score[1]?teams[0]:teams[1];
+  $('finalTitle').textContent=winner?winner.name+' vinder!':'Uafgjort!';
+  $('finalText').textContent='Sol '+score[0]+' · Måne '+score[1];
+  if(!$('finish').open){for(const id of ['rules','aimDialog','resetDialog'])if($(id).open)$(id).close();$('finish').showModal()}
+ }
+}
+function openAim(){if(phase==='ready'&&!$('aimDialog').open){$('aimDialog').showModal();$('angle').focus()}}
+function showValues(){
+ const a=+$('angle').value;$('angleOut').textContent=a===0?'Lige frem':Math.abs(a)+'° '+(a<0?'op':'ned');
+ $('powerOut').textContent=$('power').value+' %';
+}
+$('angle').oninput=$('power').oninput=showValues;
+$('aimOpen').onclick=openAim;
+board.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAim()}};
+$('cancelAim').onclick=()=>$('aimDialog').close();
+$('launchButton').onclick=()=>{
+ if(phase!=='ready')return;
+ const dist=maxPush*(+$('power').value)/100,a=(+$('angle').value)*Math.PI/180;
+ $('aimDialog').close();throwBall(Math.cos(a)*dist,Math.sin(a)*dist);
+};
+$('info').onclick=()=>$('rules').showModal();
+$('length').onchange=()=>{
+ pendingLength=+$('length').value;
+ if(playCount&&phase!=='over'){$('resetDialog').returnValue='nej';$('resetDialog').showModal()}
+ else resetGame(pendingLength);
+};
+$('restart').onclick=()=>{
+ if(!playCount||phase==='over'){resetGame(limit);return}
+ pendingLength=limit;$('resetDialog').returnValue='nej';$('resetDialog').showModal();
+};
+$('resetDialog').onclose=()=>{if($('resetDialog').returnValue==='ja')resetGame(pendingLength);else $('length').value=String(limit)};
+$('finish').onclose=()=>{if($('finish').returnValue==='igen'){resetGame(limit);board.focus({preventScroll:true})}};
+const full=$('full');full.hidden=!document.documentElement.requestFullscreen;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{status('Fuld skærm er ikke tilgængelig her.')}};
+document.addEventListener('fullscreenchange',()=>{let s=document.fullscreenElement?'Forlad fuld skærm':'Fuld skærm';full.title=s;full.setAttribute('aria-label',s)});
+art();showValues();resetGame();dimensions();new ResizeObserver(dimensions).observe(board);
+
+</script>
+</body></html>

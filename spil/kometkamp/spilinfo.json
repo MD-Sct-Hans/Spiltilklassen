@@ -1,0 +1,8 @@
+{
+  "titel": "Kometkamp",
+  "fag": "Matematik",
+  "klassetrin": [2, 3, 4, 5, 6],
+  "beskrivelse": "Svirp kometer mod skiftende pointfelter, og brug banens kanter. To hold på samme tavle.",
+  "ikon": "☄️",
+  "billede": "kometkamp.webp"
+}
