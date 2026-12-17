@@ -11,6 +11,31 @@ dialog{background:var(--paper);border:0;border-radius:16px;color:var(--ink);box-
 @media(max-width:480px){.top{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:4px 7px}.brand{grid-column:1;grid-row:1}.tabs{grid-column:1 / -1}.fullscreen{grid-row:1;grid-column:2}.top button{min-height:30px;padding:4px 8px}.logo{width:19px;height:19px}.info{padding:4px 5px}}
 @media(max-height:460px) and (min-width:481px){.top{padding:3px 8px}.top button{min-height:28px;padding:3px 8px}.stage{padding:4px 10px;gap:4px}.kicker{display:none}.headline{padding:4px 9px}.headline h1{margin:0 0 2px}.vote{min-height:32px}.toolbar button{min-height:27px;padding:3px 7px}dialog{padding:7px}dialog p{margin:1px 0 2px}dialog form{gap:4px}}
 @media(prefers-reduced-motion:no-preference){.vote:active{transition:transform .12s}.bar{transition:y .28s,height .28s}.dot{animation:appear .24s both}@keyframes appear{from{opacity:0}to{opacity:1}}}
+
+.secret-panel{display:grid;align-content:center;justify-items:center;gap:6px;min-height:0;text-align:center;padding:5px}
+.secret-panel svg{width:clamp(28px,10vmin,76px);height:auto;color:#2269b4}
+.secret-panel p{margin:0;font-size:clamp(.76rem,2vmin,1rem)}
+.secret-panel b{font-size:clamp(.96rem,3vmin,1.55rem)}
+#voteView:has(#secretPanel:not([hidden])){grid-template-rows:auto auto minmax(0,1fr) auto}
+#voteView:has(#secretPanel:not([hidden])) #voteButtons{align-self:center}
+#voteView:has(#secretPanel:not([hidden])) .vote{min-height:clamp(34px,11vmin,100px)}
+#voteView .secret-panel{grid-template-columns:auto minmax(0,auto);align-items:center;justify-content:center;column-gap:8px}
+#voteView .secret-panel svg{grid-row:1/3;width:clamp(23px,6vmin,46px)}
+#voteView .secret-panel b,#voteView .secret-panel p{justify-self:start;text-align:start}
+#voteView .secret-panel p{line-height:1.15}
+#visibility{background:#ffcf64}
+#voteButtons.many{grid-template-columns:repeat(var(--shown),minmax(0,1fr))}
+.vote .choice-no{display:inline-grid;place-items:center;vertical-align:middle;border:1px solid currentColor;border-radius:6px;min-width:1.28em;padding:1px;line-height:1;margin-right:3px}
+#settings .poll-type{display:flex;align-items:center;gap:6px;width:fit-content}
+#settings .poll-type input{width:auto;accent-color:#2269b4;margin:0}
+#settings .fields input{display:block}
+#settings .choice-tools{display:flex;gap:5px;flex-wrap:wrap}
+@media(min-width:640px){#voteButtons.many{--shown:4}}
+@media(min-width:1000px){#voteButtons.many{--shown:var(--n)}}
+@media(max-width:639px){#voteButtons.many{--shown:3}}
+@media(max-height:460px) and (min-width:481px){#voteButtons.many{--shown:4}#settings .fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){#settings{padding:8px}#settings form{gap:4px}#settings p{margin:0}#settings .fields{gap:3px 6px}#settings .fields label{line-height:1.15}#settings .fields input{padding:3px 5px;margin:0}#settings .controls button{padding-inline:6px}}
+@media(max-height:365px){#numbers td,#numbers th{padding-block:2px}}
 </style>
 </head>
 <body>
@@ -26,9 +51,9 @@ dialog{background:var(--paper);border:0;border-radius:16px;color:var(--ink);box-
 <header class="top"><div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="12" width="5" height="10" rx="1" fill="#ffcc5d"/><rect x="9" y="7" width="5" height="15" rx="1" fill="#77debf"/><rect x="16" y="2" width="5" height="20" rx="1" fill="#a2c6ff"/></svg>Statistikværkstedet</div><nav class="tabs" aria-label="Spiltype"><button id="voteTab" aria-pressed="true">Stem sammen</button><button id="axisTab" aria-pressed="false">Akse-detektiver</button></nav><button id="full" class="fullscreen">Fuld skærm</button></header>
 <main id="voteView" class="stage">
 <section class="headline"><div><div class="kicker">Klassens afstemning</div><h1 id="question"></h1><p>Hver elev trykker én gang på sit valg.</p></div><div id="total" class="info"></div></section>
-<div class="board"><div class="chartBox"><h2 id="chartTitle">Stemmer</h2><svg id="mainChart" role="img"></svg></div></div>
+<div class="board"><div class="chartBox" id="pollChart"><h2 id="chartTitle">Stemmer</h2><svg id="mainChart" role="img"></svg></div><div class="secret-panel" id="secretPanel" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="42" rx="8" fill="#e1edfc" stroke="currentColor" stroke-width="2"/><path d="M25 29l6 6 11-12m-25 16h30l-3 15H20z" fill="#ffcf64" stroke="#154478" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Resultatet er skjult</b><p>Stem som normalt. Resultatet vises først, når læreren vælger det.</p></div></div>
 <div class="options" id="voteButtons"></div>
-<div class="toolbar" aria-label="Diagram og lærerknapper"><button id="barMode" aria-pressed="true">Søjler</button><button id="dotMode" aria-pressed="false">Prikker</button><button id="tableOpen">Tal og %</button><button id="undo">Fortryd</button><button id="edit">Ny afstemning</button></div>
+<div class="toolbar" aria-label="Diagram og lærerknapper"><button id="barMode" aria-pressed="true">Søjler</button><button id="dotMode" aria-pressed="false">Prikker</button><button id="tableOpen">Tal og %</button><button id="visibility" type="button">Skjul resultat</button><button id="undo">Fortryd</button><button id="edit">Ny afstemning</button></div>
 </main>
 <main id="axisView" class="stage" hidden>
 <section class="headline"><div><div class="kicker">Find tricket</div><h1 id="challengeQ"></h1><p id="challengeHint"></p></div><div id="step" class="info"></div></section>
@@ -39,9 +64,11 @@ dialog{background:var(--paper);border:0;border-radius:16px;color:var(--ink);box-
 <div id="announce" class="sr" role="status"></div>
 </div>
 <dialog id="settings" aria-labelledby="editorTitle"><form id="editForm">
-<h2 id="editorTitle">Ny afstemning</h2><p>Brug 2–4 forskellige valg. Nye valg nulstiller stemmerne.</p>
+<h2 id="editorTitle">Ny afstemning</h2><p>Brug 2–8 forskellige valg. En ny afstemning starter uden stemmer.</p>
 <label>Spørgsmål <input id="qInput" maxlength="64" required></label>
-<div class="fields"><label>Valg 1 <input id="o0" maxlength="16" required></label><label>Valg 2 <input id="o1" maxlength="16" required></label><label>Valg 3 <input id="o2" maxlength="16"></label><label>Valg 4 <input id="o3" maxlength="16"></label></div>
+<div class="fields" id="choiceFields"></div>
+<div class="choice-tools"><button id="addChoice" type="button">+ Tilføj valg</button><button id="removeChoice" type="button">− Fjern sidste felt</button></div>
+<label class="poll-type"><input type="checkbox" id="startHidden"> Skjul resultat fra start</label>
 <div class="controls"><button id="preset" type="button">Prøv et andet forslag</button><button id="editClose" type="button">Annuller</button><button type="submit">Start tom</button></div><span id="error" class="error" role="alert" hidden></span>
 </form></dialog>
 <dialog id="numbers" aria-labelledby="numbersTitle"><h2 id="numbersTitle">Tal og procenter</h2><p>Procenterne afrundes til én decimal.</p><table class="rows"><thead><tr><th scope="col">Valg</th><th scope="col">Stemmer</th><th scope="col">Andel</th></tr></thead><tbody id="numberRows"></tbody></table><div class="controls"><button id="tableClose">Luk</button></div></dialog>
@@ -49,7 +76,7 @@ dialog{background:var(--paper);border:0;border-radius:16px;color:var(--ink);box-
 'use strict';
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg', KEY='statistikvaerkstedet-v1';
-const colors=['#2675bb','#c27315','#288368','#8356ad'], icons=['◆','●','▲','■'];
+const MAX_CHOICES=8, colors=['#2675bb','#c27315','#288368','#8356ad','#bb4d61','#357e97','#74533c','#586a25'], icons=['◆','●','▲','■'];
 const presets=[
  ['Hvilket dyr ville du helst se i skoven?',['Ræv','Ugle','Egern','Hare']],
  ['Hvilken aktivitet vil du vælge?',['Fodbold','Tegne','Bygge','Danse']],
@@ -57,7 +84,7 @@ const presets=[
  ['Hvordan kom du i skole i dag?',['Gik','Cykel','Bus','Bil']]
 ];
 const blank=(i=0)=>({q:presets[i][0],labels:[...presets[i][1]],votes:[]});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d||typeof d.q!=='string'||!d.q.trim()||d.q.length>64||!Array.isArray(d.labels)||d.labels.length<2||d.labels.length>4||d.labels.some(l=>typeof l!=='string'||!l.trim()||l.length>16)||new Set(d.labels.map(l=>l.trim().toLocaleLowerCase('da'))).size!==d.labels.length||!Array.isArray(d.votes)||d.votes.length>500||d.votes.some(x=>!Number.isInteger(x)||x<0||x>=d.labels.length))return blank();return d}catch{return blank()}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d||typeof d.q!=='string'||!d.q.trim()||d.q.length>64||!Array.isArray(d.labels)||d.labels.length<2||d.labels.length>MAX_CHOICES||d.labels.some(l=>typeof l!=='string'||!l.trim()||l.length>16)||new Set(d.labels.map(l=>l.trim().toLocaleLowerCase('da'))).size!==d.labels.length||!Array.isArray(d.votes)||d.votes.length>500||d.votes.some(x=>!Number.isInteger(x)||x<0||x>=d.labels.length))return blank();return {...d,concealed:d.concealed===true}}catch{return blank()}}
 let poll=load(), mode='bar', view='vote', preset=0, round=0, solved=false;
 const fmt=new Intl.NumberFormat('da-DK',{maximumFractionDigits:1,minimumFractionDigits:1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(poll))}catch{}}
@@ -66,6 +93,7 @@ function text(x,y,value,size=14,anchor='middle',fill='#243c58'){return svg('text
 function counts(){const c=poll.labels.map(()=>0);for(const v of poll.votes)c[v]++;return c}
 function niceStep(goal){const pow=10**Math.floor(Math.log10(goal));return [1,2,5,10].find(x=>x*pow>=goal)*pow}
 function axisScale(max,dots){if(dots)return Math.max(4,max);if(max<=8)return 8;const step=niceStep(max/5);return Math.ceil(max/step)*step}
+function closedResult(){return poll.concealed===true}
 const chartCache=new WeakMap(), motion=matchMedia('(prefers-reduced-motion: reduce)');
 function draw(el, labels, vals, cfg={}){
  const b=el.getBoundingClientRect();if(!b.width||!b.height)return;
@@ -90,14 +118,45 @@ function draw(el, labels, vals, cfg={}){
   if(cfg.dots){const r=Math.min(10,col*.14,(bottom-top)/max*.38);for(let n=1;n<=v;n++)add(svg('circle',{cx:x,cy:y(n-.45),r,fill:ink,class:prev?.layout===layout&&n>prev.vals[i]?'dot':''}))}
   else if(tall>0){const bar=svg('rect',{x:x-bw/2,y:py,width:bw,height:tall,rx:Math.min(7,tall*.24),fill:ink});add(bar);if(!motion.matches&&prev?.layout===layout&&prev.vals[i]!==v){bar.style.transformOrigin=x+'px '+bottom+'px';bar.animate([{transform:'scaleY('+((bottom-y(prev.vals[i]))/tall)+')'},{transform:'scaleY(1)'}],{duration:270,easing:'ease-out'})}}
   add(text(x,Math.max(12,py-4),v,small?11:15));
-  const l=svg('text',{x,y:H-6,'text-anchor':'middle','font-weight':780,fill:'#243c58','font-size':Math.max(8,Math.min(small?11:15,(col-4)/Math.max(2,labels[i].length*.63)))},labels[i]);add(l);
+  const label=cfg.numbered?String(i+1):labels[i];
+  const l=svg('text',{x,y:H-6,'text-anchor':'middle','font-weight':780,fill:'#243c58','font-size':Math.max(8,Math.min(small?11:15,(col-4)/Math.max(2,label.length*.63)))},label);add(l);
  });
 }
-function refreshChart(){if(view==='vote'){const c=counts(),dots=mode==='dot'&&Math.max(...c)<=35;$('chartTitle').textContent=dots?'Én prik pr. stemme':'Stemmer';draw($('mainChart'),poll.labels,c,{dots})}else{
+function refreshChart(){if(view==='vote'){if(closedResult())return;const c=counts(),dots=mode==='dot'&&Math.max(...c)<=35;$('chartTitle').textContent=dots?'Én prik pr. stemme':'Stemmer';draw($('mainChart'),poll.labels,c,{dots,numbered:poll.labels.length>4})}else{
  const {labels,vals,min,max,cut}=levels[round];draw($('chartA'),labels,vals,{min:cut===0?min:0,max,unit:'Antal',step:max===40?(cut===0?2:10):(cut===0?5:15)});draw($('chartB'),labels,vals,{min:cut===1?min:0,max,unit:'Antal',step:max===40?(cut===1?2:10):(cut===1?5:15)});
  }}
-function updateVote(){const total=poll.votes.length;$('question').textContent=poll.q;$('total').textContent=total+(total===1?' stemme':' stemmer');$('undo').disabled=!total;const canDot=Math.max(...counts())<=35;$('dotMode').disabled=!canDot;$('dotMode').title=canDot?'':'Prikker kan vises med op til 35 stemmer pr. valg';if(!canDot)mode='bar';$('barMode').setAttribute('aria-pressed',mode==='bar');$('dotMode').setAttribute('aria-pressed',mode==='dot');Array.from($('voteButtons').children).forEach(b=>b.disabled=total>=500);refreshChart()}
-function makeVotes(){const box=$('voteButtons');box.style.setProperty('--n',poll.labels.length);box.replaceChildren();poll.labels.forEach((l,i)=>{const b=document.createElement('button'),icon=document.createElement('span');b.type='button';b.className='vote';b.style.setProperty('--choice',colors[i]);b.setAttribute('aria-label','Stem på '+l);icon.textContent=icons[i];icon.style.color=colors[i];icon.setAttribute('aria-hidden','true');b.append(icon,document.createTextNode(l));b.onclick=()=>{if(poll.votes.length>=500)return;poll.votes.push(i);save();updateVote();$('announce').textContent=l+': '+counts()[i]+' stemmer'};box.append(b)});updateVote()}
+function updateVote(){
+ const total=poll.votes.length,hidden=closedResult();
+ $('question').textContent=poll.q;
+ $('total').hidden=hidden;$('total').textContent=hidden?'':total+(total===1?' stemme':' stemmer');
+ $('undo').disabled=!hidden&&!total;
+ for(const id of ['pollChart','barMode','dotMode','tableOpen'])$(id).hidden=hidden;
+ $('secretPanel').hidden=!hidden;
+ $('visibility').textContent=hidden?'Vis resultat':'Skjul resultat';
+ const canDot=!hidden&&Math.max(...counts())<=35;
+ $('dotMode').disabled=!canDot;$('dotMode').title=hidden||canDot?'':'Prikker kan vises med op til 35 stemmer pr. valg';
+ if(!hidden&&!canDot)mode='bar';
+ $('barMode').setAttribute('aria-pressed',mode==='bar');$('dotMode').setAttribute('aria-pressed',mode==='dot');
+ Array.from($('voteButtons').children).forEach(b=>b.disabled=total>=500);
+ if(hidden){
+  if($('numbers').open)$('numbers').close();
+  $('numberRows').replaceChildren();
+  $('mainChart').replaceChildren();$('mainChart').removeAttribute('aria-label');
+  chartCache.delete($('mainChart'));
+ }
+ refreshChart();
+}
+function makeVotes(){
+ const box=$('voteButtons'), many=poll.labels.length>4;box.style.setProperty('--n',poll.labels.length);box.classList.toggle('many',many);box.replaceChildren();
+ poll.labels.forEach((l,i)=>{
+  const b=document.createElement('button'),icon=document.createElement('span');
+  b.type='button';b.className='vote';b.style.setProperty('--choice',colors[i]);b.setAttribute('aria-label','Stem på '+l);
+  icon.textContent=many?String(i+1):icons[i];icon.style.color=colors[i];icon.setAttribute('aria-hidden','true');if(many)icon.className='choice-no';
+  b.append(icon,document.createTextNode(l));
+  b.onclick=()=>{if(poll.votes.length>=500)return;poll.votes.push(i);save();updateVote();$('announce').textContent=closedResult()?'Stemme registreret':l+': '+counts()[i]+' stemmer'};
+  box.append(b)
+ });updateVote();
+}
 const levels=[
  {labels:['Ræv','Ugle'],vals:[34,36],min:30,max:40,cut:1,q:'Hvor ser forskellen størst ud?',hint:'Se på søjlerne. Sammenlign derefter tallene.',opts:['Diagram A','Diagram B','Ser lige stor ud'],answer:1,why:'B starter ved 30. Forskellen er stadig 2 i begge diagrammer.'},
  {labels:['Morgen','Middag'],vals:[50,55],min:45,max:60,cut:0,q:'Hvad er den rigtige forskel?',hint:'Brug tallene, ikke søjlernes højde.',opts:['5','10','15'],answer:0,why:'55 − 50 = 5. Det ændrer sig ikke, når aksen beskæres.'},
@@ -108,17 +167,39 @@ if(solved)return;if(i!==l.answer){$('feedback').textContent='Prøv igen. '+l.hin
 solved=true;b.classList.add('picked');$('feedback').textContent=l.why;$('next').textContent=round===levels.length-1?'Spil igen':'Næste';$('next').hidden=false;
 };$('answers').append(b)});refreshChart()}
 function changeView(v){view=v;$('voteView').hidden=v!=='vote';$('axisView').hidden=v!=='axis';$('voteTab').setAttribute('aria-pressed',v==='vote');$('axisTab').setAttribute('aria-pressed',v==='axis');if(v==='axis'&&!$('answers').children.length)renderRound();else refreshChart()}
-function fillEditor(d){$('qInput').value=d.q;for(let i=0;i<4;i++)$('o'+i).value=d.labels[i]||'';$('error').hidden=true}
+function editFields(){
+ const n=$('choiceFields').childElementCount;
+ $('addChoice').disabled=n>=MAX_CHOICES;$('removeChoice').disabled=n<=2;
+}
+function addField(value=''){
+ const i=$('choiceFields').childElementCount,label=document.createElement('label'),input=document.createElement('input');
+ input.id='o'+i;input.maxLength=16;input.required=i<2;input.value=value;
+ label.append('Valg '+(i+1),input);$('choiceFields').append(label);editFields();return input;
+}
+function fillEditor(d){
+ $('qInput').value=d.q;$('choiceFields').replaceChildren();
+ for(let i=0;i<Math.max(4,d.labels.length);i++)addField(d.labels[i]||'');
+ $('startHidden').checked=d.concealed===true;$('error').hidden=true;
+}
+$('addChoice').onclick=()=>{if($('choiceFields').childElementCount<MAX_CHOICES)addField().focus()};
+$('removeChoice').onclick=()=>{
+ if($('choiceFields').childElementCount<=2)return;
+ $('choiceFields').lastElementChild.remove();editFields();if($('removeChoice').disabled)$('addChoice').focus();
+};
+$('visibility').onclick=()=>{
+ poll.concealed=!closedResult();$('announce').textContent='';save();updateVote();
+ $('announce').textContent=closedResult()?'Resultatet er skjult':'Resultatet vises nu';
+};
 $('voteTab').onclick=()=>changeView('vote');$('axisTab').onclick=()=>changeView('axis');$('next').onclick=()=>{round=(round+1)%levels.length;renderRound();$('answers').firstChild.focus()};
-$('undo').onclick=()=>{if(!poll.votes.length)return;poll.votes.pop();save();updateVote();$('announce').textContent='Sidste stemme fjernet';if(!poll.votes.length)$('voteButtons').firstChild.focus()};
+$('undo').onclick=()=>{if(poll.votes.length){poll.votes.pop();save();updateVote()}if(closedResult()){$('announce').textContent='Fortryd behandlet';return}$('announce').textContent='Sidste stemme fjernet';if(!poll.votes.length)$('voteButtons').firstChild.focus()};
 $('barMode').onclick=()=>{mode='bar';updateVote()};$('dotMode').onclick=()=>{mode='dot';updateVote()};
 $('edit').onclick=()=>{fillEditor(poll);$('settings').showModal()};$('editClose').onclick=()=>$('settings').close();$('preset').onclick=()=>{preset=(preset+1)%presets.length;fillEditor(blank(preset))};$('editForm').onsubmit=e=>{
-e.preventDefault();const q=$('qInput').value.trim(),labels=Array.from({length:4},(_,i)=>$('o'+i).value.trim()).filter(Boolean);
+e.preventDefault();const q=$('qInput').value.trim(),labels=Array.from($('choiceFields').querySelectorAll('input'),input=>input.value.trim()).filter(Boolean);
 const err=!q?'Skriv et spørgsmål.':labels.length<2?'Skriv mindst to valg.':new Set(labels.map(x=>x.toLocaleLowerCase('da'))).size!==labels.length?'Hvert valg skal være forskelligt.':'';
 if(err){$('error').textContent=err;$('error').hidden=false;return}
-poll={q,labels,votes:[]};mode='bar';save();makeVotes();$('settings').close();$('voteButtons').firstChild.focus();
+poll={q,labels,votes:[],concealed:$('startHidden').checked};mode='bar';save();makeVotes();$('settings').close();$('voteButtons').firstChild.focus();
 };
-$('tableOpen').onclick=()=>{const c=counts(),n=poll.votes.length,t=$('numberRows');t.replaceChildren();for(let i=0;i<c.length;i++){const tr=t.insertRow();const th=document.createElement('th');th.scope='row';th.textContent=poll.labels[i];tr.append(th);tr.insertCell().textContent=c[i];tr.insertCell().textContent=n?fmt.format(c[i]*100/n)+' %':'–'}const tr=t.insertRow();const th=document.createElement('th');th.scope='row';th.textContent='I alt';tr.append(th);tr.insertCell().textContent=n;tr.insertCell().textContent=n?'100 %':'–';$('numbers').showModal()};
+$('tableOpen').onclick=()=>{if(closedResult())return;const c=counts(),n=poll.votes.length,t=$('numberRows');t.replaceChildren();for(let i=0;i<c.length;i++){const tr=t.insertRow();const th=document.createElement('th');th.scope='row';th.textContent=poll.labels[i];tr.append(th);tr.insertCell().textContent=c[i];tr.insertCell().textContent=n?fmt.format(c[i]*100/n)+' %':'–'}const tr=t.insertRow();const th=document.createElement('th');th.scope='row';th.textContent='I alt';tr.append(th);tr.insertCell().textContent=n;tr.insertCell().textContent=n?'100 %':'–';$('numbers').showModal()};
 $('tableClose').onclick=()=>$('numbers').close();
 $('full').hidden=!document.fullscreenEnabled;$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('announce').textContent='Fuld skærm er ikke tilgængelig her.'}};
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Luk fuld skærm':'Fuld skærm'});
