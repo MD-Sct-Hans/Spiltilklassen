@@ -1,0 +1,269 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="game:title" content="Talbyggerne"><meta name="game:subject" content="Matematik"><meta name="game:grades" content="0,1,2,3,4"><meta name="game:description" content="Byg en by med enere, tiere og hundreder."><title>Talbyggerne</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:20px;background:#fff8e9;color:#20364a;font:600 17px 'Trebuchet MS',system-ui,sans-serif}button,select,input{font:inherit;color:inherit;border:2px solid #d6e0df;background:white;border-radius:15px;min-height:44px;padding:10px 15px;max-width:100%}button,select,[data-lot]{cursor:pointer}button{box-shadow:0 3px #d6e0df}button:hover:not(:disabled),button.on{border-color:#159282;background:#e4faf2}button:active{transform:translateY(2px)}:focus-visible{outline:4px solid #e86c36;outline-offset:2px}button:disabled{opacity:.55;cursor:default}header,.row,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.between{justify-content:space-between}.row{justify-content:center}header{margin-bottom:20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1.6px;font-weight:1000}h1 span{color:#168477}h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.8px}p,small{line-height:1.45;color:#526779}small{font-size:14px}.shell{display:grid;grid-template-columns:1fr 350px;gap:18px}.panel,.map{border-radius:26px;box-shadow:0 6px 0 #e7dcc6,0 12px 30px #5e4d3110;border:2px solid #ebdfc9;background:#fffefa;padding:20px;min-width:0}.map{background:radial-gradient(ellipse at 50% 40%,#dcf8ed,#8adddf 76%);border-color:#fff;overflow:hidden;padding:0;position:relative}.map svg{width:100%;display:block}.tag{display:inline-block;background:#ffebac;border-radius:30px;padding:7px 12px;font-size:15px}.map .between{padding:15px 16px 0}.map .tag{background:#ffffffcc}.stack{display:flex;flex-direction:column;gap:13px}.lot{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px}.lot b{font-size:29px}.lot span{flex:1}.lot small{display:block}.bar{display:flex;gap:5px;margin:6px 0}.bar i{height:9px;flex:1;border-radius:8px;background:#e1e9e5}.bar .full{background:#15927c}button.go{background:#137965;color:white;border-color:#137965;box-shadow:0 4px #0e5148}button.go:hover:not(:disabled){background:#106655}#note{text-align:center;margin:15px auto}#work{text-align:center}#work>div{margin:12px auto}#board{display:flex;justify-content:center;align-items:stretch;gap:7px;flex-wrap:wrap;background:#eef5f3;border:2px dashed #bbd0c7;padding:12px;border-radius:18px}.column{flex:1 1 124px;min-width:0;max-width:310px;background:white;border-radius:15px;border-top:6px solid var(--c);padding:9px 5px}.column button{padding:6px;min-height:36px;font-size:15px;margin:3px}.blocks{display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;min-height:110px;margin:6px 0}.blocks button{box-shadow:none;background:none;border:0;margin:0;padding:2px;min-height:36px;min-width:36px}.piece{display:inline-block;vertical-align:middle;border:1px solid #233b4355;border-radius:2px;background-color:var(--c);background-image:linear-gradient(90deg,#ffffffaa 1px,transparent 1px),linear-gradient(#ffffffaa 1px,transparent 1px);background-size:var(--u) var(--u);width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));box-shadow:2px 3px #20364a40;position:relative}.cube{box-shadow:2px -2px var(--c),4px -4px #44556688,6px -6px var(--c),8px -8px #44556688,10px -10px var(--c);margin:10px 10px 0 0}.stock{touch-action:none;user-select:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:95px}.stock .piece{pointer-events:none}.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-50%);z-index:5}.answer{font-size:25px;width:165px;text-align:center}#feedback{font-size:19px;color:#9e4a1f}#feedback.win{color:#116e52}.big{font-size:clamp(26px,4vw,42px);color:#106c62}.spark{animation:pop .5s ease-out;transform-origin:center;transform-box:fill-box}@keyframes pop{50%{transform:scale(1.09)}}.pickLot:hover{filter:brightness(1.08)}.map select{font-size:16px}hr{width:100%;border:0;border-top:2px dashed #e6decb;margin:2px 0}[hidden]{display:none!important}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.map svg{max-height:54vh}.panel{padding:14px}.stack{gap:10px}body{padding:11px;font-size:16px}header{margin-bottom:12px}.lot{padding:7px}.row{gap:7px}button,select{font-size:15px;padding:8px 11px}.column{flex-basis:108px}.blocks{min-height:72px}#board{padding:6px}.map .between{padding:9px}.map select{max-width:100%}}
+</style>
+<style>
+#board{display:grid;grid-template-columns:repeat(var(--places),minmax(0,1fr));gap:6px;max-width:calc(var(--places)*315px);margin:auto}
+.column{display:flex;flex-direction:column;align-items:stretch;container-type:inline-size;max-width:none;padding:8px 3px}
+.column .qty{align-self:center;display:grid;place-items:center;min-width:40px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--c) 32%,white);font-size:23px;margin:6px auto 0;font-weight:900}
+.column .blocks{flex:1;align-items:center;gap:4px}
+.column>.trade{display:grid;gap:5px;min-height:77px;align-content:end}
+.column .trade button{margin:0;padding:2px;box-shadow:none}
+.column .short{display:none}
+@container(max-width:135px){.column strong{font-size:14px}.column small{font-size:12px}.column .blocks button{min-width:27px;min-height:31px}.column .blocks{gap:2px}.column .trade button{font-size:14px}}
+@container(max-width:108px){.column strong{font-size:13px}.column .blocks button{min-width:24px;padding:1px}.column .blocks{gap:1px}.column .piece[style*="--w:10"]{--u:4px!important}.column .piece[style*="--w:1;--h:10"]{--u:7px!important}}
+@container(max-width:75px){.column .long,.column small{display:none}.column .short{display:block;font-size:clamp(10px,20cqw,14px)}.column .trade button{font-size:12px;padding:0;letter-spacing:-.6px}.column .qty{font-size:19px;min-width:30px}.column .piece[style*="--w:10"]{--u:3px!important}.column .cube{margin:5px 5px 0 0;box-shadow:2px -2px #5566,4px -4px var(--c)}}
+@container(max-width:48px){.column .trade button{font-size:10px;word-spacing:-2px}.column .short{font-size:9px}.column .piece[style*="--w:10"]{--u:2.5px!important}.column .blocks button{padding:0}}
+@media(max-width:600px){#work{padding:10px 4px}body{padding:7px}#board{padding:4px;gap:3px}.column{padding:6px 1px}.stock{min-width:0;padding:6px;gap:4px}#work #stock{gap:5px}#board .column .blocks{min-height:75px}}
+</style>
+<style>
+.splitView{display:grid;grid-template-columns:repeat(var(--places),minmax(0,1fr));gap:clamp(3px,1vw,12px);max-width:calc(var(--places)*210px);margin:auto}
+.splitView label{min-width:0;container-type:inline-size;display:flex;align-items:center;flex-direction:column;border-radius:13px;border-top:5px solid var(--tone);background:color-mix(in srgb,var(--tone) 10%,white);padding:9px 2px 14px;cursor:text}
+.splitView strong{font-size:clamp(12px,14cqw,17px)}.splitView small{display:none}
+.splitView input{margin:8px auto 15px;text-align:center;padding:3px;font-size:23px;width:min(78px,90%);border-radius:11px}
+.models{display:flex;align-items:start;justify-content:center;flex-wrap:wrap;gap:7px;max-width:100%}
+.models svg{display:block;filter:drop-shadow(1px 2px 0 #23334738)}
+@container(max-width:87px){.splitView strong{display:none}.splitView small{display:block;color:#20364a;font-size:clamp(9px,20cqw,15px)}}
+@container(max-width:72px){.models{gap:4px}}
+</style><header><h1>🏗️ Tal<span>byggerne</span></h1><div class="row"><button onclick="home()">Min by</button><button onclick="teacher()">Lærerværksted</button><span class="tag" id="stars"></span></div></header>
+<main id="city" class="shell"><div class="map"><div class="between"><select id="district" aria-label="Område" onchange="area=+this.value;home()"></select><span id="limit" class="tag"></span></div><div id="scene"></div></div><aside class="panel stack" id="side"></aside></main>
+<main id="work" class="panel" hidden></main><div id="note"><small id="save"></small></div>
+<style>
+#demo{width:min(590px,96vw);border:0;border-radius:25px;padding:clamp(10px,3vw,24px);background:#fffaf0;color:#20364a;text-align:center;box-shadow:0 12px 70px #112a4755;max-height:94dvh}
+#demo::backdrop{background:#102f45a8}#demo h2{margin:8px 0;font-size:26px}#demo button{font-size:16px;padding:8px 12px}#movie{background:#e5f4ed;border-radius:18px;padding:12px 8px;overflow:hidden}#film{display:flex;justify-content:center;gap:6px;min-height:164px;align-items:stretch}.bin{background:white;border-radius:12px;border-top:5px solid var(--t);padding:7px 3px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}.bin strong{font-size:clamp(13px,3vw,17px);overflow-wrap:anywhere}.pile{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-content:center;flex:1;margin:7px 0}.token{display:grid;place-items:center;min-width:19px;min-height:21px}.chip{display:inline-block;background:#fff2b7;border:2px solid #e8ba47;border-radius:11px;padding:6px 12px;font-weight:bold}.bin .chip{margin:auto;min-width:52px;font-size:20px}.lit{box-shadow:inset 0 0 0 3px #1a967d;background:#f5fff7}.fade{opacity:.12}.num{font-size:32px;display:inline-block;padding:6px;min-width:42px;border-radius:10px}#caption{min-height:3em;color:#173d3a;display:grid;align-items:center;margin:9px auto;font-size:18px}#action{min-height:42px;display:grid;place-items:center;margin-bottom:8px}#track{display:flex;gap:5px;margin:12px 0}#track i{height:6px;border-radius:5px;background:#d3deda;flex:1}#track i.seen{background:#168477}#watch{background:#fff0bf;border-color:#efcf75}#demo .between{gap:4px}#demo .row{gap:6px}#demo .go{margin-top:12px;min-width:140px}#demo .piece{flex-shrink:0}#demo .cube{margin:6px 7px 0 0;box-shadow:2px -2px #5559,4px -4px var(--c),6px -6px #5559}
+@media(max-width:480px){#demo button{padding:7px 9px;font-size:14px}#demo h2{font-size:22px}#caption{font-size:16px}.pile{gap:3px}}
+</style>
+<dialog id="demo" aria-labelledby="sample">
+<div class="between"><span class="tag" id="step"></span><button aria-label="Luk eksempel" onclick="closeFilm()">✕</button></div>
+<h2 id="sample"></h2><div id="movie"><div id="action"></div><div id="film"></div></div>
+<p id="caption" aria-live="polite"></p><div id="track"></div>
+<div class="row"><button id="back" onclick="seek(-1)">← Tilbage</button><button id="pause" onclick="toggleFilm()">Ⅱ Pause</button><button id="forward" onclick="seek(1)">Næste →</button></div>
+<button class="go" onclick="closeFilm()">Prøv selv →</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('da-DK'),sum=a=>a.reduce((s,n,i)=>s+n*10**i,0),rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)],caps=[10,20,100,500,1000,10000,100000],areas=['Campingpladsen','Landsbyen','Villakvarteret','Skolekvarteret','Storbyen','Industrikvarteret','Rumstationen'],projects=['Teltplads,Kiosk,Træhytte','Bageri,Bondegård,Mølle','Villa,Isbutik,Dyreklinik','Skole,Bibliotek,Idrætshal','Brandstation,Hotel,Biograf','Fabrik,Lager,Værksted','Rumhavn,Observatorium,Månebase'].map(x=>x.split(',')),icons=['⛺','🍦','🪵','🥨','🐮','🌾','🏡','🍧','🐾','🎒','📚','⚽','🚒','🛎️','🎬','⚙️','📦','🔧','🚀','🔭','🌙'],units=['Enere','Tiere','Hundreder','Tusinder','Titusinder','Hundredtusinder'],colors=['#ffc338','#59c580','#59adf0','#f37661','#b78ae5','#49c9cb'],types=['Byg tallet','Aflæs klodserne','Veksl','Opdel tallet','Sammenlign','Læg sammen','Træk fra'],decos=['🌳','🌷','🛝','⛲','🐕','🌻','🦕'],vehicles=['🚜','🚚','🚛','🚐','🚒','🏗️','🚀'],key='talbyggerne-v1';
+let data={p:Array(21).fill(0),d:Array(7).fill(null),a:0,quests:{}},saved=true;
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{saved=false}
+let area=data.a,id,q,blocks=[],free=false,cap=100,won=false,decoration=false,tool=0;
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{saved=false}$('save').textContent=saved?'Gemt på enheden ✓':'Browseren kan ikke gemme byen. Fremskridt gælder kun i denne fane.';$('stars').textContent='⭐ '+data.p.reduce((a,b)=>a+b,0)+' / 63'}
+const complete=a=>data.p.slice(a*3,a*3+3).filter(n=>n===3).length,unlocked=a=>!a||complete(a-1)>=2;
+function bar(n){return '<div class="bar">'+[1,2,3].map(x=>'<i class="'+(x<=n?'full':'')+'"></i>').join('')+'</div>'}
+const poly=(points,c)=>'<polygon points="'+points+'" fill="'+c+'"/>',text=(x,y,s,z=25,c='#20364a')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" font-weight="bold" fill="'+c+'">'+s+'</text>',group=(x,y,s,extra='')=>'<g transform="translate('+x+' '+y+')" '+extra+'>'+s+'</g>',diamond=(w,h,c)=>poly('0,-'+h+' '+w+',0 0,'+h+' -'+w+',0',c);
+function box(w,h,a,b,c){return poly('-'+w+',0 0,'+w/2+' 0,'+(w/2-h)+' -'+w+','+(-h),a)+poly(w+',0 0,'+w/2+' 0,'+(w/2-h)+' '+w+','+(-h),b)+group(0,-h,diamond(w,w/2,c))}
+function tree(x,y){return group(x,y,'<ellipse cy="2" rx="18" ry="8" fill="#41894d66"/><rect x="-4" y="-25" width="8" height="27" fill="#91522e"/><ellipse cy="-31" rx="17" ry="24" fill="#19845d"/><ellipse cx="-5" cy="-36" rx="12" ry="17" fill="#58b950"/>')}
+function building(i){
+ let j=area*3+i,n=data.p[j],c=['#df6445','#178f91','#6655b3'][i],s=diamond(90,45,'#70b760')+group(0,-4,diamond(89,44,'#ffe0a2'));
+ if(!n)return s+'<path d="M-70 -4L0 -39 70 -4 0 31Z" stroke="#b48543" fill="none" stroke-width="3" stroke-dasharray="7 5"/><circle cy="-9" r="22" fill="#126c60" stroke="white" stroke-width="4"/>'+text(0,0,'+',29,'white');
+ if(n===3&&j===0)return s+poly('-65,0 -10,-60 42,-38 62,14 4,25','#e87b34')+poly('-65,0 -10,-60 4,25','#ffc558')+poly('-41,8 -13,-32 -10,19','#74412e')+text(42,19,'🔥',31);
+ if(n===3&&area===6)return s+box(63,12,'#8da0c7','#52658d','#dce9ff')+text(0,0,icons[j],74);
+ let h=n===1?10:35+(area>=4?24:0)+i*4;
+ s+=box(57,h,'#ffecb6','#eab375','#ffce7e');
+ if(n>=2){s+='<path d="M-39 9v-23l17 8v24" fill="#85503b"/>';for(let k=0;k<(h>55?2:1);k++)s+=group(0,-k*23,'<path d="M10 14v-14l15 -7v14z M32 3v-14l15 -7v14z" fill="#5bbecb" stroke="#fff9dc" stroke-width="3"/>')}
+ if(n===3)s+=group(0,-h,box(64,8,c,'#8e4842',c)+poly('-64,-8 0,-55 64,-8 0,24','#0001')+poly('-64,-8 0,-55 0,24','#fff3')+text(0,-6,icons[j],31));
+ else s+=text(0,-h-9,'🏗️',48);
+ if(n===3&&j===4)s+=text(39,10,'🐄',35);
+ if(n===3&&j===12)s+=text(39,14,'🚒',42);
+ if(n===3&&j===5)s+=text(-26,-13,'✳️',47);
+ return s
+}
+function scene(){
+ let s='<svg viewBox="0 0 760 490" aria-label="Bykort"><defs><pattern id="waves" width="85" height="64" patternUnits="userSpaceOnUse"><path d="M12 30q8 6 16 0q8 6 16 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/></pattern></defs><rect width="760" height="490" fill="url(#waves)"/>';
+ s+=group(380,266,diamond(363,181,'#43b9c9')+group(0,-9,box(350,22,'#bb8253','#996745','#94d56b'))+group(0,-31,diamond(345,172,'#b4e372')));
+ s+='<path d="M102 199L439 368 M319 102L656 270 M105 271L441 103 M319 369L656 201" stroke="#f6edd3" stroke-width="34" fill="none"/><path d="M102 199L439 368 M319 102L656 270 M105 271L441 103 M319 369L656 201" stroke="#81969b" stroke-width="25" fill="none"/><path d="M102 199L439 368 M319 102L656 270 M105 271L441 103 M319 369L656 201" stroke="#fff3c9" stroke-width="2" stroke-dasharray="10 9" fill="none"/>';
+ for(let [x,y] of [[333,106],[374,88],[405,108],[93,237],[122,245],[166,227],[601,232],[649,243],[672,222],[360,390],[399,386]])s+=tree(x,y);
+ s+=group(380,231,'<ellipse rx="66" ry="33" fill="#f3e5b3"/><ellipse rx="57" ry="26" fill="#57c9de"/><ellipse rx="46" ry="19" fill="#35aec9"/>'+text(0,4,'🦆',30));
+ [[239,167],[521,167],[380,311]].forEach(([x,y],i)=>{let n=data.p[area*3+i];s+=group(x,y,building(i)+'<rect x="-78" y="34" width="156" height="29" rx="12" fill="#fffdf3" stroke="#cfb88c" stroke-width="2"/>'+text(0,54,projects[area][i]+(n===3?' ✓':''),16),'class="pickLot" data-lot="'+i+'" onclick="begin('+i+')"')});
+ if(complete(area))s+=text(495,307,vehicles[area],38)+text(258,300,'👷',33);
+ if(data.d[area]!=null)s+=text(380,130,decos[data.d[area]],34);
+ return s+'</svg>'
+}
+function home(){
+ free=false;data.a=area;save();$('work').hidden=true;$('city').hidden=false;
+ $('district').innerHTML=areas.map((x,i)=>'<option value="'+i+'" '+(unlocked(i)?'':'disabled')+' '+(area===i?'selected':'')+'>'+(unlocked(i)?'':'🔒 ')+(i+1)+' · '+x+'</option>').join('');
+ $('limit').textContent='Tal til '+fmt(caps[area]);$('scene').innerHTML=scene();
+ let n=complete(area);
+ $('side').innerHTML='<h2>'+['Vælg en byggegrund','Byg videre','Flot bygget!','Området er færdigt'][n]+'</h2>'+(area<6&&n<2?'<p>Byg 2 for at åbne '+areas[area+1]+'.</p>':'')+projects[area].map((x,i)=>{let v=data.p[area*3+i];return '<button class="lot" onclick="begin('+i+')" '+(v===3?'disabled':'')+'><b>'+icons[area*3+i]+'</b><span>'+x+bar(v)+'<small>'+(v===3?'Færdig':v+'/3')+'</small></span>'+(v===3?'✓':'→')+'</button>'}).join('')+(n>=2&&area<6?'<button class="go" onclick="area++;home()">Til '+areas[area+1]+' →</button>':'')+'<hr>'+(n?'<strong>'+vehicles[area]+' Vælg pynt</strong><div class="row">'+decos.slice(0,Math.min(7,data.p.filter(x=>x===3).length+1)).map((x,i)=>'<button aria-label="Vælg '+x+'" onclick="data.d[area]='+i+';home()">'+x+'</button>').join('')+'</div>':'<small>🔒 Pynt efter første bygning</small>')
+}
+const digits=n=>Array.from({length:String(cap).length},(_,i)=>Math.floor(n/10**i)%10),blank=()=>digits(0);
+function begin(i){
+ id=area*3+i;if(data.p[id]===3)return;
+ free=false;cap=caps[area];let stage=data.p[id],kind=[[0,1,2],[0,4,5],[1,0,6]][i][stage];
+ if(area>0)kind=[[0,3,2],[1,5,4],[0,6,2]][i][stage];
+ if(area>=2&&stage===2&&i===2)kind=pick([3,5,6]);
+ let a=rand(Math.max(2,Math.floor(cap*.16)),cap),b=rand(1,a-1),k=rand(0,String(cap).length-2);
+ if(kind===2)a=10**(k+1);
+ if(kind===3)a=rand(Math.min(10**(String(cap-1).length-1),cap),cap);
+ if(kind===4){b=rand(1,cap);if(b===a&&Math.random()<.5)b--}
+ q=data.quests[id]||{kind,a,b,k};data.quests[id]=q;save();won=false;blocks=blank();
+ if(q.kind===1)blocks=digits(q.a);
+ if(q.kind===2)blocks[q.k]=10;
+ if(q.kind===6)blocks=digits(q.a);
+ if(q.kind===5)blocks=digits(q.b);
+ show()
+}
+function teacher(){free=true;won=false;cap=caps[tool];blocks=blank();q={kind:0};show()}
+function splitView(n){
+ let ds=digits(n);
+ return '<div class="splitView" style="--places:'+ds.length+'">'+ds.map((count,i)=>{
+ let w=i%3===2?10:1,h=i%3?10:1,d=i>=3?2:0,lines='';
+ for(let x=1;x<w;x++)lines+='M'+x+' 0v'+h;
+ for(let y=1;y<h;y++)lines+='M0 '+y+'h'+w;
+ let size=i%3===2?'min(42cqw,55px)':i%3===1?'min(11cqw,10px)':'min(22cqw,22px)';
+ let model='<svg aria-hidden="true" style="width:'+size+'" viewBox="0 -'+d+' '+(w+d)+' '+(h+d)+'" fill="'+colors[i]+'">'+(d?'<path d="M0 0l2 -2h'+w+'l-2 2Z" opacity=".65"/><path d="M'+w+' 0l2 -2v'+h+'l-2 2Z" fill="#41536c"/>':'')+'<rect width="'+w+'" height="'+h+'" rx=".08"/><path d="'+lines+'" stroke="white" stroke-width=".15"/></svg>';
+ return '<label style="--tone:'+colors[i]+'"><strong>'+units[i]+'</strong><small>'+fmt(10**i)+'</small><input aria-label="'+units[i]+'" id="digit'+i+'" maxlength="1" autocomplete="off" inputmode="numeric"><span class="models">'+model+'</span></label>'
+ }).reverse().join('')+'</div>'
+}
+function show(){
+ $('city').hidden=true;$('work').hidden=false;
+ let {kind:t,a,b,k}=q,head='',intro='',controls='';
+ if(free){head='Lærerværksted';intro='Byg og veksl frit.';controls='<select aria-label="Talområde" onchange="tool=+this.value;teacher()">'+caps.map((c,i)=>'<option value="'+i+'" '+(tool===i?'selected':'')+'>Tal til '+fmt(c)+'</option>').join('')+'</select><button onclick="blocks=digits(rand(1,cap));draw()">Tilfældigt tal</button><button onclick="blocks=digits(sum(blocks));draw()">Saml alle tiere</button><label><input id="reveal" type="checkbox" checked onchange="draw()" style="min-height:auto"> Vis tal</label>'}
+ else{
+ head=['Byg tallet '+fmt(a),'Hvilket tal ser du?','Veksl 10 '+units[k].toLowerCase(),'Opdel '+fmt(a),'Hvilket tegn passer?',t===5?fmt(b)+' + '+fmt(a-b):'',t===6?fmt(a)+' − '+fmt(b):''][t];
+ intro=['Tryk eller træk. Tryk igen for at fjerne.','Tæl klodsernes værdi. Skriv tallet.','Tryk på 10 → 1.','Skriv ét ciffer i hvert felt.','Tryk på det rigtige tegn.','Tilføj '+fmt(a-b)+'.','Fjern '+fmt(b)+'.'][t];
+ controls='<span class="tag">'+icons[id]+' '+projects[area][id%3]+' · '+(data.p[id]+1)+'/3</span>'
+ }
+ let exercise=t===4?'<div class="row big">'+fmt(a)+['&lt;','=','&gt;'].map((x,i)=>'<button class="big" onclick="check('+(i-1)+')">'+x+'</button>').join('')+fmt(b)+'</div>':t===3?splitView(a):'<div id="stock" class="row"></div><div id="board"></div>'+(t===1?'<input id="number" class="answer" aria-label="Dit svar" inputmode="numeric" placeholder="Dit svar">':'');
+ $('work').innerHTML='<div class="row">'+controls+'</div><h2>'+head+'</h2><p>'+intro+'</p><div id="exercise">'+exercise+'</div><div id="feedback" aria-live="polite"></div><div class="row" id="buttons">'+(!free?'<button id="watch" onclick="watch()">▶ Vis mig hvordan</button>':'')+((free||[0,5,6].includes(t))?'<button onclick="resetBoard()">'+(free?'Ryd':'Start forfra')+'</button>':'')+(!free&&t!==4?'<button class="go" onclick="check()">Tjek svar</button>':'')+'</div>';
+ if($('board'))draw();window.scrollTo(0,0);
+ $('work').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!won&&!free)check()};
+}
+function resetBoard(){blocks=free?blank():q.kind===6?digits(q.a):q.kind===5?digits(q.b):blank();draw()}
+function piece(i,u=6){let j=i%3;return '<span class="piece '+(i>=3?'cube':'')+'" style="--c:'+colors[i]+';--u:'+u+'px;--w:'+(j===2?10:1)+';--h:'+(j?10:1)+'"></span>'}
+function draw(){
+ let locked=q.kind===1,exchange=q.kind===2,take=q.kind===6;
+ $('stock').innerHTML=locked||exchange||take?'':blocks.map((_,i)=>'<button class="stock" data-source="'+i+'" onclick="add('+i+')" aria-label="Tilføj '+fmt(10**i)+'">'+piece(i,i%3===0?17:5)+' +'+fmt(10**i)+'</button>').reverse().join('');
+ $('board').style.setProperty('--places',blocks.length);
+ $('board').innerHTML=blocks.map((n,i)=>'<div class="column" style="--c:'+colors[i]+'"><strong class="long">'+units[i]+'</strong><strong class="short" title="'+units[i]+'">'+fmt(10**i)+'</strong><div><small>'+fmt(10**i)+' pr. klods</small></div><span class="qty" aria-label="'+units[i]+': '+n+'">'+n+'</span><div class="blocks">'+Array.from({length:n},()=>locked||exchange?piece(i,i%3===0?19:i%3===1?10:6):'<button aria-label="Fjern '+fmt(10**i)+'" onclick="remove('+i+')">'+piece(i,i%3===0?19:i%3===1?10:6)+'</button>').join('')+'</div><div class="trade">'+(!locked?((i<blocks.length-1?'<button '+(n<10?'disabled':'')+' onclick="trade('+i+',1)">10 → 1</button>':'')+(i>0?'<button '+(!n?'disabled':'')+' onclick="trade('+i+',-1)">1 → 10</button>':'')) :'')+'</div></div>').reverse().join('');
+ $('feedback').textContent=free&&$('reveal').checked?'I alt '+fmt(sum(blocks)):'';
+}
+function tell(s){$('feedback').textContent=s}
+function add(i){if(won)return;if(sum(blocks)+10**i>cap)return tell('Der er plads til højst '+fmt(cap)+'.');if(blocks[i]>=19)return tell('Veksl 10 til 1, før du lægger flere på.');blocks[i]++;draw()}
+function remove(i){if(!won&&blocks[i]){blocks[i]--;draw()}}
+function trade(i,d){if(won)return;if(d===1&&blocks[i]>=10){blocks[i]-=10;blocks[i+1]++}else if(d===-1&&blocks[i]){if(blocks[i-1]>=20)return tell('Brug nogle af de små klodser først.');blocks[i]--;blocks[i-1]+=10}draw()}
+function hint(){
+ let {a,b,k,kind:t}=q;
+ tell(['Begynd med den største plads. '+fmt(a)+' = '+digits(a).map((v,i)=>v?fmt(v*10**i):'').filter(Boolean).reverse().join(' + '),'Gang antallet i hver kolonne med værdien pr. klods. Læg derefter sammen.','Find kolonnen med ti klodser, og tryk på 10 → 1.','Det sidste ciffer hører til enerne. Fortsæt fra højre mod venstre.','Den åbne side af tegnet vender mod det største tal. Brug = ved samme værdi.','Del '+fmt(a-b)+' op i pladsværdier. Du har nu '+fmt(sum(blocks))+'.','Tryk på 1 → 10 for at dele en større klods. Du har nu '+fmt(sum(blocks))+'.'][t])
+}
+function check(choice){
+ if(won||free)return;
+ let {a,b,k,kind:t}=q,goal=t===6?a-b:a,v=sum(blocks);
+ if(t===4){if(choice!==Math.sign(a-b))return hint()}
+ else if(t===3){for(let i=0;i<blocks.length;i++)if($('digit'+i).value!==String(digits(a)[i]))return tell('Kig igen på '+units[i].toLowerCase()+'. Skriv også 0, hvis pladsen er tom.')}
+ else if(t===2){if(blocks[k+1]!==1)return hint()}
+ else{
+ if(t===1){let s=$('number').value.trim().replace(/\./g,'');if(!/^\d+$/.test(s))return tell('Skriv et helt tal.');v=Number(s)}
+ if(v!==goal)return tell(v<goal?'Der mangler lidt. Prøv igen.':'Det er for meget. Prøv igen.')
+ }
+ won=true;data.p[id]++;delete data.quests[id];save();let done=data.p[id]===3;
+ $('exercise').inert=true;$('feedback').className='win spark';
+ tell('⭐ '+(done?projects[area][id%3]+' er færdig!':'Flot!'));
+ $('buttons').innerHTML=done?'<button class="go" onclick="home()">Se byen →</button>':'<button class="go" id="nextTask">Næste opgave →</button>';
+ if(!done){
+  const lot=id%3;
+  $('nextTask').onclick=()=>{if(won)begin(lot)};
+  $('nextTask').focus({preventScroll:true})
+ }
+}
+let drag;
+document.addEventListener('pointerdown',e=>{let b=e.target.closest('[data-source]');if(!b||won)return;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};b.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;if(!d.copy&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){d.copy=d.b.cloneNode(true);d.copy.classList.add('ghost');document.body.append(d.copy)}if(d.copy){d.copy.style.left=e.clientX+'px';d.copy.style.top=e.clientY+'px'}});
+document.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;drag=null;if(!d.copy)return;d.copy.remove();if($('board')?.contains(document.elementFromPoint(e.clientX,e.clientY)))add(+d.b.dataset.source);let stop=x=>{x.stopImmediatePropagation();x.preventDefault()};d.b.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>d.b.removeEventListener('click',stop,true),350)});
+document.addEventListener('pointercancel',()=>{drag?.copy?.remove();drag=null});home()
+let frames=[],pos=0,playing=false,ended=false,timer,anims=[];
+function lesson(){
+ const t=q.kind,low=cap===10,frameset=[];
+ let title='',base=0;
+ function step(caption,action,counts,focus=-1,fx='',arg=0){
+  frameset.push({caption,action,counts,focus,fx,arg,base})
+ }
+ if(t===0){
+  const n=low?(q.a===4?6:4):cap<=100?(q.a===13?16:13):(q.a===123?124:123),d=digits(n);title='Byg '+n;
+  let now=d.map(()=>0);
+  for(let i=d.length-1;i>=0;i--)if(d[i]){
+   now[i]=d[i];step('Tryk '+(d[i]===1?'én gang':d[i]+' gange')+' på +'+fmt(10**i)+'.','+'+fmt(10**i),[...now],i,'add',d[i])
+  }
+  step('Tæl efter. Tryk så på Tjek svar.',n+' i alt',d)
+ }else if(t===1){
+  const n=low?(q.a===5?4:5):cap<=100?(q.a===14?12:14):(q.a===132?142:132),d=digits(n);title='Aflæs klodserne';
+  let parts=[];
+  for(let i=d.length-1;i>=0;i--)if(d[i]){
+   parts.push(d[i]*10**i);step('Tæl '+units[i].toLowerCase()+'.',parts.join(' + '),d,i,'count',d[i])
+  }
+  step('Skriv '+n+' i svarfeltet.',parts.length>1?parts.join(' + ')+' = '+n:'Svar: '+n,d)
+ }else if(t===2){
+  base=q.k;title='Veksl 10 til 1';
+  step('Find de ti klodser.',fmt(10**(base+1))+' i alt',[10,0],0,'count',10);
+  step('Tryk på 10 → 1 under klodserne.','10 → 1',[10,0],0,'join');
+  step('Én større klods har samme værdi.',fmt(10**(base+1))+' i alt',[0,1],1,'add',1)
+ }else if(t===3){
+  let n=cap<=100?(q.a===16?14:16):cap<=1000?(q.a===204?305:204):(cap===10000?3024:30214);
+  if(q.a===n)n++;title='Opdel '+fmt(n);let d=digits(n),filled=d.map(()=>null);
+  for(let i=0;i<d.length;i++){
+   filled[i]=d[i];step(d[i]?'Skriv '+d[i]+' under '+units[i].toLowerCase()+'.':'Ingen '+units[i].toLowerCase()+'. Skriv 0.',String(n),[...filled],i,'digit')
+  }
+ }else if(t===4){
+  title='Vælg tegnet';
+  for(let [x,y,sign] of [[3,5,'<'],[6,2,'>'],[4,4,'=']]){
+   step('Se på de to tal.',x+'   ?   '+y,[x,y],-1,'compare','?');
+   step(x===y?'Samme antal. Vælg =.':'Åbningen vender mod det største tal.',x+' '+sign+' '+y,[x,y],x===y?-1:x>y?0:1,'compare',sign)
+  }
+ }else if(t===5){
+  const a=low?3:cap===20?12:23,b=q.a===a+2?3:2;title=a+' + '+b;
+  step('Start med '+a+'.','Start',digits(a));
+  step('Tryk '+b+' gange på +1.','+1',digits(a+b),0,'add',b);
+  step('Tryk på Tjek svar.',title+' = '+(a+b),digits(a+b))
+ }else{
+  const a=low?7:cap===20?11:21,b=q.b===3?4:3;title=a+' − '+b;
+  step('Start med '+a+'.','Start',digits(a));
+  let d=digits(a);
+  if(!low){
+   step('Kun én ener. Tryk på 1 → 10 under tierne.','1 → 10',d,1,'count',1);
+   d=digits(a);d[1]--;d[0]+=10;step('Nu har du 11 enere.','1 tier = 10 enere',[...d],0,'add',10)
+  }
+  step('Tryk på '+b+' enere for at fjerne dem.','− '+b,d,0,'remove',b);
+  step('Tryk på Tjek svar.',title+' = '+(a-b),digits(a-b))
+ }
+ $('sample').textContent=title;return frameset
+}
+function animatePart(el,keys,delay=0,duration=530){
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let a=el.animate(keys,{delay,duration,fill:'both',easing:'ease-in-out'});anims.push(a);if(!playing)a.finish()
+}
+function clearFilm(){clearTimeout(timer);anims.forEach(a=>a.cancel());anims=[]}
+function frame(){
+ clearFilm();ended=!playing&&pos===frames.length-1;
+ const {caption,action,counts,focus,fx,arg,base}=frames[pos],digit=fx==='digit',compare=fx==='compare';
+ $('caption').textContent=caption;$('step').textContent='Eksempel · '+(pos+1)+' / '+frames.length;
+ $('action').innerHTML='';let chip=document.createElement('span');chip.className='chip';chip.textContent=action;$('action').append(chip);
+ if(digit){chip.innerHTML=Array.from(action).map((v,i)=>'<span class="num '+(action.length-i-1===focus?'lit':'')+'">'+v+'</span>').join('')}
+ let cols=counts.map((n,i)=>{
+  let k=compare?0:i+base;
+  let tokens=digit?'<div class="pile"><span class="chip">'+(n===null?' ':n)+'</span></div>':'<div class="pile">'+Array.from({length:n},(_,j)=>'<span class="token '+(fx==='remove'&&i===focus&&j>=n-arg?'fade':'')+'">'+piece(k,k%3===0?17:k%3===1?6:3)+'</span>').join('')+'</div>';
+  return '<div id="bin'+i+'" class="bin '+(i===focus?'lit':'')+'" style="--t:'+colors[k]+'"><strong>'+(compare?n:units[k])+'</strong>'+tokens+(fx==='join'&&i===0?'<span class="chip">10 → 1</span>':'')+'</div>'
+ });
+ $('film').innerHTML=compare?cols.join('<span class="num" style="align-self:center"></span>'):cols.reverse().join('');
+ $('track').innerHTML=frames.map((_,i)=>'<i class="'+(i<=pos?'seen':'')+'"></i>').join('');
+ $('back').disabled=pos===0;$('forward').disabled=pos===frames.length-1;
+ const pulse=[{transform:'scale(1)'},{transform:'scale(1.2)',background:'#ffe89a'},{transform:'scale(1)'}];
+ if(compare){let sign=$('film').querySelector('.num');sign.textContent=arg;animatePart(sign,pulse,300)}
+ if(focus>=0){
+  let bin=$('bin'+focus),tokens=[...bin.querySelectorAll('.token')];
+  if(digit)animatePart(bin.querySelector('.chip'),[{opacity:0,transform:'translateY(-85px)'},{opacity:1,transform:'translateY(0)'}],300);
+  if(fx==='add'){animatePart(chip,pulse);let r=chip.getBoundingClientRect();tokens.slice(-arg).forEach((el,i)=>{let b=el.getBoundingClientRect();animatePart(el,[{opacity:0,transform:'translate('+(r.left+r.width/2-b.left-b.width/2)+'px,'+(r.top-b.top)+'px)'},{opacity:1,transform:'translate(0,0)'}],230+i*245)})}
+  if(fx==='count')tokens.forEach((el,i)=>animatePart(el,pulse,i*290));
+  if(fx==='remove')tokens.slice(-arg).reverse().forEach((el,i)=>animatePart(el,[{opacity:1},{opacity:1,transform:'scale(1.24)',background:'#ff997c'},{opacity:.12,transform:'scale(.8)'}],300+i*500));
+  if(fx==='join'&&playing){animatePart(bin.querySelector('.chip'),pulse);let r=$('bin1').getBoundingClientRect();tokens.forEach((el,i)=>{let b=el.getBoundingClientRect();animatePart(el,[{opacity:1},{opacity:0,transform:'translate('+(r.left+r.width/2-b.left)+'px,'+(r.top+r.height/2-b.top)+'px) scale(.4)'}],1200+i*80,800)})}
+ }
+ schedule()
+}
+function schedule(){
+ $('pause').textContent=playing?'Ⅱ Pause':ended?'↻ Se igen':'▶ Fortsæt';
+ if(playing)timer=setTimeout(()=>{if(pos+1<frames.length){pos++;frame()}else{playing=false;ended=true;schedule()}},Math.max(3300,...anims.map(a=>a.effect.getComputedTiming().endTime+1000)))
+}
+function watch(){frames=lesson();pos=0;playing=true;$('demo').showModal();frame()}
+function seek(d){playing=false;pos=Math.max(0,Math.min(frames.length-1,pos+d));frame()}
+function toggleFilm(){clearTimeout(timer);if(playing){playing=false;anims.forEach(a=>a.pause());schedule()}else{playing=true;if(ended){pos=0;frame()}else{anims.forEach(a=>{if(a.playState==='paused')a.play()});schedule()}}}
+function closeFilm(){$('demo').close()}
+$('demo').onclose=()=>{playing=false;clearFilm()}
+</script></html>
