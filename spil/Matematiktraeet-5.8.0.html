@@ -1,4 +1,4 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.11 Tree First</title>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.14 Tree First</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#173b38;background:#e8f3e6}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f2ad46;outline-offset:2px}.top{background:#174b46;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 22px;flex-wrap:wrap}.top h1{font-size:1.35rem;margin:0}.top small{color:#bde3d5}.button{border:0;background:#176c57;color:#fff;border-radius:12px;padding:11px 15px;font-weight:700}.button:hover{background:#145443}.button.alt{color:#255950;background:#e8f6ee}.button.ghost{background:#ffffff22;color:#fff}.main{max-width:1450px;margin:auto;padding:16px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar p{margin:0;color:#4e7069;font-size:.9rem}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 385px;gap:14px}.treepanel{position:relative;min-height:750px;overflow:hidden;border:1px solid #cfe4d5;border-radius:25px;background:linear-gradient(#dff5f9 0%,#e8f8f4 60%,#d7eabc 61%,#c4dfaa 100%);box-shadow:0 9px 30px #22543d16}.treepanel:before{content:'';position:absolute;right:7%;top:6%;background:#ffe6a3;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 14px #ffe8ab55}.treepanel svg{display:block;width:100%;height:730px;max-width:100%;overflow:visible}.treepanel .branchline{stroke:#8b5c38;stroke-width:28;stroke-linecap:round;fill:none}.treepanel .branchline.active{stroke:#55853a}.treepanel .twig{stroke:#93633f;stroke-width:8;fill:none;stroke-linecap:round}.treepanel .twig.active{stroke:#5b9a4e}.branchlabel{font-size:13px;font-weight:750;fill:#214b35;paint-order:stroke;stroke:#e2f3d9;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.branch-click{cursor:pointer}.branch-click:focus-visible{outline:none;filter:drop-shadow(0 0 5px #d47d1a)}.branch-click:focus-visible .branch-disc{stroke:#e4a51a;stroke-width:6}.branch-disc{fill:#d5efba;stroke:#5da269;stroke-width:3}.branch-click.selected .branch-disc{fill:#fbedb7;stroke:#dfaa53;stroke-width:5}.branch-click:not(.ready) .branch-disc{fill:#e9e8dc;stroke:#a5aaa1}.branchtext{font-size:14px;font-weight:800;fill:#234837;text-anchor:middle;pointer-events:none}.branchsmall{font-size:11px;fill:#58776a;text-anchor:middle;pointer-events:none}.trunklabel{font-size:28px;fill:#fff8e6;text-anchor:middle;font-weight:900;paint-order:stroke;stroke:#754e32;stroke-width:4}.ground{fill:#a9cf91}.side{background:#fff;border:1px solid #d4e4d9;border-radius:25px;padding:20px;box-shadow:0 9px 30px #22543d12;min-height:400px;max-height:800px;overflow:auto}.side h2{margin:0 0 5px;font-size:1.28rem}.side .hint{color:#61776d;font-size:.88rem;line-height:1.45}.close{border:0;color:#547a6b;background:#f0f6f1;border-radius:50%;font-size:1.3rem;line-height:1;width:34px;height:34px;float:right}.close:hover{background:#e0eae2}.skills{display:flex;flex-direction:column;gap:8px;margin-top:16px}.skill{display:flex;text-align:left;align-items:center;gap:10px;border:1px solid #d7e4d9;border-radius:13px;padding:10px;background:#f8fbf8;color:#233d38}.skill:disabled{cursor:not-allowed}.skill:hover:not(:disabled){border-color:#4aab75}.skill .mark{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:50%;background:#e4efe8}.skill.done .mark{background:#c5edd4;color:#246949}.skill.teacher .mark{background:#d4e6fa;color:#295b84}.skill.locked{opacity:.65}.skill.current{border:2px solid #d9aa4f;background:#fffaf0}.skill .tiny{display:block;color:#627b6c;font-size:.75rem;font-weight:400;margin-top:2px}.notice{background:#fff2d5;border:1px solid #ebd09c;padding:10px 12px;border-radius:12px;color:#7e5a25;font-size:.88rem;margin-top:12px}.lesson{border-radius:16px;padding:17px;background:#edf8f6;margin-top:15px}.question{text-align:center;background:#fffaf0;border-radius:18px;padding:19px 12px;margin-top:12px}.question h3{font-size:1.55rem;margin:10px 0}.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.choice{min-width:59px;padding:12px 14px;border-radius:12px;border:2px solid #b8d6c2;background:white;font-size:1.2rem;font-weight:800}.choice:hover{background:#e8f8eb}.dots{font-size:1.3rem;letter-spacing:4px}.success{background:#def7df;border-radius:16px;padding:18px;text-align:center}.statline{color:#d7f2df;font-size:.88rem}.smalltext{font-size:.84rem;color:#6a7e73}.teacher-tools{border-top:1px solid #dfebdf;margin-top:16px;padding-top:14px}.teacher-tools label{display:block;margin-bottom:8px}.teacher-tools input[type=search]{width:100%;padding:10px;border:1px solid #cadbd0;border-radius:12px}.teacher-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #edf2ee;padding:10px 0}.teacher-row span{font-size:.82rem}.teacher-row button{font-size:.77rem;padding:7px}.legend{padding:10px;color:#507367;font-size:.83rem}.hidden{display:none!important}@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{max-height:unset}.treepanel,.treepanel svg{min-height:570px;height:570px}.main{padding:9px}.top{padding:12px}}
 
@@ -947,8 +947,54 @@ html,body{overflow:hidden!important;overscroll-behavior:none}
 #mtGuideClose{display:block;margin-left:auto}
 @media(max-height:470px){#taskMenu589 .list589{min-width:min(88vw,430px);grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
-</head><body>
-<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.11</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
+<style id="places5812">.p5812 .p5812-card{padding:7px;isolation:isolate;text-align:center;max-width:510px;margin-inline:auto}
+.p5812 .wood-landscape{opacity:.52}
+.p5812 h3{margin:0 0 3px;font-size:clamp(16px,2.1dvh,23px)}
+.p5812 .g586-guide{margin:0 0 5px}
+.p5812-bin{padding:3px 6px;margin:3px auto;border:1px solid #a68a54;background:#fff2d6ed;border-radius:10px;max-width:350px}
+.p5812-bin strong{display:block;color:#412d1a;font-size:13px;line-height:1.25}
+.p5812-tray,.p5812-rod{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:1px;margin:2px auto}
+.p5812-tray{width:min(100%,274px)}
+.p5812-tray i,.p5812-rod i,.p5812-one,.p5812-unit i{aspect-ratio:1;border:1px solid #b0915a;border-radius:3px;display:block}
+.p5812-tray i{background:#fffaeadd}
+.p5812-tray .filled,.p5812-one,.p5812-unit i,.p5812-rod i{background:linear-gradient(145deg,#fff1bc 0 16%,#edbb64 17% 69%,#bc8748 71% 100%);box-shadow:inset 0 0 0 1px #fff3c04f}
+.p5812-rods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+.p5812-rod{width:100%;border:2px solid #426d51;background:#e2eccb;padding:1px;border-radius:5px}
+.p5812-bank{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
+.p5812-one{width:20px;margin-block:1px}.p5812-unit{width:clamp(24px,6.6vw,32px);height:32px;display:grid;place-items:center;padding:1px;border:1px solid #bfa66b;background:#fffaeb;border-radius:6px;cursor:pointer}
+.p5812-unit i{width:18px}.p5812-unit[aria-pressed=true]{background:#e5efdb;border-color:#759165}.p5812-unit[aria-pressed=true] i{opacity:.24}
+.p5812-opts{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.p5812-opts .button{margin:1px 0;padding:5px 8px;min-height:32px}
+.p5812-notice{margin:2px 0;color:#7b3222}.p5812-notice:empty{display:none}
+@media(max-height:650px){.p5812-tray{width:min(100%,222px)}.p5812-unit{height:27px}.p5812-unit i{width:17px}}
+</style><style id="places5813">.p5813-plate{display:inline-grid;flex:none;width:clamp(34px,10.4vw,82px);aspect-ratio:1;border:2px solid #426d51;border-radius:4px;padding:1px;background:#a0ae75;grid-template-rows:repeat(10,minmax(0,1fr));gap:1px;vertical-align:middle}
+.p5813-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.5px;background:#e6bc6e}
+.p5813-row:nth-child(even){background:#f2d089}
+.p5813-row i{background:inherit;box-shadow:inset -1px -1px #885b3839}
+.p5813-count{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:6px auto}
+.p5813-shelf,.p5813-digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:5px auto;max-width:440px}
+.p5813 .p5813-shelf .p5812-bin{padding:3px 2px;width:100%;margin:0;min-height:45px}
+.p5813 .p5813-shelf .p5812-bin strong,.p5813-digits label{font-size:clamp(10px,2.7vw,15px);overflow-wrap:anywhere}
+.p5813-shelf .p5813-plate{width:min(43%,54px);margin:1px}
+.p5813-shelf .p5812-rod{max-width:82px;margin:2px auto}
+.p5813-shelf .p5812-rod i{border-radius:1px}
+.p5813-shelf .p5812-one{width:clamp(7px,2.5vw,13px);border-radius:2px;margin:0}
+.p5813-empty{display:block;color:#55432a;margin:5px 0;font-size:clamp(10px,2.8vw,15px);font-weight:750}
+.p5813-digits label{display:grid;grid-template-rows:auto auto;gap:4px;font-weight:850;color:#432c13;background:#fff0d4e8;padding:4px 2px;border-radius:8px;align-content:start}
+.p5813-digits select{font:inherit;font-size:16px;min-height:33px;width:100%;border-radius:6px;color:#332410;background:#fffaf0;border:1px solid #957c51}
+.p5813-counts{margin:2px;font-weight:800;color:#49300d;text-shadow:0 1px #fff3d4;font-size:clamp(12px,2.7vw,17px)}
+.p5813 #p5813Check:disabled{opacity:.55}
+@media (max-height:480px){.p5813-count .p5813-plate{width:clamp(30px,15dvh,57px)}}
+</style><style id="position5814">.p5814-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:380px;margin:5px auto;isolation:isolate}
+.p5814-cell{border:2px solid #aa9564;background:#fff2d6ee;border-radius:9px;min-width:0;padding:2px;color:#4b331a}
+.p5814-cell.marked{border:2px solid #245e42;background:#e4f0cf;box-shadow:inset 0 -3px #8fb37a}
+.p5814-cell span{display:block;font-weight:800;font-size:clamp(10px,2.65vw,14px);overflow-wrap:anywhere}
+.p5814-cell b{display:block;font-size:clamp(17px,3.8vmin,30px);line-height:1.04}
+.p5814-sample{font-size:clamp(10px,2.65vw,14px);margin:2px 0;color:#453017;font-weight:780}
+.p5814-reveal .p5813-plate{width:clamp(26px,8.5vmin,58px)}
+@media(prefers-reduced-motion:no-preference){.p5814-reveal .p5813-plate{animation:p5814appear .35s ease-out both}.p5814-reveal .p5813-plate:nth-child(2){animation-delay:.06s}.p5814-reveal .p5813-plate:nth-child(3){animation-delay:.12s}.p5814-reveal .p5813-plate:nth-child(4){animation-delay:.18s}@keyframes p5814appear{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}}
+</style></head><body>
+<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.14</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
 <header class="top"><div><h1><svg class="badge589" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="#766139" stroke-width="2.7" stroke-linecap="round" d="M18 29V11m0 11q-5-7-10-8m10 11q6-8 12-10M12 30q6-3 12 0"/><path fill="#66a52d" stroke="#437918" stroke-width=".7" d="M18 16q-7-4 0-13 7 9 0 13M12 18Q4 19 3 10q8-2 9 8m12 0q1-10 9-8-1 9-9 8"/></svg>Matematiktræet</h1><small>Interaktiv matematik · udviklingsversion</small></div><div class="language-toolbar"><label for="appLanguage" class="language-label">🌐 <span>Sprog</span></label><select id="appLanguage" aria-label="Vælg sprog"><option value="da">Dansk</option><option value="en">English</option><option value="es">Español</option></select><span class="statline" id="stats"></span><details class="menu589" id="taskMenu589"><summary><span aria-hidden="true">☷</span> <span id="menuCaption589">Vælg opgaver</span></summary><div class="list589"></div></details> <button class="button ghost" id="voiceSettingsBtn" type="button" aria-haspopup="dialog">🔊 Vælg oplæser</button> <button class="button ghost" id="saveProgressBtn" type="button">💾 Gem fremgang</button> <button class="button ghost" id="teacherBtn">Lærerindstillinger</button></div></header>
 <main class="main"><p id="languageCoverage" class="translation-note" hidden></p>
 <p id="storageNotice" class="progress-tip progress-storage-notice" role="status" hidden></p><div class="toolbar"><div><strong id="heading">Matematiktræet</strong><p id="prompt589">Vælg en lysende knop på træet for at spille.</p></div><button class="button alt" id="homeBtn">Vis hele træet</button></div><div class="wrap"><section class="treepanel" id="scene" aria-label="Interaktivt matematiktræ"><svg id="treeSvg" viewBox="0 0 900 730" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Træ med otte matematiske grene"></svg><div id="woodlandProgress" class="woodland-progress" aria-live="polite"></div><div class="legend">Grønne blade er gennemført · Lysende knopper er næste eventyr</div></section><aside class="side hidden" id="side" aria-live="polite"></aside></div><p class="smalltext">Fremskridt gemmes automatisk på denne enhed. Brug “Gem fremgang” til at tage en kopi eller flytte fremgang til en anden enhed. Lærerpanelet er ikke adgangsbeskyttet. Opgaverne er endnu ikke kvalitetssikret til elevafprøvning. Træets vækst er en designprototype.</p></main>
@@ -1741,8 +1787,8 @@ function translateView(){
  }finally{translatingView=false}
 }
 const betaTranslation566={
- en:{betaBadge:'🧪 Math Tree · Beta 5.8.11',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
- es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.11',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
+ en:{betaBadge:'🧪 Math Tree · Beta 5.8.14',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
+ es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.14',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
 };
 const betaDanish566=Object.fromEntries(['betaBadge','betaLead','betaGuideLink','betaGuideTitle','betaIntro','betaStep1','betaStep2','betaStep3','betaStep4','betaTeacherNote','betaPrivacyNote','betaLicenseNote'].map(id=>[id,document.getElementById(id)?.textContent||'']));
 function renderBeta566(){const content=currentLang==='da'?betaDanish566:betaTranslation566[currentLang]||betaDanish566;for(const [id,value] of Object.entries(content)){const el=document.getElementById(id);if(el&&el.textContent!==value)el.textContent=value}}
@@ -2044,6 +2090,9 @@ if(state.quiz && state.quiz.interaction==='dragcount'){bindDragTask()}
 if(state.quiz && state.quiz.interaction==='splittwo'){bindSplitTask()}
 if(state.quiz && state.quiz.interaction==='tenframe'){bindTenframeTask()}
 if(state.quiz?.interaction==='bridge587')bindBridge587();
+if(state.quiz?.interaction==='place5812')bindPlace5812();
+if(state.quiz?.interaction==='plate5813')bindPlate5813();
+if(state.quiz?.interaction==='pos5814')bindPos5814();
 if(state.quiz && state.quiz.interaction==='tenbridge'){bindTenBridge()}
 if(state.quiz && state.quiz.interaction==='strategyline'){bindStrategyLine()}
 if(state.quiz && state.quiz.interaction==='rabbitline'){bindRabbitLine()}
@@ -6139,6 +6188,178 @@ function bindBridge587(){
  setup();
 }
 
+const PLACE5812={
+ da:{title:'Skovens lager',exchange:'Læg ti enere i bakken.',left:'Hvor mange enere ligger tilbage?',count:'Hvor mange enere er der i alt?',read:'Hvilket tal viser lageret?',words:(a,b)=>a+' tiere og '+b+' enere. Hvilket tal er det?',ones:'Enere',tens:'Tiere',tray:'Vekslebakke',unit:'Én ener',bar:'Én tier med ti enere',pack:'Veksl til én tier',undo:'Læg tilbage',help:'Ti enere har samme værdi som én tier.',leftHelp:'Tæl de enere, der ikke ligger i tierstangen.',readHelp:'Tæl ti for hver tierstang og én for hver løs klods.',need:'Bakken skal have præcis ti enere.',retry:'Prøv igen. Tæl klodserne.',available:'Løse enere'},
+ en:{title:'Woodland store',exchange:'Put ten ones in the tray.',left:'How many ones are left?',count:'How many ones are there altogether?',read:'What number does the store show?',words:(a,b)=>a+' tens and '+b+' ones. What is the number?',ones:'Ones',tens:'Tens',tray:'Exchange tray',unit:'One unit',bar:'One ten made from ten ones',pack:'Trade for one ten',undo:'Put back',help:'Ten ones have the same value as one ten.',leftHelp:'Count the ones not in the ten rod.',readHelp:'Count ten for every ten rod and one for each loose block.',need:'Put exactly ten ones in the tray.',retry:'Try again. Count the blocks.',available:'Loose units'},
+ es:{title:'Almacén del bosque',exchange:'Pon diez unidades en la bandeja.',left:'¿Cuántas unidades quedan?',count:'¿Cuántas unidades hay en total?',read:'¿Qué número muestra el almacén?',words:(a,b)=>a+' decenas y '+b+' unidades. ¿Qué número es?',ones:'Unidades',tens:'Decenas',tray:'Bandeja de canje',unit:'Una unidad',bar:'Una decena de diez unidades',pack:'Cambia por una decena',undo:'Devuelve',help:'Diez unidades valen lo mismo que una decena.',leftHelp:'Cuenta las unidades que no están en la barra.',readHelp:'Cuenta diez por cada barra y una por cada pieza suelta.',need:'Pon exactamente diez unidades en la bandeja.',retry:'Inténtalo otra vez. Cuenta las piezas.',available:'Unidades sueltas'}
+};
+function placeWords5812(){return PLACE5812[currentLang]||PLACE5812.da}
+function placePrompt5812(p){let z=placeWords5812();return p.kind==='exchange'?(p.packed?z.left:z.exchange):p.kind==='rods'?z.count:p.kind==='store'?z.read:z.words(p.tens,p.ones)}
+function placeProblem5812(id){
+ const modes=id==='T21'?['exchange','rods']:['store','words'];
+ const prev=state.quiz?.interaction==='place5812'&&state.quiz.skill===id?state.quiz:null;
+ const last=state.lastKind;const kind=modes[(modes.indexOf(last)+1)%2];
+ const stage=Math.min(4,state.streak),pool=[];
+ for(let tens=1;tens<=(kind==='exchange'?1:stage<2?3:5);tens++){
+  for(let ones=kind==='exchange'?1:0;ones<=(kind==='rods'?0:kind==='exchange'?(stage<2?3:8):stage<2?5:9);ones++){
+   const correct=kind==='exchange'?ones:tens*10+ones;
+   if(correct!==prev?.correct)pool.push({tens,ones,correct});
+  }
+ }
+ const {tens,ones,correct}=pickFrom(pool);
+ const unit=kind==='rods'?10:1;
+ const opts=[correct,...[unit,-unit,2*unit,-2*unit,10,-10].map(v=>correct+v).filter(v=>v>=0&&v<=99)].slice(0,3);
+ for(let i=opts.length-1;i>0;i--){let j=rq(0,i);[opts[i],opts[j]]=[opts[j],opts[i]]}
+ const p={interaction:'place5812',skill:id,kind,tens,ones,correct,opts,selected:[],packed:false,notice:false,
+  get q(){return placePrompt5812(this)},
+  get hint(){const z=placeWords5812();return kind==='exchange'?(this.packed?z.leftHelp:z.help):z.readHelp}
+ };
+ state.lastKind=kind;
+ return p;
+}
+function placeRod5812(){
+ const z=placeWords5812();
+ return '<div class="p5812-rod" role="img" aria-label="'+esc(z.bar)+'">'+Array.from({length:10},()=>'<i aria-hidden="true"></i>').join('')+'</div>';
+}
+function placeBody5812(p){
+ const z=placeWords5812(),exchange=p.kind==='exchange',rods=exchange?(p.packed?1:0):p.tens,showWords=p.kind==='words';
+ const bankCount=exchange?(p.packed?p.ones:10+p.ones):p.ones;
+ const blockBank=Array.from({length:bankCount},(_,i)=>{
+  if(exchange&&!p.packed){
+    const sel=p.selected.includes(i);
+    return '<button class="p5812-unit" type="button" aria-label="'+esc(z.unit+' '+(i+1))+'" data-5812-unit="'+i+'" aria-pressed="'+sel+'"><i aria-hidden="true"></i></button>';
+  }
+  return '<span class="p5812-one" role="img" aria-label="'+esc(z.unit)+'"></span>';
+ }).join('');
+ const tray=exchange&&!p.packed?'<div class="p5812-bin"><strong>'+esc(z.tray)+'</strong><div class="p5812-tray" role="group" aria-label="'+esc(z.tray)+'">'+Array.from({length:10},(_,i)=>'<i'+(i<p.selected.length?' class="filled"':'')+' aria-hidden="true"></i>').join('')+'</div></div>':'';
+ const picture=showWords?'':(rods?'<div class="p5812-bin"><strong>'+esc(z.tens)+'</strong><div class="p5812-rods">'+Array.from({length:rods},placeRod5812).join('')+'</div></div>':'')+tray+(p.kind==='rods'?'':'<div class="p5812-bin"><strong>'+esc(z.ones)+'</strong><div class="p5812-bank" role="group" aria-label="'+esc(z.available)+'">'+(blockBank||'<span aria-label="0">∅</span>')+'</div></div>');
+ const opts=exchange&&!p.packed?'<div class="p5812-opts"><button class="button" id="p5812Pack" type="button">'+esc(z.pack)+'</button><button type="button" class="button alt" id="p5812Undo">'+esc(z.undo)+'</button></div><p class="p5812-notice" id="p5812Notice" role="status">'+(p.notice?esc(z.need):'')+'</p>':'<div class="p5812-opts">'+p.opts.map(v=>'<button type="button" class="button" data-5812-answer="'+v+'">'+v+'</button>').join('')+'</div>';
+ return '<p class="g586-guide">'+esc(placePrompt5812(p))+'</p>'+picture+opts;
+}
+function placeHTML5812(p){return '<section class="p5812 wood-mission"><div class="wood-card p5812-card">'+woodLandscape('supply')+'<h3><span aria-hidden="true">🐿️</span> '+esc(placeWords5812().title)+'</h3><div id="p5812Body">'+placeBody5812(p)+'</div></div></section>'}
+function bindPlace5812(){
+ const p=state.quiz, root=$('p5812Body');if(!root)return;
+ function setup(){
+  root.querySelectorAll('[data-5812-unit]').forEach(btn=>btn.onclick=()=>{
+   if(answeringFeedback)return;const i=Number(btn.getAttribute('data-5812-unit'));
+   if(p.selected.includes(i))p.selected=p.selected.filter(v=>v!==i);
+   else if(p.selected.length<10)p.selected.push(i);
+   else return;
+   p.notice=false;btn.setAttribute('aria-pressed',String(p.selected.includes(i)));
+   root.querySelectorAll('.p5812-tray i').forEach((el,j)=>el.classList.toggle('filled',j<p.selected.length));$('p5812Notice').textContent='';
+  });
+  const pack=$('p5812Pack'),undo=$('p5812Undo');
+  if(pack)pack.onclick=()=>{
+   if(answeringFeedback)return;
+   if(p.selected.length!==10){
+    p.notice=true;$('p5812Notice').textContent=placeWords5812().need;
+    state.streak=0;state.kindsUsed=[];state.helpUsed=true;
+    draw();$('p5812Pack')?.focus({preventScroll:true});return;
+   }
+   p.packed=true;root.innerHTML=placeBody5812(p);setup();root.querySelector('[data-5812-answer]')?.focus({preventScroll:true});
+  };
+  if(undo)undo.onclick=()=>{if(answeringFeedback)return;p.selected=[];p.notice=false;root.innerHTML=placeBody5812(p);setup();root.querySelector('[data-5812-unit]')?.focus({preventScroll:true})};
+  root.querySelectorAll('[data-5812-answer]').forEach(btn=>btn.onclick=()=>answer(Number(btn.getAttribute('data-5812-answer'))));
+ }
+ setup();
+}
+
+const PLATES5813={
+ da:{units:'Hvor mange enere er der på pladerne?',rods:'Hvor mange tierstænger er der på pladerne?',read:'Læs lageret. Vælg tallet.',build:'Vælg ét ciffer på hver plads, og tryk Tjek.',counts:(h,t,o)=>h+' hundreder, '+t+' tiere og '+o+' enere',hundreds:'Hundreder',tens:'Tiere',ones:'Enere',plate:'Hundredeplade med ti rækker af ti enere',empty:'Tom: 0',pick:'Vælg',check:'Tjek',unitHint:'Hver plade har 10 rækker med 10 enere.',rodHint:'Hver række er én tierstang. Der er 10 rækker på en plade.',storeHint:'Læs fra venstre: hundreder, tiere og enere. En tom plads får cifret 0.',retry:'Prøv igen. Se på grupperne og deres pladser.'},
+ en:{units:'How many ones are on the plates?',rods:'How many ten rods are on the plates?',read:'Read the store. Choose the number.',build:'Choose one digit for each place, then press Check.',counts:(h,t,o)=>h+' hundreds, '+t+' tens and '+o+' ones',hundreds:'Hundreds',tens:'Tens',ones:'Ones',plate:'Hundred plate with ten rows of ten ones',empty:'Empty: 0',pick:'Choose',check:'Check',unitHint:'Each plate has 10 rows of 10 ones.',rodHint:'Each row is one ten rod. There are 10 rows on a plate.',storeHint:'Read from left to right: hundreds, tens and ones. Use 0 for an empty place.',retry:'Try again. Look at the groups and their places.'},
+ es:{units:'¿Cuántas unidades hay en las placas?',rods:'¿Cuántas barras de diez hay en las placas?',read:'Mira el almacén. Elige el número.',build:'Elige una cifra para cada posición y pulsa Comprobar.',counts:(h,t,o)=>h+' centenas, '+t+' decenas y '+o+' unidades',hundreds:'Centenas',tens:'Decenas',ones:'Unidades',plate:'Placa de cien con diez filas de diez unidades',empty:'Vacío: 0',pick:'Elige',check:'Comprobar',unitHint:'Cada placa tiene 10 filas de 10 unidades.',rodHint:'Cada fila es una barra de diez. Hay 10 filas en cada placa.',storeHint:'Lee de izquierda a derecha: centenas, decenas y unidades. Usa 0 si una posición está vacía.',retry:'Inténtalo otra vez. Mira los grupos y sus posiciones.'}
+};
+function plateWords5813(){return PLATES5813[currentLang]||PLATES5813.da}
+function platePrompt5813(p){const z=plateWords5813();return p.kind==='build'?z.counts(p.h,p.t,p.o)+'. '+z.build:z[p.kind]}
+function plateProblem5813(id){
+ const modes=id==='T26'?['units','rods']:['read','build'],kind=modes[(modes.indexOf(state.lastKind)+1)%2];
+ const prev=state.quiz?.interaction==='plate5813'&&state.quiz.skill===id?state.quiz:null;
+ const advanced=state.streak>=2,pool=[];
+ if(id==='T26'){
+  for(let h=1;h<=(advanced?4:2);h++)pool.push({h,t:0,o:0,correct:h*(kind==='units'?100:10)});
+ }else{
+  for(let h=1;h<=(advanced?4:2);h++)for(let t=0;t<=(kind==='read'?0:advanced?4:2);t++)for(let o=0;o<=(advanced?9:5);o++){
+   const correct=h*100+t*10+o;if(correct!==prev?.correct)pool.push({h,t,o,correct})
+  }
+ }
+ const {h,t,o,correct}=pickFrom(pool);
+ let opts=kind==='units'?[correct,h*10,correct+100]:kind==='rods'?[correct,h*100,correct+10]:[correct,h*100+o*10+t,h*10+o,correct+10,correct+1];
+ opts=[...new Set(opts)].slice(0,3);
+ for(let i=opts.length-1;i>0;i--){const j=rq(0,i);[opts[i],opts[j]]=[opts[j],opts[i]]}
+ state.lastKind=kind;
+ return {interaction:'plate5813',skill:id,kind,h,t,o,correct,opts,entered:[null,null,null],
+  get q(){return platePrompt5813(this)},get hint(){const z=plateWords5813();return kind==='units'?z.unitHint:kind==='rods'?z.rodHint:z.storeHint}};
+}
+function platePicture5813(){
+ const row='<span class="p5813-row">'+('<i></i>'.repeat(10))+'</span>';
+ return '<span class="p5813-plate" role="img" aria-label="'+esc(plateWords5813().plate)+'">'+row.repeat(10)+'</span>';
+}
+function plateHTML5813(p){
+ const z=plateWords5813(),places=[z.hundreds,z.tens,z.ones];
+ const picture=p.kind==='build'?'':p.kind==='read'?'<div class="p5813-shelf">'+[
+  Array.from({length:p.h},platePicture5813).join(''),
+  Array.from({length:p.t},placeRod5812).join(''),
+  '<div class="p5812-bank">'+Array.from({length:p.o},()=>'<span class="p5812-one" role="img" aria-label="'+esc(placeWords5812().unit)+'"></span>').join('')+'</div>'
+ ].map((markup,i)=>'<div class="p5812-bin"><strong>'+esc(places[i])+'</strong>'+(i===0?markup:((i===1?p.t:p.o)?markup:'<span class="p5813-empty">'+esc(z.empty)+'</span>'))+'</div>').join('')+'</div>':'<div class="p5813-count">'+Array.from({length:p.h},platePicture5813).join('')+'</div>';
+ const opts=p.kind==='build'?'<p class="p5813-counts">'+esc(z.counts(p.h,p.t,p.o))+'</p><div class="p5813-digits">'+places.map((label,i)=>'<label>'+esc(label)+'<select data-5813-digit="'+i+'"><option value="">'+esc(z.pick)+'</option>'+Array.from({length:10},(_,d)=>'<option value="'+d+'"'+(p.entered[i]===d?' selected':'')+'>'+d+'</option>').join('')+'</select></label>').join('')+'</div><div class="p5812-opts"><button type="button" class="button" id="p5813Check" '+(p.entered.includes(null)?'disabled':'')+'>'+esc(z.check)+'</button></div>':'<div class="p5812-opts">'+p.opts.map(v=>'<button type="button" class="button" data-5813-answer="'+v+'">'+v+'</button>').join('')+'</div>';
+ return '<section class="p5812 p5813 wood-mission"><div class="wood-card p5812-card">'+woodLandscape('supply')+'<h3><span aria-hidden="true">🐿️</span> '+esc(placeWords5812().title)+'</h3><p class="g586-guide">'+esc(p.kind==='build'?z.build:platePrompt5813(p))+'</p>'+picture+opts+'</div></section>';
+}
+function bindPlate5813(){
+ const p=state.quiz,root=document.querySelector('.p5813'),check=$('p5813Check');if(!root)return;
+ root.querySelectorAll('[data-5813-answer]').forEach(btn=>btn.onclick=()=>answer(Number(btn.getAttribute('data-5813-answer'))));
+ root.querySelectorAll('[data-5813-digit]').forEach(sel=>sel.onchange=()=>{
+  if(answeringFeedback)return;
+  p.entered[Number(sel.getAttribute('data-5813-digit'))]=sel.value===''?null:Number(sel.value);
+  check.disabled=p.entered.includes(null);
+ });
+ if(check)check.onclick=()=>{if(!p.entered.includes(null))answer(100*p.entered[0]+10*p.entered[1]+p.entered[2])};
+}
+
+const POS5814={
+ da:{names:['hundreder','tiere','enere'],digit:p=>'Hvilket ciffer står på pladsen for '+p+'?',value:(d,p)=>'Hvad er cifret '+d+' værd på pladsen for '+p+'?',read:'Læs tallet. Vælg et svar.',show:'Vis mig hvordan',back:'Tilbage til opgaven',next:'Se hvad cifret er værd',prev:'Se cifret igen',sample:'Eksempel med 405',demo1:'4 er cifret på hundredepladsen.',demo2:'Fire hundredeplader er 400. 4 er cifret, 400 er værdien.',hint:'Et ciffers værdi afhænger af pladsen: hundreder, tiere eller enere.',retry:'Prøv igen. Se på cifret og dets plads.'},
+ en:{names:['hundreds','tens','ones'],digit:p=>'Which digit is in the '+p+' place?',value:(d,p)=>'What is the value of the digit '+d+' in the '+p+' place?',read:'Read the number. Choose an answer.',show:'Show me how',back:'Back to the task',next:'See what the digit is worth',prev:'See the digit again',sample:'Example with 405',demo1:'4 is the digit in the hundreds place.',demo2:'Four hundred plates make 400. 4 is the digit, 400 is its value.',hint:'A digit’s value depends on its place: hundreds, tens or ones.',retry:'Try again. Look at the digit and its place.'},
+ es:{names:['centenas','decenas','unidades'],digit:p=>'¿Qué cifra está en el lugar de las '+p+'?',value:(d,p)=>'¿Cuánto vale la cifra '+d+' en el lugar de las '+p+'?',read:'Lee el número. Elige una respuesta.',show:'Muéstrame cómo',back:'Volver al ejercicio',next:'Ver el valor de la cifra',prev:'Volver a ver la cifra',sample:'Ejemplo con 405',demo1:'4 es la cifra en el lugar de las centenas.',demo2:'Cuatro placas de cien valen 400. 4 es la cifra y 400 es su valor.',hint:'El valor de una cifra depende de su posición: centenas, decenas o unidades.',retry:'Inténtalo otra vez. Mira la cifra y su posición.'}
+};
+function posWords5814(){return POS5814[currentLang]||POS5814.da}
+function posPrompt5814(p){const z=posWords5814(),place=z.names[p.i];return p.kind==='digit'?z.digit(place):z.value(p.ds[p.i],place)}
+function posProblem5814(){
+ const kind=state.lastKind==='digit'?'value':'digit', prev=state.quiz?.interaction==='pos5814'?state.quiz:null;
+ const advanced=state.streak>=2,pool=[];
+ for(let h=1;h<=(advanced?8:4);h++)for(let t=0;t<=(advanced?9:5);t++)for(let o=0;o<=(advanced?9:6);o++){
+  const n=100*h+10*t+o;if(n===405||n===prev?.n)continue;
+  const ds=[h,t,o];
+  for(let i=0;i<3;i++){
+   const d=ds[i];if(kind==='value'&&d===0)continue;
+   const correct=kind==='digit'?d:d*10**(2-i);
+   if(correct!==prev?.correct)pool.push({ds,n,i,correct});
+  }
+ }
+ const {ds,n,i,correct}=pickFrom(pool);
+ let opts=kind==='value'?[ds[i],ds[i]*10,ds[i]*100]:[correct,...ds,0,(correct+1)%10,(correct+2)%10];
+ opts=[...new Set(opts)].slice(0,3);
+ for(let j=opts.length-1;j>0;j--){const k=rq(0,j);[opts[j],opts[k]]=[opts[k],opts[j]]}
+ state.lastKind=kind;
+ return {interaction:'pos5814',skill:'T28',kind,ds,n,i,correct,opts,advanced,demo:0,get q(){return this.n+'. '+posPrompt5814(this)},get hint(){return posWords5814().hint}};
+}
+function posStrip5814(ds,mark,showLabels=true){
+ const names=posWords5814().names;
+ return '<div class="p5814-strip">'+ds.map((d,i)=>'<div class="p5814-cell'+(i===mark?' marked':'')+'">'+(showLabels?'<span>'+esc(names[i])+'</span>':'')+'<b>'+d+'</b></div>').join('')+'</div>';
+}
+function posHTML5814(p){
+ const z=posWords5814(),demo=p.demo>0;
+ const scene=demo?'<p class="p5814-sample">'+esc(z.sample)+' · '+p.demo+'/2</p>'+posStrip5814([4,0,5],0)+'<p class="g586-guide">'+esc(p.demo===1?z.demo1:z.demo2)+'</p>'+(p.demo===2?'<div class="p5813-count p5814-reveal">'+Array.from({length:4},platePicture5813).join('')+'</div>':'')+'<div class="p5812-opts"><button type="button" class="button alt" id="p5814Back">'+esc(z.back)+'</button><button type="button" class="button" id="p5814Step">'+esc(p.demo===1?z.next:z.prev)+'</button></div>':
+ '<p class="g586-guide">'+esc(posPrompt5814(p))+'</p>'+posStrip5814(p.ds,p.kind==='value'?p.i:-1,!(p.kind==='digit'&&p.advanced))+'<p class="p5814-sample">'+esc(z.read)+'</p><div class="p5812-opts">'+p.opts.map(v=>'<button type="button" class="button" data-5814-answer="'+v+'">'+v+'</button>').join('')+'</div><div class="p5812-opts"><button type="button" class="button alt" id="p5814Demo">'+esc(z.show)+'</button></div>';
+ return '<section class="p5812 p5813 p5814 wood-mission"><div class="wood-card p5812-card">'+woodLandscape('supply')+'<h3><span aria-hidden="true">🐿️</span> '+esc(placeWords5812().title)+'</h3>'+scene+'</div></section>';
+}
+function bindPos5814(){
+ const p=state.quiz;
+ function openStep(n,focus){p.demo=n;draw();$(focus)?.focus({preventScroll:true})}
+ $('p5814Demo')?.addEventListener('click',()=>{if(answeringFeedback)return;state.streak=0;state.kindsUsed=[];state.helpUsed=true;state.feedback='';openStep(1,'p5814Step')});
+ $('p5814Step')?.addEventListener('click',()=>openStep(p.demo===1?2:1,'p5814Step'));
+ $('p5814Back')?.addEventListener('click',()=>openStep(0,'p5814Demo'));
+ document.querySelectorAll('[data-5814-answer]').forEach(btn=>btn.onclick=()=>answer(Number(btn.getAttribute('data-5814-answer'))));
+}
+
 function newQuiz(){stopReading();state.helpUsed=false;
  let p,tries=0;
  if(state.skill==='T07'){p=zeroProblem588();
@@ -6190,6 +6411,9 @@ function newQuiz(){stopReading();state.helpUsed=false;
  }else if(ADD_LEVELS.has(state.skill)){
    const kind=state.lastKind==='a'?'b':'a';
    state.lastKind=kind; p=additionProblem(state.skill,kind);
+ }else if(state.skill==="T21"||state.skill==="T22"){p=placeProblem5812(state.skill);
+ }else if(state.skill==="T26"||state.skill==="T27"){p=plateProblem5813(state.skill);
+ }else if(state.skill==="T28"){p=posProblem5814();
  }else if(VARY_IDS.has(state.skill)){
    const ks=varyKinds(state.skill);
    state.kindsUsed=state.kindsUsed||[];
@@ -6215,6 +6439,9 @@ function stopReading(){
  speaking=false;
 }
 function spokenQuestion(p){
+ if(p.interaction==="pos5814")return p.demo?(p.demo===1?posWords5814().demo1:posWords5814().demo2):p.q;
+ if(p.interaction==='plate5813')return platePrompt5813(p);
+ if(p.interaction==='place5812')return placePrompt5812(p);
  // Separat oplæsningsindhold: læs ikke illustrationernes prikker, SVG eller knapper op.
  const holder=document.createElement('div');holder.innerHTML=p.q;
  holder.querySelectorAll('.visual-count,.dot-group,.tenframe,.group-compare,.numberwalk,.placegrid,.blocks,.empty-group,.ff-dots,.ff-stage,.ff-badge,.ff-help').forEach(el=>el.remove());
@@ -6737,7 +6964,7 @@ function bindHundredGrid(){
 
 function quizHTML(){
  const p=state.quiz;
- const inner=p.interaction==='bridge587' ? bridgeHTML587(p) : p.interaction==='flockfix' ? flockHTML(p) : p.interaction==='fencemission' ? fenceHTML(p) : p.interaction==='mapmission' ? mapHTML(p) : p.interaction==='trailmission' ? trailHTML(p) : p.interaction==='workshopmission' ? workshopHTML(p) : p.interaction==='creekmission' ? creekHTML(p) : p.interaction==='clearingmission' ? clearingHTML(p) : p.interaction==='grovemission' ? groveMissionHTML(p) : p.interaction==='opsmission' ? opsMissionHTML(p) : p.interaction==='fieldmission' ? fieldMissionHTML(p) : p.interaction==='woodmission' ? woodMissionHTML(p) : p.interaction==='problab' ? probabilityLabHTML(p) : p.interaction==='dataviz' ? dataVisualizationHTML(p) : p.interaction==='statmeasures' ? statisticsMeasuresHTML(p) : p.interaction==='statisticsgame' ? statisticsGameHTML(p) : p.interaction==='divideanimals' ? divisionAnimalsHTML(p) : p.interaction==='equalgroups' ? equalGroupsHTML(p) : p.interaction==='takeaway' ? takeawayTaskHTML(p) : p.interaction==='gather' ? gatherTaskHTML(p) : p.interaction==='rabbitline' ? rabbitLineHTML(p) : p.interaction==='strategyline' ? strategyLineHTML(p) : p.interaction==='tenbridge' ? tenBridgeHTML(p) : p.interaction==='tenframe' ? tenframeTaskHTML(p) : p.interaction==='splittwo' ? splitTaskHTML(p) : p.interaction==='partwhole' ? partWholeHTML(p) : p.interaction==='dragcount' ? dragTaskHTML(p) : p.interaction==='fractionfun' ? fractionFunHTML(p) : p.interaction==='equivalentbars' ? equivalentBarsHTML(p) : p.interaction==='fractionfactor' ? fractionFactorHTML(p) : p.interaction==='commondenominator' ? commonDenominatorHTML(p) : p.interaction==='fractionarithmetic' ? fractionArithmeticHTML(p) : p.interaction==='fractionoperation' ? fractionOperationsHTML(p) : p.interaction==='hundredgrid' ? hundredGridHTML(p) : p.interaction==='geonext' ? geometryNextHTML(p) : p.interaction==='advancedgeo' ? geometryAdvancedHTML(p) : p.interaction==='geoexplore' ? geometryExploreHTML(p) : p.interaction==='geomarea' ? geometryAreaHTML(p) : p.interaction==='areavolume' ? areaVolumeHTML(p) : p.interaction==='coordinates' ? coordinateHTML(p) : p.interaction==='geomotion' ? geometryMotionHTML(p) : p.interaction==='geogrid' ? geometryGridHTML(p) : `<h3>${p.q}</h3><div class="answers">${p.choices.map(x=>`<button class="choice" data-answer="${x}">${p.display?p.display(x):x}</button>`).join('')}</div>`;
+ const inner=p.interaction==='pos5814' ? posHTML5814(p) : p.interaction==='plate5813' ? plateHTML5813(p) : p.interaction==='place5812' ? placeHTML5812(p) : p.interaction==='bridge587' ? bridgeHTML587(p) : p.interaction==='flockfix' ? flockHTML(p) : p.interaction==='fencemission' ? fenceHTML(p) : p.interaction==='mapmission' ? mapHTML(p) : p.interaction==='trailmission' ? trailHTML(p) : p.interaction==='workshopmission' ? workshopHTML(p) : p.interaction==='creekmission' ? creekHTML(p) : p.interaction==='clearingmission' ? clearingHTML(p) : p.interaction==='grovemission' ? groveMissionHTML(p) : p.interaction==='opsmission' ? opsMissionHTML(p) : p.interaction==='fieldmission' ? fieldMissionHTML(p) : p.interaction==='woodmission' ? woodMissionHTML(p) : p.interaction==='problab' ? probabilityLabHTML(p) : p.interaction==='dataviz' ? dataVisualizationHTML(p) : p.interaction==='statmeasures' ? statisticsMeasuresHTML(p) : p.interaction==='statisticsgame' ? statisticsGameHTML(p) : p.interaction==='divideanimals' ? divisionAnimalsHTML(p) : p.interaction==='equalgroups' ? equalGroupsHTML(p) : p.interaction==='takeaway' ? takeawayTaskHTML(p) : p.interaction==='gather' ? gatherTaskHTML(p) : p.interaction==='rabbitline' ? rabbitLineHTML(p) : p.interaction==='strategyline' ? strategyLineHTML(p) : p.interaction==='tenbridge' ? tenBridgeHTML(p) : p.interaction==='tenframe' ? tenframeTaskHTML(p) : p.interaction==='splittwo' ? splitTaskHTML(p) : p.interaction==='partwhole' ? partWholeHTML(p) : p.interaction==='dragcount' ? dragTaskHTML(p) : p.interaction==='fractionfun' ? fractionFunHTML(p) : p.interaction==='equivalentbars' ? equivalentBarsHTML(p) : p.interaction==='fractionfactor' ? fractionFactorHTML(p) : p.interaction==='commondenominator' ? commonDenominatorHTML(p) : p.interaction==='fractionarithmetic' ? fractionArithmeticHTML(p) : p.interaction==='fractionoperation' ? fractionOperationsHTML(p) : p.interaction==='hundredgrid' ? hundredGridHTML(p) : p.interaction==='geonext' ? geometryNextHTML(p) : p.interaction==='advancedgeo' ? geometryAdvancedHTML(p) : p.interaction==='geoexplore' ? geometryExploreHTML(p) : p.interaction==='geomarea' ? geometryAreaHTML(p) : p.interaction==='areavolume' ? areaVolumeHTML(p) : p.interaction==='coordinates' ? coordinateHTML(p) : p.interaction==='geomotion' ? geometryMotionHTML(p) : p.interaction==='geogrid' ? geometryGridHTML(p) : `<h3>${p.q}</h3><div class="answers">${p.choices.map(x=>`<button class="choice" data-answer="${x}">${p.display?p.display(x):x}</button>`).join('')}</div>`;
  return `<div class="question" aria-label="Matematikopgave"><div class="dots" aria-label="${state.streak} af 5 rigtige">${'★ '.repeat(state.streak)}${'☆ '.repeat(5-state.streak)}</div><div class="listen-row"><button type="button" class="listen-button" id="listenQuestion" aria-label="Læs opgaven højt">🔊 <span>Hør opgaven</span></button></div>${p.guide586?`<p class="g586-guide">${startWords586()[p.guide586]}</p>`:''}${inner}<p role="status" class="answer-feedback">${state.feedback||''}</p>${state.helpUsed?'<p class="hint">Dette forsøg er med hjælp og tæller ikke i de fem rigtige.</p>':'<button type="button" class="tip-button" id="showHint" aria-label="Få hjælp til opgaven">💡 Hjælp</button>'}<div id="extraHint" class="support" ${state.helpUsed?"":"hidden"}>${p.hint}</div><button type="button" class="listen-button small" id="readHint" ${state.helpUsed?"":"hidden"} aria-label="Læs hjælpen højt">🔊 Hør hjælp</button></div>`;
 }
 
@@ -6823,7 +7050,7 @@ function showForestFeedback(isCorrect){
  effect.setAttribute('aria-label',isCorrect?'Rigtigt':'Prøv igen');
  effect.innerHTML=isCorrect?'<span class="forest-symbol">✓</span><div class="forest-burst">🍃 ✨ 🌿 ⭐ 🍃</div>':'<span class="forest-symbol">↻</span><div class="forest-prompt">Prøv igen</div>';
  holder.appendChild(effect);
- holder.querySelectorAll('[data-answer],#checkDrag,#resetDrag,#checkSplit,#resetSplit,#checkRabbit,#resetRabbit,.rabbit-stop,.drag-animal,.ff-btn,.ff-adjust,.ff-sprinkle,.ff-sector,.ff-counter,.eq-choice,.eq-piece,.eq-check,.eq-reset,.factor-choice,#ggCheck,#ggClear,[data-geo-cell],.wood-controls button,[data-wood-nest],[data-field-choice],#fieldDraw,#opsControls button,.grove-mission button,.clearing-mission button,.creek-mission button,.workshop-mission button,.trail-mission button,.map-mission button,.map-mission select,.fence-mission button,.flock-fix button,[data-dv-plus],[data-dv-minus],#dvCheck,#dvReset,#checkDiv,#resetDiv,.pilot-add-den,[data-area-cell],#geoAreaCheck,#geoAreaReset,.g585-mission button,.g588-groups button,.b587 button,.b587 input').forEach(b=>b.disabled=true);
+ holder.querySelectorAll('[data-answer],#checkDrag,#resetDrag,#checkSplit,#resetSplit,#checkRabbit,#resetRabbit,.rabbit-stop,.drag-animal,.ff-btn,.ff-adjust,.ff-sprinkle,.ff-sector,.ff-counter,.eq-choice,.eq-piece,.eq-check,.eq-reset,.factor-choice,#ggCheck,#ggClear,[data-geo-cell],.wood-controls button,[data-wood-nest],[data-field-choice],#fieldDraw,#opsControls button,.grove-mission button,.clearing-mission button,.creek-mission button,.workshop-mission button,.trail-mission button,.map-mission button,.map-mission select,.fence-mission button,.flock-fix button,[data-dv-plus],[data-dv-minus],#dvCheck,#dvReset,#checkDiv,#resetDiv,.pilot-add-den,[data-area-cell],#geoAreaCheck,#geoAreaReset,.g585-mission button,.g588-groups button,.b587 button,.b587 input,.p5812 button,.p5813 select').forEach(b=>b.disabled=true);
 }
 function answer(v){stopReading();
  if(answeringFeedback)return;
@@ -6858,7 +7085,7 @@ function commitAnswer(v){
    state.helpUsed=true;
    state.feedback=(p.interaction==='dataviz'&&(p.mode==='distribution'||p.mode==='line'))
       ?'Tæl dyrene i de markerede grupper igen.'
-      :p.interaction==='bridge587'?bridgeWords587().retry:"Prøv samme opgave igen. Brug hjælpen nedenunder.";
+      :p.interaction==='pos5814'?posWords5814().retry:p.interaction==='plate5813'?plateWords5813().retry:p.interaction==='place5812'?placeWords5812().retry:p.interaction==='bridge587'?bridgeWords587().retry:"Prøv samme opgave igen. Brug hjælpen nedenunder.";
  }
  draw();
 }

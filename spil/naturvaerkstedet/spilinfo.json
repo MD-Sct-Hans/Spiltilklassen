@@ -1,0 +1,15 @@
+{
+  "titel": "Naturværkstedet",
+  "fag": "Natur/teknologi",
+  "klassetrin": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "beskrivelse": "Gå på opdagelse i den virtuelle naturhave, og undersøg planter, dyr og deres levesteder.",
+  "ikon": "🌱",
+  "billede": "naturvaerkstedet.webp"
+}

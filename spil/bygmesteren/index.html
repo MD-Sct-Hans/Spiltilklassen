@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bygmesteren</title><meta name="game:title" content="Bygmesteren"><meta name="game:subject" content="Matematik"><meta name="game:grades" content="2,3,4,5,6"><meta name="game:description" content="Byg dyrefolde, og opdag forskellen på areal og omkreds. To hold på samme tavle.">
+<style>
+:root{color:#223f33;background:#a5c19d;--paper:#fff8e9;--line:#b8a47a;--wood:#8b5a3f;--good:#1d6251;--team:#83552d}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;padding:clamp(4px,1.25vmin,16px);display:flex;flex-direction:column;gap:clamp(4px,1.07vmin,12px);font:650 clamp(14px,1.5vw,19px)/1.2 system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--meadow) center/cover no-repeat,#b7cba2}
+header,.hud,main{width:min(100%,1220px);margin-inline:auto}
+header{display:flex;flex:none;justify-content:space-between;align-items:center;gap:4px 11px;background:#fff8e9ef;border:1px solid #fcf4d8;border-radius:16px;padding:4px 8px;box-shadow:0 4px 12px #33462828}
+h1{font:850 clamp(20px,2.4vw,36px)/1.07 Georgia,serif;letter-spacing:-.3px;margin:0;white-space:nowrap}h1 span{color:#a46b38}
+.tools,.row,.dimensions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px}.tools{justify-content:flex-end}
+button,select{font:inherit;color:inherit;background:#fffdf4;border:1px solid var(--line);border-radius:11px;padding:5px 10px;min-height:37px;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled),select:hover{background:#e5efdc;border-color:#78946d}
+button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid #1274a0;outline-offset:1px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+.tools select,.tools button{border-radius:99px;min-height:32px;padding:3px 8px;font-size:clamp(12px,1.25vw,16px)}
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;flex:none}
+.hud span{min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.9vw,13px);padding:3px 6px;min-height:36px;border-radius:11px;background:#fff8e9ef;border:1px solid #b3a17b;font-weight:840;text-align:center}
+.hud span.active{border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team);color:var(--team)}
+.hud b{font-variant-numeric:tabular-nums}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(4px,1.2vmin,12px)}
+.scene,.panel{min-width:0;min-height:0;border:1px solid #fef5d5;border-radius:clamp(13px,3vmin,26px);box-shadow:0 9px 28px #364d372c}
+.scene{background:#f0ebc066;display:grid;place-items:center;container-type:size;padding:3px}
+#yard{display:block;width:min(100cqw,100cqh * 1.13);height:auto;max-height:100%;aspect-ratio:500/442;touch-action:none;user-select:none;-webkit-user-select:none}
+#buildZone{cursor:crosshair}.panel{padding:clamp(6px,1.65vmin,18px);background:#fffaf0f0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(4px,1.22vmin,12px)}
+h2{font:830 clamp(20px,3.3vw,40px)/1.06 Georgia,serif;margin:0}p{margin:0;max-width:37ch;font-size:clamp(13px,1.35vw,18px);line-height:1.24;color:#45614d}
+.budget{padding:3px 10px;border-radius:99px;background:#f4e3b8;color:#654627;border:1px solid #bb9c65;font-weight:830;font-size:clamp(12px,1.16vw,16px)}
+.dimensions{gap:4px 8px}.counter{display:flex;align-items:center;gap:2px;white-space:nowrap;border:1px solid #bdac85;border-radius:99px;background:#fffaf0;padding:1px 3px;color:#294a3a}
+.counter output{padding:0 3px;font-size:clamp(12px,1.2vw,16px);font-weight:770}.counter button{padding:0;min-width:32px;min-height:32px;border-radius:99px;font-size:20px;line-height:1}
+.readings{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.readings span{padding:4px 8px;border:1px solid #9cad8f;border-radius:9px;background:#e8efd9;font-size:clamp(12px,1.24vw,17px)}
+.readings span:first-child{background:#f3e7c7;border-color:#bdac80}
+#metricFence[data-ok=true]{background:#e2efd9;border-color:#83a37d}
+#metricFence[data-ok=false]{color:#72482e}
+#feedback{font-weight:770;color:#843c24;min-height:1.24em}#feedback:empty{visibility:hidden}.panel:has(#comparison:not([hidden])) #feedback:empty{display:none}
+#submit,#next{background:#205c4e;border-color:#205c4e;color:#fff;border-radius:99px;font-weight:830}
+#submit:hover,#next:hover{background:#164a43}
+#comparison{width:min(100%,365px);display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mini{display:flex;flex-direction:column;align-items:center;background:#f7ecd1;border:1px solid #bfa984;border-radius:10px;padding:3px 4px;gap:1px;font-size:clamp(12px,1.18vw,16px)}
+.mini:last-child{background:#e5efe4;border-color:#92aa9b}
+.mini svg{width:100%;height:clamp(36px,12dvh,76px);display:block}.mini b{font-size:clamp(14px,1.6vw,22px)}
+#comparison #compareSummary{grid-column:span 2;font-size:clamp(12px,1.27vw,16px);color:#365847;font-weight:790;justify-self:center}
+.dialog{width:min(420px,calc(100vw - 20px));max-height:calc(100dvh - 12px);overflow:visible;padding:clamp(9px,2vmin,20px);border:1px solid #b8a072;border-radius:17px;background:#fff8e9;color:#223f33;box-shadow:0 15px 40px #2b3a2c6e}
+.dialog::backdrop{background:#16322d90}.dialog p{margin:8px 0}.dialog form{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+@media(max-aspect-ratio:4/5){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) max-content}.panel{padding:6px;gap:5px}}
+@media(max-width:560px){body{font-size:14px}.hud span{min-height:31px;font-size:12px}header{flex-wrap:wrap}.tools{justify-content:flex-start}.counter button{min-width:28px;min-height:29px}}
+@media(max-height:460px){.panel{gap:4px;padding:4px}h2{font-size:20px}.hud span{min-height:28px}.counter button,#submit,#next{min-height:29px;padding-block:2px}.mini svg{height:42px}}
+.area-animal.new-animal{animation:animal-in .24s ease-out both}
+@keyframes animal-in{from{opacity:0}to{opacity:.94}}
+@media(prefers-reduced-motion:reduce){.area-animal.new-animal{animation:none}}
+@media(max-aspect-ratio:4/5) and (max-height:620px){
+ main:has(#comparison:not([hidden])){grid-template-rows:minmax(0,1fr)}
+ main:has(#comparison:not([hidden])) .scene{display:none}
+}
+:root{--meadow:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzUwIDgwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiOWRhY2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmOGU1YTciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZmllbGQiIHgyPSIuMyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiMGM3ODUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZmEzNmMiLz48L2xpbmVhckdyYWRpZW50PjxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iNzEiIGhlaWdodD0iNTUiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik01IDEwbDQgNCAzLTVtNDMgMjMgNSA1IDItNm0tMzAgNiAzIDYgNC01IiBmaWxsPSJub25lIiBzdHJva2U9IiM2OThhNTgiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iMTMiIGN5PSIyNyIgcj0iMiIgZmlsbD0iI2U4ZGRhMSIgb3BhY2l0eT0iLjciLz48L3BhdHRlcm4+PC9kZWZzPgo8cGF0aCBkPSJNMCAwaDEzNTB2ODAwSDB6IiBmaWxsPSJ1cmwoI3NreSkiLz48Y2lyY2xlIGN4PSIxMDUyIiBjeT0iMTQ1IiByPSI4MyIgZmlsbD0iI2ZjZGY5NyIvPjxjaXJjbGUgY3g9IjEwNTIiIGN5PSIxNDUiIHI9IjExMCIgZmlsbD0iI2ZiZTZhMiIgb3BhY2l0eT0iLjM4Ii8+CjxwYXRoIGQ9Ik0xMiAxODZxMzktMjggNjgtNCAyMy0xOSA1NyA0IDQ2LTUgNjAgMTdIMHEtMTAtMTIgMTItMTd6bTY2Mi0zNnE0NS0zMCA4MCAwIDI1LTE2IDU2IDMgMzIgMCAzOSAxNUg2NDdxMC0xMiAyNy0xOHoiIGZpbGw9IiNmZmY5ZGIiIG9wYWNpdHk9Ii43NiIvPgo8cGF0aCBkPSJNMCAzMThxMTg2LTYyIDM0MCA5IDEyNC05NiAzMDgtMzggMTE0LTY1IDI4Ny01IDIxMy02MSA0MTUtMjF2NTM3SDB6IiBmaWxsPSIjOTJiNThmIi8+CjxwYXRoIGQ9Ik0wIDM3OXExODctMTA5IDM2NC0xMiAxMTUtNDkgMjkwLTE4IDE2Ny04MyAzMjEtMjUgMjEwLTQ1IDM3NSAzMHY0NDZIMHoiIGZpbGw9IiM3ODlmN2EiLz4KPHBhdGggZD0iTTAgNDUwcTIxOS03MCAzNjctMTIgMTU3LTc0IDMxOS0yMSAxOTItNjIgMzQzLTE2IDE3NS03NCAzMjEgMHYzOTlIMHoiIGZpbGw9InVybCgjZmllbGQpIi8+CjxwYXRoIGQ9Ik0wIDQ1MHEyMTktNzAgMzY3LTEyIDE1Ny03NCAzMTktMjEgMTkyLTYyIDM0My0xNiAxNzUtNzQgMzIxIDB2Mzk5SDB6IiBmaWxsPSJ1cmwoI2RvdHMpIi8+CjxwYXRoIGQ9Ik0xMDkwIDQyMnEtNzcgNzktMjUxIDExNy0yNjcgNTgtMzg5IDI2MWgyNzhxMjMtMTIyIDIwOC0yMzUgMTA4LTY1IDE2NS0xNDN6IiBmaWxsPSIjZGFjODhmIiBvcGFjaXR5PSIuNzciLz4KPHBhdGggZD0iTTExNDIgMzgxaDE1MnYxMjVoLTE1MnoiIGZpbGw9IiNjMTdkNTkiIHN0cm9rZT0iIzc5NTMzZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTExMjkgMzg1bDg4LTg0IDkxIDg0eiIgZmlsbD0iIzgxNTk0YiIgc3Ryb2tlPSIjNmI0ZjQyIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTE4NSA0MTdoNjZ2OTBoLTY2eiIgZmlsbD0iIzc1NTU0MyIvPjxwYXRoIGQ9Ik0xMTkxIDQyM2g1NHY3OGgtNTR6IiBmaWxsPSIjZGNhYjczIi8+PHBhdGggZD0iTTExOTEgNDIzbDU0IDc4bTAtNzgtNTQgNzgiIHN0cm9rZT0iIzkwNmI0NiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMTIwNiIgeT0iMzUwIiB3aWR0aD0iMjUiIGhlaWdodD0iMjciIHJ4PSI0IiBmaWxsPSIjZjNkZGIwIi8+CjxnIGZpbGw9IiM0ZDdmNjMiIHN0cm9rZT0iIzY5Njc0OSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0xMDQgNDM0VjI2Nm00MCAxNjNWMjg3bS04MyAxNjlWMzIwIiBmaWxsPSJub25lIi8+PC9nPgo8ZyBmaWxsPSIjN2RhNjc1Ij48Y2lyY2xlIGN4PSI2MiIgY3k9IjMxNiIgcj0iNDAiLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSIyNTgiIHI9IjU0Ii8+PGNpcmNsZSBjeD0iMTQ5IiBjeT0iMjg2IiByPSI0MCIvPjwvZz48ZyBmaWxsPSIjOWFiOTg3Ij48Y2lyY2xlIGN4PSI4OSIgY3k9IjI0MSIgcj0iMzYiLz48Y2lyY2xlIGN4PSIxMjMiIGN5PSIyNjMiIHI9IjMwIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSIzMDAiIHI9IjI1Ii8+PC9nPgo8cGF0aCBkPSJNMCA2NTZxODktMjUgMTg0IDMgMTM0IDMzIDIwMyAxMDNIMHoiIGZpbGw9IiM3NjliNjciIG9wYWNpdHk9Ii42NyIvPjxwYXRoIGQ9Ik0xMDk0IDc2OHExMjAtNzAgMjU2LTQxdjczaC0yNzJ6IiBmaWxsPSIjNzU5YjY5IiBvcGFjaXR5PSIuNjUiLz4KPGcgc3Ryb2tlPSIjOTM2ZDQ3IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTS0yMCA2MDhsMzA1LThtLTMwNSA0NiAzMDUtOG0xMDkwLTYxLTMyMiA4bTMyMiAzMS0zMjIgNiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0zNyA1OTB2NzZtNTQtNzd2NzVtNTEtNzd2NzZtNjMtNzh2NzVtNjItNzh2NzhtODEwLTk3djc4bTU4LTgwdjc4bTY1LTgxdjc5bTYwLTgydjgxbTYxLTgydjc5Ii8+PC9nPgo8ZyBmaWxsPSIjZjRkYzhjIj48Y2lyY2xlIGN4PSIxNjciIGN5PSI3MTIiIHI9IjQiLz48Y2lyY2xlIGN4PSIxODciIGN5PSI3MjkiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMTciIGN5PSI3MTYiIHI9IjUiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSI3NDUiIHI9IjQiLz48Y2lyY2xlIGN4PSI5NzMiIGN5PSI3MzIiIHI9IjUiLz48Y2lyY2xlIGN4PSI5NDIiIGN5PSI3NDMiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMDI2IiBjeT0iNzE4IiByPSI0Ii8+PC9nPgo8L3N2Zz4K")}</style></head>
+<body>
+<header><h1><span aria-hidden="true">⌑</span> Bygmesteren</h1><div class="tools"><select id="mode" aria-label="Vælg spil"><option value="max">Største fold</option><option value="mixed">Blandet kamp</option><option value="free">Byg frit</option></select><button id="info" type="button">Sådan spilles</button><button id="restart" type="button" aria-label="Start forfra" title="Start forfra">↺</button><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
+<div id="hud" class="hud"><span id="team0">Ræv <b id="score0">0</b></span><span id="round">Runde 1 af 3</span><span id="team1">Hare <b id="score1">0</b></span></div>
+<main>
+ <div class="scene">
+  <svg id="yard" viewBox="0 0 500 442" role="group" tabindex="0" aria-label="Byg langs gitteret ved at trykke på én kant ad gangen eller bruge piletasterne.">
+   <defs>
+    <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#f0edc0"/><stop offset="1" stop-color="#d5e0ad"/></linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse" x="78" y="46"><path d="M38 0H0V38" stroke="#688457" stroke-width="1" fill="none"/></pattern>
+    <filter id="fenceLight" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#59422d" flood-opacity=".28"/></filter>
+   </defs>
+   <rect x="64" y="31" width="374" height="374" rx="14" fill="#46694c" opacity=".23"/>
+   <rect x="68" y="35" width="362" height="363" rx="12" fill="#fff2c8" stroke="#9e865a" stroke-width="3"/>
+   <rect x="78" y="46" width="342" height="342" fill="url(#lawn)" stroke="#658057" stroke-width="1.5"/>
+   <rect x="78" y="46" width="342" height="342" fill="url(#grid)" opacity=".71"/>
+   <g id="yardDecor" aria-hidden="true"></g>
+   <g id="fold" aria-hidden="true"></g>
+   <rect id="buildZone" x="64" y="32" width="370" height="370" fill="transparent" aria-hidden="true"/>
+  </svg>
+ </div>
+ <section class="panel" aria-labelledby="heading">
+  <span id="budget" class="budget">16 m hegn til hvert hold</span>
+  <h2 id="heading">Byg den største fold</h2>
+  <p id="guide">Tryk ved den gyldne stolpe.</p>
+  <div id="buildControls" class="row"><button id="undoFence" type="button">↶ Fortryd 1 m</button><button id="clearFence" type="button">Fjern hegnet</button></div>
+  <div id="metrics" class="readings"><span id="metricFence"></span><span id="metricArea"></span></div>
+  <div id="comparison" hidden></div>
+  <p id="feedback" role="status"></p>
+  <div class="row"><button id="submit" type="button">Gem folden</button><button id="next" type="button" hidden>Næste runde</button></div>
+ </section>
+</main>
+<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Ræv og Hare bygger en fold hver. Tryk på en nabostolpe eller kanten hen til den. Hvert tryk sætter 1 m hegn. Byg tilbage til startstolpen for at lukke folden.</p><p><b>Omkreds</b> er hegnet udenom. <b>Areal</b> er pladsen indenfor. Ét dyr viser 1 m².</p><p>Brug hele hegnslængden. I en almindelig kamp vinder den største fold runden.</p><form method="dialog"><button>Luk</button></form></dialog>
+<dialog id="resetDialog" class="dialog"><h2>Start forfra?</h2><p>De nuværende point og folde bliver nulstillet.</p><form method="dialog"><button value="nej">Tilbage</button><button value="ja">Start forfra</button></form></dialog>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const grid={x:78,y:388,cell:38,n:9}, yard=$('yard'), svgNS='http://www.w3.org/2000/svg';
+const teams=[{name:'Ræv',color:'#9b542b',fence:'#a96640',fill:'#f2d794'},{name:'Hare',color:'#27665a',fence:'#3f7866',fill:'#bddfac'}];
+const budgets=[16,18,20];
+let mode='max',pending='max',round=0,turn=0,phase='build',scores=[0,0],entries=[],path=[[0,0]],pointer=null,dirty=false;
+const currentRule=()=>mode==='mixed'?['max','min','target'][round]:'max';
+function showMessage(s=''){$('feedback').textContent=s}
+function rect(x,y,width,height,fill,extra=''){return '<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="'+fill+'" '+extra+'/>'}
+function circle(x,y,r,fill){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'}
+const ANIMALS=[
+ {id:'faar',name:'Får',art:`<path d="M-11 5v8m8-6v8m8-9v8m6-10v7" stroke="#5d524d" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+ <path d="M-14 3q-6-4-3-10 2-3 6-4 0-5 5-6 4-2 7 1 4-3 8 0 3 2 2 5 5 0 7 4 2 5-3 8-2 6-7 6h-15q-6 0-7-4z" fill="#fff4d7" stroke="#766959" stroke-width="1.25"/>
+ <path d="M-14-1q4 4 17 2 6-1 8-4 3 5-2 10H-7q-6 0-7-8z" fill="#ded5b8"/><path d="M-8-10q2-3 5-2m4 0q1-3 4-2" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round"/>
+ <ellipse cx="11" cy="-6" rx="6.4" ry="7.5" fill="#6c6560" stroke="#473c39" stroke-width="1.05"/><path d="M8-9q-5-6-7-1 1 5 6 4m7-3q4-6 7-2 0 4-5 6" fill="#95837b" stroke="#61554f" stroke-width="1"/><circle cx="13.8" cy="-7.7" r="1.38" fill="#fff9ee"/><circle cx="14.1" cy="-7.6" r=".72" fill="#382d2a"/><path d="M12-1q2 1.5 4 0" fill="none" stroke="#3c302e" stroke-width="1" stroke-linecap="round"/>`},
+ {id:'gris',name:'Gris',art:`<path d="M-9 5v7m7-6v7m10-7v6m4-8v6" stroke="#864f50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M-11-3q-8 0-8-4 0-3 3-2 2 1 0 3" fill="none" stroke="#b8777a" stroke-width="1.8" stroke-linecap="round"/>
+ <ellipse cx="-3" cy="0" rx="13" ry="9" fill="#eba1a2" stroke="#9c6163" stroke-width="1.25"/>
+ <path d="M-14 1q8 6 17 3 5-2 7-4-1 9-11 9-10-1-13-8z" fill="#d88b93"/>
+ <path d="M5-7Q2-18 8-16l5 8M12-8q4-9 7-6 1 5-2 8" fill="#efb2ab" stroke="#985e5f" stroke-width="1.2" stroke-linejoin="round"/>
+ <ellipse cx="10" cy="-3" rx="8" ry="7" fill="#f3b4ad" stroke="#a26767" stroke-width="1.1"/><path d="M-10-5q3-3 7-3" stroke="#ffd7cc" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ <ellipse cx="15" cy="0" rx="5.6" ry="3.7" fill="#dc8d92" stroke="#aa6269" stroke-width=".92"/><circle cx="13.4" cy="0" r=".76" fill="#885358"/><circle cx="16.8" cy="0" r=".76" fill="#885358"/><circle cx="12" cy="-5.5" r="1.25" fill="#46332e"/><circle cx="11.7" cy="-5.8" r=".42" fill="#fff4e9"/>`},
+ {id:'hoene',name:'Høne',art:`<path d="M-6 6l-1 7h-5m5 0-2 2m12-8 1 6h4m-4 0 1 2" stroke="#935731" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+ <path d="M-9-2q-8 1-10-8 6-1 10 5 0-7 5-8 2 3 1 8 5-2 11 1 7 4 5 8-2 6-13 6-12-1-13-8z" fill="#ac6740" stroke="#784b38" stroke-width="1.2"/>
+ <path d="M-9 2q5-6 14-1-3 6-9 6-5-1-5-5z" fill="#d08d55" stroke="#a3613e" stroke-width=".9"/>
+ <path d="M5-12q-1-6 2-7 2 0 2 5 2-6 4-5 3 1 1 8" fill="#d47960" stroke="#955547" stroke-width=".9"/>
+ <path d="M5-1q-2-2-1-8 1-5 6-5 6 0 7 6 0 5-4 7z" fill="#f1bf73" stroke="#925e3f" stroke-width="1.1"/>
+ <path d="M15-8l6 2-6 3z" fill="#efaa55" stroke="#99653e" stroke-width="1"/>
+ <path d="M12-2q1 7 4 2l-1-4" fill="#c56c55"/><circle cx="13" cy="-9" r="1.1" fill="#3c2c25"/><circle cx="12.8" cy="-9.2" r=".33" fill="#fff8d8"/>`},
+ {id:'ko',name:'Ko',art:`<path d="M-11 4v9h3m8-8v9h3m7-8v7h2" stroke="#66524c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-13-4q-7-3-6 4 1 2-1 4" fill="none" stroke="#67544a" stroke-width="1.6"/>
+ <path d="M-14-6q1-5 7-6H6q7 0 8 7l-2 9Q9 9 2 9H-10q-5-1-5-6z" fill="#f5e8cb" stroke="#7e6a58" stroke-width="1.22"/>
+ <path d="M-13-6q3-5 8-4 4 3 2 6-3 4-10 2zM-5 8q-2-6 3-7 4 0 6 6L2 9zM3-11q2-1 7 2l2 5Q5-3 3-6z" fill="#67534d"/>
+ <path d="M6-9q-4-5-4-7 6 0 8 5m5 0q2-5 6-5 0 3-3 6" fill="#eee2c2" stroke="#856652" stroke-width="1.1" stroke-linejoin="round"/>
+ <path d="M4-7q-7-3-8-1 1 4 7 5m13-3q5-5 7-2-1 4-6 5" fill="#cfa28b" stroke="#806454" stroke-width="1"/>
+ <ellipse cx="11" cy="-4" rx="7.5" ry="7.5" fill="#fff0d4" stroke="#826c5a" stroke-width="1.03"/><ellipse cx="14" cy="0" rx="5.7" ry="3.8" fill="#ddb1a3" stroke="#a27c6d" stroke-width=".85"/>
+ <circle cx="9.8" cy="-6" r="1.3" fill="#42342c"/><circle cx="9.5" cy="-6.3" r=".43" fill="#fff"/><path d="M12 0h.3m3.7 0h.3" stroke="#87594e" stroke-width="1.4" stroke-linecap="round"/>`},
+ {id:'kanin',name:'Kanin',art:`<ellipse cx="-12" cy="2" rx="5" ry="4.3" fill="#eee9dc" stroke="#9a8b7a" stroke-width="1.05"/>
+ <ellipse cx="-3" cy="3" rx="10.5" ry="8" fill="#c6b09b" stroke="#827467" stroke-width="1.2"/><path d="M-12 3q1-5 7-2 5 2 4 7-6 3-11-2z" fill="#ad967f"/><ellipse cx="1" cy="9" rx="6" ry="2.5" fill="#e1cfb8"/>
+ <path d="M4-7Q-2-16 0-20q4-1 8 12m0 1q1-12 5-13 3 2 0 12" fill="#bda591" stroke="#88786a" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M5-10q-3-5-3-8m8 8q1-6 3-8" stroke="#ecd0ba" stroke-width="1.6" stroke-linecap="round"/>
+ <ellipse cx="8" cy="-3" rx="7.6" ry="7.8" fill="#d8c6b3" stroke="#887969" stroke-width="1.1"/><path d="M8 0q5-3 8 1-2 5-7 4-4-2-1-5z" fill="#f6e5d1"/><circle cx="10" cy="-5" r="1.46" fill="#413730"/><circle cx="9.7" cy="-5.35" r=".53" fill="#fff"/><path d="M14-1l4 1-3 2z" fill="#a77270"/><path d="M15 2l5 2m-5-3h5" stroke="#9a8775" stroke-width=".7"/>`},
+ {id:'and',name:'And',art:`<path d="M-3 7l-1 5h-5m11-5 1 5h5" stroke="#ac6937" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M-17 1q3-2 4-7 3 2 7 4 6-4 13-1 9 3 7 8-3 5-13 5-12 0-18-9z" fill="#e6d2a7" stroke="#8a7658" stroke-width="1.2"/>
+ <path d="M-10 1q6-3 13-1 2 2-2 4-9 4-11-3z" fill="#aeb18d" stroke="#91956d" stroke-width=".9"/>
+ <path d="M6-1q-4-3-3-9 0-6 6-6 6 0 7 5 1 5-3 8L10 2z" fill="#5f8b6a" stroke="#577356" stroke-width="1.2"/><path d="M4-4l8 3" stroke="#f4efcc" stroke-width="1.75" stroke-linecap="round"/>
+ <path d="M14-11q7 0 8 3-1 2-7 2l-2-2z" fill="#efb862" stroke="#a57b45" stroke-width="1"/><circle cx="12" cy="-11.7" r="1.2" fill="#343327"/><circle cx="11.8" cy="-12" r=".41" fill="#fff5da"/>`}
+];
+function animal(t,x,y,size,added=false,gx=0,gy=0){
+ const i=(gx+2*gy+(t?2:0))%ANIMALS.length,animal=ANIMALS[i];
+ const face=(gx+gy+t)%2===0?1:-1;
+ const tone=(gx*2+gy+t)%4===1?' saturate(.82)':'';
+ return '<g data-area-animal="1" data-species="'+animal.id+'" class="area-animal'+(added?' new-animal':'')+'" transform="translate('+x+' '+y+') scale('+size+')">'+
+  '<ellipse cx="0" cy="10" rx="16" ry="3.8" fill="#506342" opacity=".19"/><g transform="scale('+face+' 1)"'+(tone?' style="filter:'+tone+'"':'')+'>'+animal.art+'</g></g>';
+}
+
+function decor(){
+ let s='';
+ for(const [x,y,a] of [[37,109,1],[43,165,.65],[454,264,.85],[460,299,1],[54,284,.83],[452,179,.8]]){
+  s+='<g transform="translate('+x+' '+y+') scale('+a+')" opacity=".67"><path d="M-14 3l5-12 5 7 4-13 5 13 4-8 6 13" fill="#659062"/><circle cx="12" cy="-7" r="4" fill="#e7bc68"/><circle cx="12" cy="-7" r="1.3" fill="#795337"/></g>';
+ }
+ $('yardDecor').innerHTML=s;
+}
+const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
+const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const onGrid=p=>p.every(n=>Number.isInteger(n)&&n>=0&&n<=grid.n);
+const measure=()=>path.length-1;
+function isClosed(p){return p.length>=5&&equal(p[0],p.at(-1))}
+function inside(point,p){
+ let value=false;
+ for(let i=1;i<p.length;i++){
+  const [ax,ay]=p[i-1],[bx,by]=p[i], [x,y]=point;
+  if((ay>y)!==(by>y) && x<(bx-ax)*(y-ay)/(by-ay)+ax)value=!value;
+ }
+ return value;
+}
+function cellsOf(p){
+ if(!isClosed(p))return [];
+ const arr=[];
+ for(let y=0;y<grid.n;y++)for(let x=0;x<grid.n;x++)if(inside([x+.5,y+.5],p))arr.push([x,y]);
+ return arr;
+}
+function neighbors(p){return dirs.map(([x,y])=>[p[0]+x,p[1]+y]).filter(onGrid)}
+function canPlace(p){
+ if(phase!=='build'||isClosed(path)||!onGrid(p))return false;
+ if(mode!=='free'&&measure()>=budgets[round])return false;
+ const a=path.at(-1);
+ if(Math.abs(p[0]-a[0])+Math.abs(p[1]-a[1])!==1)return false;
+ return !path.some(x=>equal(x,p))||(equal(p,path[0])&&measure()>=3);
+}
+const xy=(p)=>[grid.x+p[0]*grid.cell,grid.y-p[1]*grid.cell];
+function drawing(p,team){
+ const C=teams[team],S=grid.cell,items=cellsOf(p),closed=isClosed(p);
+ let ground='',fence='',posts='';
+ for(const [x,y] of items){
+  const [xx,yy]=xy([x,y+1]);
+  ground+=rect(xx+1,yy+1,S-2,S-2,C.fill,'opacity="'+(((x+y)%2)?'.82':'.64')+'" rx="2"')+animal(team,xx+S/2,yy+S/2,.74,true,x,y);
+ }
+ for(let i=1;i<p.length;i++){
+  const [x,y]=xy(p[i-1]),[nx,ny]=xy(p[i]);
+  fence+='<path data-fence-meter="'+i+'" d="M'+x+' '+y+' L'+nx+' '+ny+'" stroke="'+C.fence+'" stroke-width="5.6" stroke-linecap="round"/>';
+ }
+ for(const v of p){const [x,y]=xy(v);posts+=circle(x,y,4.6,C.color)}
+ const [sx,sy]=xy(p[0]),[cx,cy]=xy(p.at(-1));
+ let options='';
+ if(!closed&&phase==='build'){
+  for(const n of neighbors(p.at(-1)).filter(canPlace)){
+   const [x,y]=xy(n);
+   options+='<path d="M'+cx+' '+cy+' L'+x+' '+y+'" stroke="#8f793b" stroke-width="2.6" stroke-dasharray="4 4"/>'+circle(x,y,7.5,'#fff4c2')+circle(x,y,4,'#a88542');
+  }
+ }
+ return ground+options+'<g filter="url(#fenceLight)">'+fence+posts+'</g>'+circle(sx,sy,7,'#385948')+(closed?circle(sx,sy,4,'#e1efd1'):circle(cx,cy,10,'#ffe696')+circle(cx,cy,4.5,C.color));
+}
+function paint(){
+ const budget=mode==='free'?null:budgets[round], p=measure(), closed=isClosed(path), squares=cellsOf(path).length;
+ $('fold').innerHTML=drawing(path,turn);
+ $('metricFence').textContent=budget===null?'Hegn: '+p+' m':'Hegn: '+p+' / '+budget+' m';
+ $('metricFence').dataset.ok=String(budget===null||p===budget);
+ $('metricArea').textContent=closed?'Plads: '+squares+' m²':'Plads: —';
+ if(phase==='build')$('guide').textContent=closed?(mode==='free'?'Folden er lukket. Ét dyr viser 1 m².':(p===budget?'Folden er lukket. Gem den, eller ret hegnet.':'Folden er lukket. Brug alle meter hegn.')):(mode==='free'?'Byg meter for meter, og luk folden.':teams[turn].name+' bygger. Tryk ved den gyldne stolpe.');
+ $('undoFence').disabled=p===0;
+ $('clearFence').disabled=p===0;
+ yard.setAttribute('aria-label','Fold: '+p+' meter hegn. '+(closed?'Lukket med '+squares+' kvadratmeter.':'Åben. Brug piletaster til at sætte ét hegnsstykke ad gangen.'));
+}
+function placePost(p){
+ if(phase!=='build')return;
+ if(isClosed(path)){showMessage('Folden er lukket. Brug Fortryd, hvis du vil ændre den.');return}
+ if(mode!=='free'&&measure()>=budgets[round]){showMessage('Alt hegnet er brugt. Fortryd et stykke for at lukke folden.');return}
+ const a=path.at(-1);
+ if(!onGrid(p)||Math.abs(p[0]-a[0])+Math.abs(p[1]-a[1])!==1){showMessage('Vælg en stolpe lige ved den gyldne.');return}
+ if(!canPlace(p)){showMessage('Der er allerede hegn ved den stolpe. Vælg en anden vej.');return}
+ path.push(p);dirty=true;showMessage();
+ if(isClosed(path)&&mode!=='free'&&measure()!==budgets[round])showMessage('Folden er lukket, men brug alle '+budgets[round]+' m hegn.');
+ if(!isClosed(path)&&mode!=='free'&&measure()===budgets[round])showMessage('Folden er stadig åben. Fortryd et hegnsstykke.');
+ paint();
+}
+function undoFence(){
+ if(phase!=='build'||measure()===0)return;
+ path.pop();showMessage();paint();
+}
+function clearFence(){
+ if(phase!=='build'||measure()===0)return;
+ path=[[0,0]];showMessage();paint();
+}
+function coords(e){const a=yard.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(yard.getScreenCTM().inverse())}
+function chooseOne(e){
+ const p=coords(e), a=path.at(-1), [sx,sy]=xy(a);
+ const choices=neighbors(a).map(v=>{
+  const [x,y]=xy(v);
+  return {v,d:Math.min(Math.hypot(p.x-x,p.y-y),Math.hypot(p.x-(x+sx)/2,p.y-(y+sy)/2))};
+ }).sort((a,b)=>a.d-b.d);
+ if(choices[0]&&choices[0].d<=grid.cell*.38)placePost(choices[0].v);
+ else showMessage('Tryk på et stykke ved den gyldne stolpe.');
+}
+$('buildZone').onpointerdown=e=>{
+ if(phase!=='build'||pointer||!e.isPrimary||e.button!==0)return;
+ e.preventDefault();pointer={id:e.pointerId,x:e.clientX,y:e.clientY};yard.setPointerCapture(e.pointerId);
+};
+function endPointer(e,cancel){
+ if(pointer?.id!==e.pointerId)return;const d=pointer;pointer=null;
+ if(yard.hasPointerCapture(e.pointerId))yard.releasePointerCapture(e.pointerId);
+ if(!cancel&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<=15)chooseOne(e);
+ else if(!cancel)showMessage('Tryk én gang for hvert stykke hegn.');
+}
+yard.onpointerup=e=>endPointer(e,false);yard.onpointercancel=e=>endPointer(e,true);yard.onlostpointercapture=e=>endPointer(e,true);
+yard.onkeydown=e=>{
+ if(phase!=='build')return;
+ const map={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]};
+ if(map[e.key]){e.preventDefault();if(e.repeat)return;const [dx,dy]=map[e.key],[x,y]=path.at(-1);placePost([x+dx,y+dy])}
+ if(e.key==='Backspace'){e.preventDefault();if(!e.repeat)undoFence()}
+};
+
+function sync(){
+ const free=mode==='free',build=phase==='build',fc=currentRule();
+ document.documentElement.style.setProperty('--team',teams[turn].color);
+ $('hud').hidden=free;
+ ['0','1'].forEach(i=>{ $('score'+i).textContent=scores[+i];$('team'+i).classList.toggle('active',build&&+i===turn)});
+ $('round').textContent='Runde '+(round+1)+' af '+budgets.length;
+ $('budget').textContent=free?'Kvadratnet: 1 tern = 1 m²':budgets[round]+' m hegn til hvert hold';
+ $('heading').textContent=free?'Byg frit':build?(fc==='max'?'Byg den største fold':fc==='min'?'Byg den mindste fold':'Ram 24 m²'):phase==='end'?(scores[0]===scores[1]?'Uafgjort':teams[scores[0]>scores[1]?0:1].name+' vinder!'):'Sammenlign foldene';
+ $('guide').textContent=free?'Byg meter for meter, og luk folden.':build?teams[turn].name+' bygger. Tryk ved den gyldne stolpe.':phase==='end'?'Sidste runde:':'Samme mængde hegn. Se pladsen indenfor.';
+ $('buildControls').hidden=!build;$('metrics').hidden=!build;$('comparison').hidden=build;
+ $('submit').hidden=free||!build;$('next').hidden=build;
+ $('next').textContent=phase==='end'?'Spil igen':'Næste runde';
+ $('submit').textContent='Gem folden';
+ paint();
+}
+function mini(entry,i){
+ const C=teams[i],minX=Math.min(...entry.path.map(p=>p[0])),minY=Math.min(...entry.path.map(p=>p[1]));
+ const extent=(p,axis)=>Math.max(...p.map(v=>v[axis]))-Math.min(...p.map(v=>v[axis]));
+ const S=Math.min(16,87/Math.max(...entries.map(e=>extent(e.path,0))),79/Math.max(...entries.map(e=>extent(e.path,1))));
+ const px=(p)=>[13+(p[0]-minX)*S,83-(p[1]-minY)*S];
+ let cells='',fence='';
+ for(const [a,b] of entry.cells){
+   const [x,y]=px([a,b+1]);
+   cells+=rect(x,y,S,S,C.fill,'stroke="'+C.fence+'" stroke-width=".58"')+animal(i,x+S/2,y+S/2,S*.020,false,a,b);
+ }
+ for(let k=1;k<entry.path.length;k++){
+  const [x,y]=px(entry.path[k-1]),[nx,ny]=px(entry.path[k]);
+  fence+='<path d="M'+x+' '+y+'L'+nx+' '+ny+'" stroke="'+C.fence+'" stroke-width="1.25"/>';
+ }
+ return '<div class="mini"><strong>'+C.name+'</strong><svg viewBox="0 0 107 88" aria-hidden="true">'+cells+fence+'</svg><span>'+entry.length+' m hegn</span><b>'+entry.area+' m²</b></div>';
+}
+
+function compare(){
+ const [a,b]=entries,f=currentRule(),target=24;
+ let measure=e=>f==='max'?e.area:f==='min'?-e.area:-Math.abs(e.area-target);
+ const aa=measure(a),bb=measure(b);
+ if(aa>=bb)scores[0]++;if(bb>=aa)scores[1]++;
+ const diff=Math.abs(a.area-b.area);
+ const line=aa===bb?(diff===0?'Lige meget plads. Begge får et point.':'Begge er lige tæt på 24 m².'):
+  teams[aa>bb?0:1].name+(f==='max'?' har '+diff+' m² mere plads.':f==='min'?' har '+diff+' m² mindre plads.':' er tættest på 24 m².');
+ $('comparison').innerHTML=mini(a,0)+mini(b,1)+'<p id="compareSummary">'+line+'</p>';
+ phase=round===budgets.length-1?'end':'compare';
+ sync();$('next').focus({preventScroll:true});
+}
+function submit(){
+ if(mode==='free'||phase!=='build')return;
+ const budget=budgets[round],p=measure();
+ if(!isClosed(path)){showMessage('Folden skal lukkes ved startstolpen.');return}
+ if(p!==budget){const d=Math.abs(budget-p);showMessage(p<budget?'Brug '+d+' m hegn mere.':'Brug '+d+' m hegn mindre.');return}
+ const cells=cellsOf(path);entries.push({path:[...path],cells,area:cells.length,length:p});dirty=true;
+ if(turn===0){
+  turn=1;path=[[0,0]];sync();showMessage();yard.focus({preventScroll:true});return;
+ }
+ showMessage();compare();
+}
+function reset(n=mode){
+ mode=n;pending=n;round=0;turn=0;phase='build';scores=[0,0];entries=[];path=[[0,0]];dirty=false;pointer=null;$('mode').value=n;showMessage();sync();
+}
+function action(button,fn){
+ let id=null,ignoreUntil=0;
+ button.onpointerdown=e=>{if(e.pointerType==='touch'&&e.isPrimary)id=e.pointerId;else if(e.pointerType==='mouse')ignoreUntil=0};
+ button.onpointercancel=()=>{id=null};
+ button.onpointerup=e=>{
+  if(e.pointerType!=='touch'||id!==e.pointerId)return;
+  id=null;const r=button.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+  e.preventDefault();ignoreUntil=performance.now()+400;fn();
+ };
+ button.onclick=e=>{if(e.detail!==0&&performance.now()<ignoreUntil)return;fn()};
+}
+action($('undoFence'),undoFence);action($('clearFence'),clearFence);action($('submit'),submit);action($('next'),()=>{
+ if(phase==='end'){reset();yard.focus({preventScroll:true});return}
+ round++;turn=0;phase='build';entries=[];path=[[0,0]];showMessage();sync();yard.focus({preventScroll:true})
+});
+$('info').onclick=()=>$('rules').showModal();
+function askReset(n){
+ pending=n;
+ if(!dirty||phase==='end'){reset(n);return}
+ $('resetDialog').returnValue='nej';$('resetDialog').showModal();
+}
+$('mode').onchange=()=>askReset($('mode').value);$('restart').onclick=()=>askReset(mode);
+$('resetDialog').onclose=()=>{if($('resetDialog').returnValue==='ja')reset(pending);else $('mode').value=mode};
+const full=$('full');full.hidden=!document.documentElement.requestFullscreen;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{showMessage('Fuld skærm er ikke tilgængelig her.')}};
+document.addEventListener('fullscreenchange',()=>{let t=document.fullscreenElement?'Forlad fuld skærm':'Fuld skærm';full.title=t;full.setAttribute('aria-label',t)});
+decor();reset();
+</script></body></html>

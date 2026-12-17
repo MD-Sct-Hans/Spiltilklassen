@@ -35,7 +35,7 @@
 <section class="hero"><div><div class="eyebrow">Et spil ad gangen. En sjovere skoledag.</div><h1>Skærp hjernen.<br/>Slip legen løs.</h1><p>Gratis undervisningsspil, der virker direkte på smartboardet. Vælg et spil, saml klassen, og gå i gang. Ingen login eller installation.</p><div class="hero-badges"><span>✓ Klar til smartboard</span><span>✓ Ingen elevkonti</span><span>✓ Lavet til danske lærere</span></div></div><div aria-hidden="true" class="hero-art"><div class="circle">🎲</div><div class="stamp">SPIL &amp; LÆR ✨</div></div></section>
 <section aria-labelledby="allgames" id="spillene"><div class="section-head"><div><div class="small-label">Spilbibliotek</div><h2 id="allgames">Find jeres næste klassespil</h2><p>Vælg et spil, som passer til din klasse og undervisning.</p></div><span class="pill" id="count">Finder spil…</span></div>
 <div class="filters"><input aria-label="Søg efter spil" id="search" placeholder="Søg efter spil eller emne…" type="search"/><select aria-label="Vælg fag" id="subject"><option value="alle">Alle fag</option></select><select aria-label="Vælg klassetrin" id="grade"><option value="alle">Alle klassetrin</option></select><button class="reset" id="clear">Nulstil filtre</button></div>
-<div aria-live="polite" class="cards" id="cards"><div class="loading-games" id="loading-games">Henter automatisk spillene fra mappen spil…</div></div><div class="empty hidden" id="empty">Ingen spil matcher din søgning. Prøv et andet fag eller klassetrin.</div></section>
+<div aria-live="polite" class="cards" id="cards"><div class="loading-games" id="loading-games">Henter spiloversigten…</div></div><div class="empty hidden" id="empty">Ingen spil matcher din søgning. Prøv et andet fag eller klassetrin.</div></section>
 <section aria-labelledby="about" id="om"><div class="section-head"><div><div class="small-label">Hvorfor KlasseSpil?</div><h2 id="about">Undervisningen skal være nem at starte</h2><p>En lille spilportal bygget til virkeligheden i et klasselokale.</p></div></div><div class="info-row"><div class="info"><span class="icon">⚡</span><b>Åbn og spil</b><p>Ingen konti, adgangskoder eller installation. Vælg et spil og vis det på tavlen.</p></div><div class="info"><span class="icon">🎯</span><b>Fagligt fokus</b><p>Spillene skal gøre eleverne aktive, styrke deres forståelse og sætte samtaler i gang.</p></div><div class="info"><span class="icon">📦</span><b>Tag spillet med</b><p>Download et spil som HTML-fil og brug det i en browser – også når nettet driller.</p></div></div></section>
 </main>
 <footer class="shell bottom"><strong>KlasseSpil · Gratis undervisningsspil</strong><span>Første testversion · Ingen elevlogin eller reklamer · Spil videre!</span></footer>
@@ -45,150 +45,67 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const cardsEl=$('cards'),search=$('search'),subject=$('subject'),grade=$('grade'),count=$('count'),empty=$('empty');
-const IMAGE_EXT=/\.(png|jpe?g|webp|gif|avif|svg)$/i;
-const HTML_EXT=/\.html?$/i;
-const SKIP_NAMES=new Set(['index.html','404.html']);
-const imageWords=/^(cover|thumbnail|thumb|forside|preview|banner|kort|card|illustration|billede|image|logo)$/i;
 const safeText=s=>(s||'').replace(/\s+/g,' ').trim();
 const slug=s=>safeText(s).toLocaleLowerCase('da').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const pretty=s=>s.replace(/\.(html?|png|jpe?g|webp|gif|svg)$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const filename=path=>path.split('/').pop();
 const folder=path=>path.split('/').slice(0,-1).join('/');
 const encodePath=p=>p.split('/').map(encodeURIComponent).join('/');
-const normalPath=p=>p.normalize('NFC');
 const base=p=>filename(p).replace(/\.[^.]+$/,'');
 function h(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el;}
 function setStatus(msg){cardsEl.replaceChildren(h('div','loading-games',msg));}
-function repoFromLocation(){
- const host=location.hostname.toLowerCase();
- const parts=location.pathname.split('/').filter(Boolean);
- if(host.endsWith('.github.io')){
-   const owner=host.split('.')[0];
-   const repo=parts[0]||`${owner}.github.io`;
-   return {owner,repo};
- }
- // Brugbart når projektet afprøves på andre domæner: ret kun denne opsætning ved flytning.
- return {owner:'MD-Sct-Hans',repo:'Spiltilklassen'};
-}
-async function api(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw Error(`GitHub svarer ${r.status}`);return r.json();}
-function meta(doc,key){return doc.querySelector(`meta[name="${key}"],meta[property="${key}"]`)?.content||'';}
-function guessSubject(t){
- if(/matematik|koordinat|brøk|tal|regn|division|multiplikation|sodavand|geometri|procent|tallinje|taltavle/i.test(t))return 'Matematik';
- if(/dansk|ord|galge|hangman|stav|sprog|bogstav|læs|gæt/i.test(t))return 'Dansk';
- if(/natur|biologi|fysik|kemi/i.test(t))return 'Natur/teknologi';
- return 'Almen viden';
-}
-function guessGrades(t){
- const match=t.match(/\b([0-9])\s*[.\-–]\s*([0-9])\s*\.?\s*klasse\b/i);
- if(match){const a=+match[1],b=+match[2];return Array.from({length:Math.max(0,Math.min(10,b-a+1))},(_,i)=>String(a+i));}
- const single=t.match(/\b([0-9])\s*\.?\s*klasse\b/i);
- return single?[single[1]]:[];
-}
-function canonicalImgHint(raw,gamePath){
- if(!raw||/^(data:|blob:|https?:\/\/)/i.test(raw))return '';
- let pathname=raw.split(/[?#]/)[0];
- if(pathname.startsWith('/'))return pathname.replace(/^\/+/, '');
- const parts=[...folder(gamePath).split('/'),...pathname.split('/')];
- const result=[];for(const p of parts){if(!p||p==='.')continue;if(p==='..')result.pop();else result.push(p);}
- return result.join('/');
-}
-function findImage(game,images){
- const stem=slug(base(game.path)==='index'?filename(folder(game.path)):base(game.path));
- const titleStem=slug(game.title),dir=folder(game.path);
- const hints=[game.imageHint,game.imageHint.replace(/^\.\//,'')].filter(Boolean);
- const direct=images.find(p=>hints.some(x=>normalPath(x).toLowerCase()===normalPath(p).toLowerCase()));
- if(direct)return direct;
- let best=null,score=0;
- for(const path of images){
-  const f=slug(base(path)),pdir=folder(path),isSame=pdir===dir,isWithin=pdir.startsWith(dir+'/');
-  const isShared=/^(assets?|images?|billeder)(\/|$)/i.test(path);
-  if(!isSame&&!isWithin&&!isShared)continue;
-  let s=0;
-  if(f===stem||f===titleStem)s=110;
-  else if(f===stem+'-cover'||f===stem+'-forside'||f===stem+'-thumbnail'||f===titleStem+'-cover')s=105;
-  else if(f.startsWith(stem+'-')&&stem.length>=4)s=75;
-  else if((isSame||isWithin)&&imageWords.test(f))s=85;
-  // Vælg ikke tilfældige opgavebilleder fra fx spil/gaet-ordet/billeder/.
-  if(isSame)s+=20;else if(isWithin)s+=15;
-  if(s>score){best=path;score=s;}
- }
- return score>=60?best:null;
-}
-async function detail(path){
- const isIndex=filename(path).toLowerCase()==='index.html';
- const fallback=isIndex?pretty(filename(folder(path))):pretty(filename(path));
- const result={path,title:fallback,description:'Åbn spillet og spil sammen med klassen.',subject:'',grades:[],imageHint:''};
- try{
-  const response=await fetch(encodePath(path),{cache:'no-store'});
-  if(!response.ok)return result;
-  const html=await response.text();
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  const title=safeText(meta(doc,'game:title')||meta(doc,'og:title')||doc.querySelector('h1')?.textContent||doc.title);
-  if(title)result.title=title.replace(/\s+[|–—]\s+(KlasseSpil|Gratis spil til undervisningen).*$/i,'').slice(0,100);
-  const desc=safeText(meta(doc,'game:description')||meta(doc,'description')||meta(doc,'og:description'));
-  if(desc)result.description=desc.slice(0,210);
-  result.subject=safeText(meta(doc,'game:subject'));
-  const level=safeText(meta(doc,'game:grades'));
-  if(level)result.grades=level.split(/[,; ]+/).filter(s=>/^\d$/.test(s));
-  const raw=meta(doc,'game:image')||meta(doc,'og:image');
-  result.imageHint=canonicalImgHint(raw,path);
- }catch(e){console.warn('Kunne ikke læse metadata:',path,e);}
- return result;
+function gradeLabel(g){
+ if(g.gradeScope==='all')return 'Alle klassetrin';
+ if(g.gradeScope==='independent')return 'Uanset klassetrin';
+ const a=g.grades;
+ if(a.length===1)return a[0]+'. klasse';
+ if(a.every((n,i)=>n===a[0]+i))return `${a[0]}.–${a.at(-1)}. klasse`;
+ return a.map(n=>n+'.').join(', ')+' klasse';
 }
 function buildCard(g,img){
- const card=h('article','game');card.dataset.subject=g.subject;card.dataset.grades=g.grades.join(',');
- card.dataset.search=slug([g.title,g.description,g.subject,base(g.path)].join(' ')).replace(/-/g,' ');
+ const card=h('article','game');card.dataset.subject=g.subjects.join(',');card.dataset.grades=g.grades.join(',');
+ card.dataset.search=slug([g.title,g.description,...g.subjects,base(g.path)].join(' ')).replace(/-/g,' ');
  const cover=h('div','cover');
  if(img){const image=h('img');image.src=encodePath(img);image.alt=`Forside til ${g.title}`;image.loading='lazy';
   image.onerror=()=>{image.remove();cover.classList.add('mint');cover.append(h('span','emoji','🎲'));};cover.append(image);
- }else{cover.classList.add(g.subject==='Matematik'?'mint':'violet');cover.append(h('span','emoji',g.subject==='Matematik'?'🔢':g.subject==='Dansk'?'🔤':'🎲'));}
+ }else{cover.classList.add(g.subjects.includes('Matematik')?'mint':'violet');cover.append(h('span','emoji',g.subjects.includes('Matematik')?'🔢':g.subjects.includes('Dansk')?'🔤':'🎲'));}
  card.append(cover);
  const body=h('div','game-body'),badges=h('div','meta');
- badges.append(h('span','',g.subject));if(g.grades.length)badges.append(h('span','',g.grades.length===1?g.grades[0]+'. klasse':`${g.grades[0]}.–${g.grades[g.grades.length-1]}. klasse`));
+ for(const name of g.subjects)badges.append(h('span','',name));
+ badges.append(h('span','',gradeLabel(g)));
  body.append(badges,h('h3','',g.title),h('p','',g.description));
- const foot=h('div','game-foot'),launch=h('a','launch','Spil nu →');launch.href=encodePath(g.path);foot.append(launch);
+ const foot=h('div','game-foot'),launch=h('a','launch',g.action||'Spil nu →');launch.href=encodePath(g.path);foot.append(launch);
  // En HTML-fil i en undermappe kan kræve billeder og scripts. Tilbyd ikke en ødelagt enkeltfil-download.
  if(folder(g.path)==='spil'){const dl=h('a','download','Download');dl.href=encodePath(g.path);dl.download='';foot.append(dl);}
  body.append(foot);card.append(body);return card;
 }
 let games=[];
 function refreshFilters(){
- const subs=[...new Set(games.map(g=>g.subject))].sort((a,b)=>a.localeCompare(b,'da'));
+ const subs=[...new Set(games.flatMap(g=>g.subjects))].sort((a,b)=>a.localeCompare(b,'da'));
  subject.replaceChildren(new Option('Alle fag','alle'),...subs.map(s=>new Option(s,s)));
  const levels=[...new Set(games.flatMap(g=>g.grades))].sort((a,b)=>+a-+b);
  grade.replaceChildren(new Option('Alle klassetrin','alle'),...levels.map(s=>new Option(s+'. klasse',s)));
 }
 function filter(){
  const q=slug(search.value).replace(/-/g,' ');let n=0;
- for(const g of games){const ok=(subject.value==='alle'||g.subject===subject.value)&&(grade.value==='alle'||g.grades.length===0||g.grades.includes(grade.value))&&(!q||g.card.dataset.search.includes(q));g.card.classList.toggle('hidden',!ok);if(ok)n++;}
+ for(const g of games){const ok=(subject.value==='alle'||g.subjects.includes(subject.value))&&(grade.value==='alle'||g.gradeScope==='all'||g.gradeScope==='independent'||g.grades.includes(Number(grade.value)))&&(!q||g.card.dataset.search.includes(q));g.card.classList.toggle('hidden',!ok);if(ok)n++;}
  count.textContent=n+' spil';empty.classList.toggle('hidden',n!==0||games.length===0);
 }
 async function load(){
  try{
-  if(location.protocol==='file:')throw Error('Denne automatiske opdagelse virker på GitHub Pages, ikke når filen åbnes direkte fra computeren.');
-  const {owner,repo}=repoFromLocation();
-  const info=await api(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
-  const tree=await api(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(info.default_branch)}?recursive=1`);
-  if(tree.truncated)throw Error('GitHub har afkortet fillisten.');
-  const paths=tree.tree.filter(f=>f.type==='blob').map(f=>f.path);
-  const html=paths.filter(p=>/^spil\//i.test(p)&&HTML_EXT.test(p)&&!/(^|\/)404\.html$/i.test(p));
-  const imgs=paths.filter(p=>IMAGE_EXT.test(p)&&(/^(assets?|images?|billeder)\//i.test(p)||/^spil\//i.test(p)));
-  if(!html.length){setStatus('Ingen HTML-spil blev fundet i mappen spil.');count.textContent='0 spil';return;}
-  setStatus(`Finder billeder og titler til ${html.length} spil…`);
-  const results=Array(html.length);let next=0;
-  async function worker(){while(next<html.length){const i=next++;results[i]=await detail(html[i]);}}
-  await Promise.all(Array.from({length:Math.min(6,html.length)},worker));
-  games=results.map(g=>{
-   g.subject=g.subject||guessSubject([g.title,g.path].join(' '));
-   if(!g.grades.length)g.grades=guessGrades([g.title,g.path].join(' '));
-   g.card=buildCard(g,findImage(g,imgs));return g;
+  const response=await fetch('./klassespil-katalog.json');
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const catalogue=await response.json();
+  if(catalogue.version!==1||!Array.isArray(catalogue.games))throw Error('Ugyldig spiloversigt');
+  games=catalogue.games.map(g=>{
+   g.grades=g.grades||[];
+   g.card=buildCard(g,g.image);return g;
   }).sort((a,b)=>a.title.localeCompare(b.title,'da'));
   cardsEl.replaceChildren(...games.map(g=>g.card));
   refreshFilters();filter();
  }catch(err){
   console.error(err);
   count.textContent='Kunne ikke hente spil';
-  setStatus('Kunne ikke hente spillene automatisk. '+err.message+' Kontrollér, at siden ligger på GitHub Pages, og at GitHub-projektet er offentligt.');
+  setStatus('Spiloversigten kunne ikke indlæses. Prøv at genindlæse siden.');
  }
 }
 [search,subject,grade].forEach(el=>el.addEventListener('input',filter));

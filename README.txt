@@ -3,9 +3,16 @@ KLASSESPIL - GRATIS SPILPORTAL (TESTVERSION)
 
 LOKALT:
 1. Pak zip-filen ud.
-2. Åbn index.html i Chrome eller Edge.
-3. Klik 'Spil nu' på et af spillene.
-4. Alle spil er selvstændige HTML-filer og kan downloades enkeltvis.
+2. Start en lokal webserver i den udpakkede mappe, fx: python -m http.server 8000
+3. Åbn http://localhost:8000 og klik 'Spil nu'.
+4. Brug 'Download', når knappen vises for et selvstændigt HTML-spil.
+
+SPILOVERSIGTEN:
+- Forsidens spil, billeder, fag og klassetrin står i klassespil-katalog.json.
+- Når et spil tilføjes, flyttes eller omdøbes, opdatér kataloget i samme commit.
+- Stier er relative til forsiden. Skriv klasser som tal fra 0 til 9 og fag som en liste.
+- Brug gradeScope: "all" for alle klassetrin eller "independent" for klassetrinsuafhængige værktøjer.
+- Forsiden henter oversigten fra samme adresse som siden, ikke fra GitHubs API.
 
 UDGIV GRATIS VIA GITHUB PAGES:
 1. Opret en konto på github.com, hvis du ikke allerede har en.

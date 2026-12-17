@@ -1,0 +1,13 @@
+{
+  "titel": "Statistikværkstedet",
+  "fag": "Matematik",
+  "klassetrin": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "beskrivelse": "Læs og byg diagrammer, og undersøg hvad tallene viser.",
+  "ikon": "📊",
+  "billede": "statistikvaerkstedet.webp"
+}

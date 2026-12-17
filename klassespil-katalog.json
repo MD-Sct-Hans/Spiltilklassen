@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "title": "Hæng en mand",
+      "path": "spil/Hæng en mand.html",
+      "subjects": [
+        "Dansk"
+      ],
+      "image": "assets/Hæng en mand.png",
+      "description": "Gæt et skjult dansk ord ved at vælge bogstaver.",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Matematiktræet",
+      "path": "spil/Matematiktraeet-5.8.0.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/Matematiktraeet-5.8.0.png",
+      "description": "Løs opgaver i forskellige matematikemner, og se træet vokse.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "title": "Piratjagten",
+      "path": "spil/Piratjagten.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/Piratjagten.jpg",
+      "description": "Find piratskatten ved at bruge koordinater.",
+      "grades": [
+        3
+      ]
+    },
+    {
+      "title": "Fire fælles",
+      "path": "spil/fire-faelles-v3.2-mere-mellemrum-mellem-bakker.html",
+      "subjects": [
+        "Logik og strategi"
+      ],
+      "image": "assets/fire-faelles.png",
+      "description": "Find fire brikker på linje, som har mindst én egenskab til fælles.",
+      "grades": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "title": "Gæt ordet",
+      "path": "spil/gaet-ordet/index.html",
+      "subjects": [
+        "Dansk",
+        "Engelsk"
+      ],
+      "image": "assets/Gaet ordet.png",
+      "description": "Brug billeder til at gætte danske og engelske ord.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Geometriværkstedet",
+      "path": "spil/geometrivaerkstedet/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/geometrivaerkstedet.webp",
+      "description": "Undersøg figurernes bevægelser på et gitter.",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Hoppeheltene",
+      "path": "spil/hoppeheltene-v4.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/hoppeheltene-v4.png",
+      "description": "Hop fra felt til felt, og parallelforskyd figuren uden at ændre dens form.",
+      "grades": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Hvem vil være millionær?",
+      "path": "spil/hvem-vil-vaere-millionaer.html",
+      "subjects": [
+        "Tværfagligt"
+      ],
+      "image": "assets/hvem-vil-vaere-millionaer.png",
+      "description": "Spil quiz med livliner og spørgsmål fra forskellige fag.",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "title": "Jeopardy",
+      "path": "spil/jeopardy.html",
+      "subjects": [
+        "Tværfagligt"
+      ],
+      "image": "assets/Jeopardy.png",
+      "description": "Lav og spil jeres egen holdquiz med valgfrie emner.",
+      "gradeScope": "all"
+    },
+    {
+      "title": "Klokkemesteren",
+      "path": "spil/klokkemesteren/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/klokkemesteren.webp",
+      "description": "Aflæs uret, stil viserne, og regn med tid.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Købmandsbutikken",
+      "path": "spil/koebmandsbutikken/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/koebmandsbutikken.webp",
+      "description": "Køb ind, betal, og giv penge tilbage.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Kometkamp",
+      "path": "spil/kometkamp/index.html",
+      "subjects": [
+        "Matematik",
+        "Logik og strategi"
+      ],
+      "image": "spil/kometkamp/kometkamp.webp",
+      "description": "Kast kometer, og hold styr på point og bonusser i en kamp mellem to hold.",
+      "grades": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Piktogrammer",
+      "path": "spil/piktogram.html",
+      "subjects": [
+        "Lærerværktøj"
+      ],
+      "image": "assets/Piktogrammer.png",
+      "description": "Lav visuelle beskeder til eleverne med piktogrammer i rækkefølge.",
+      "gradeScope": "independent",
+      "action": "Åbn værktøj →"
+    },
+    {
+      "title": "Pizzariaet",
+      "path": "spil/pizzariaet/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/pizzariaet.webp",
+      "description": "Del pizzaer, sammenlign brøker, og find en brøkdel af et antal.",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Sodavandsfabrikken",
+      "path": "spil/sodavandsfabrikken.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/Sodavandsfabrikken.png",
+      "description": "Byg sodavandskasser, og brug rækker og kolonner til at gange.",
+      "grades": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Talbyggerne",
+      "path": "spil/talbyggerne/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/talbyggerne.webp",
+      "description": "Byg en by med enere, tiere og hundreder.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Tallinjen",
+      "path": "spil/tallinjen.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/tallinjen.png",
+      "description": "Sæt mærker på tallinjen, og undersøg tal og brøker.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Taltavlen 1–100",
+      "path": "spil/taltavlen-1-100.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "assets/taltavlen-1-100.jpg",
+      "description": "Markér tal på hundredepladen, og find mønstre i rækker og kolonner.",
+      "grades": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Vægtværkstedet",
+      "path": "spil/vaegtvaerkstedet/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "spil/vaegtvaerkstedet/vaegtvaerkstedet.webp",
+      "description": "Få vægten i balance, find ukendte vægte, og regn med gram og kilo.",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Bygmesteren",
+      "path": "spil/bygmesteren/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "spil/bygmesteren/bygmesteren.webp",
+      "description": "Byg figurer og indhegninger, og undersøg areal og omkreds.",
+      "grades": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Statistikværkstedet",
+      "path": "spil/statistikvaerkstedet/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "spil/statistikvaerkstedet/statistikvaerkstedet.webp",
+      "description": "Saml klassens svar, byg diagrammer, og læs akser.",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Naturværkstedet",
+      "path": "spil/naturvaerkstedet/index.html",
+      "subjects": [
+        "Natur/teknologi"
+      ],
+      "image": "spil/naturvaerkstedet/naturvaerkstedet.webp",
+      "description": "Undersøg naturen med små aktiviteter ude og i det virtuelle værksted.",
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}

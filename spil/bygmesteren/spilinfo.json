@@ -1,0 +1,13 @@
+{
+  "titel": "Bygmesteren",
+  "fag": "Matematik",
+  "klassetrin": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "beskrivelse": "Byg med felter, og undersøg areal og omkreds med blandt andet dyrefolde.",
+  "ikon": "🔨",
+  "billede": "bygmesteren.webp"
+}

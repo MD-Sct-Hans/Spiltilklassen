@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172844">
+<title>Statistikværkstedet</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#142847;--ink:#142847;--blue:#2269b4;--paper:#fffaf0;--yellow:#ffcf64;--glass:#fef9ebf5;--shadow:0 12px 30px #15274125}*{box-sizing:border-box}body{margin:0;min-width:0;background:#172844}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:12px;background:#fff2cf;font-weight:780}button:hover:not(:disabled){filter:brightness(.96)}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:3px solid #215db0;outline-offset:2px}button:disabled{opacity:.55;cursor:default}button[hidden],[hidden]{display:none!important}.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}.workshop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px clamp(8px,2vw,24px);background:#162741f5;color:#fff4db;z-index:1}.brand{display:flex;align-items:center;gap:8px;font-size:clamp(.83rem,2.1vw,1.35rem);font-weight:900;white-space:nowrap;letter-spacing:-.03em}.logo{width:24px;height:24px;flex:none}.tabs{display:flex;gap:4px;align-items:center}.top button{padding:7px 10px;background:#243c5e;color:#fff;white-space:nowrap;font-size:clamp(.72rem,1.5vw,.93rem);min-height:36px}.top button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}.top button:focus-visible{outline-color:#fff}.stage{position:relative;min-height:0;width:min(100%,1400px);margin:auto;height:100%;padding:clamp(7px,1.8vmin,22px) clamp(8px,3vw,42px);display:grid;gap:clamp(5px,1.3vmin,14px);grid-template-rows:auto minmax(0,1fr) auto auto}.headline{color:#fff7e2;text-shadow:0 2px 6px #101f35;background:#172943ec;border:1px solid #ffffff36;box-shadow:var(--shadow);border-radius:16px;padding:clamp(5px,1.4vmin,14px) clamp(8px,2vw,24px);display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.headline h1{font-size:clamp(1rem,3.8vmin,2.25rem);line-height:1.04;margin:2px 0 3px;overflow-wrap:anywhere}.headline p{font-size:clamp(.72rem,1.9vmin,1rem);margin:0;color:#e3edff}.kicker{color:#ffd473;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(.6rem,1.35vmin,.78rem);font-weight:900}.info{flex:none;padding:6px 9px;background:#ffdd85;color:#152541;border-radius:20px;white-space:nowrap;font-size:clamp(.7rem,1.7vmin,.95rem);font-weight:850;text-shadow:none}.board{min-height:0;min-width:0;display:grid;background:var(--glass);border-radius:18px;border:2px solid #fff9;box-shadow:var(--shadow);padding:clamp(3px,1.25vmin,15px)}.board.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.chartBox{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;text-align:center}.chartBox + .chartBox{border-left:1px dashed #9dacba}.chartBox h2{margin:0;font-size:clamp(.78rem,2vmin,1.14rem)}.chartBox svg{width:100%;height:100%;min-height:0;overflow:hidden}.options{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(3px,1vmin,12px);min-width:0}.vote{position:relative;background:#fffaf2;border-top:5px solid var(--choice);box-shadow:0 3px 0 #11294355;min-height:clamp(38px,7.8vmin,74px);padding:3px 2px;font-size:clamp(.66rem,1.9vmin,1.06rem);line-height:1.08;overflow-wrap:anywhere}.vote span{font-size:clamp(.7rem,2vmin,1.05rem);display:block}.toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}.toolbar button{min-height:32px;padding:5px clamp(5px,1vw,13px);font-size:clamp(.67rem,1.7vmin,.91rem);white-space:nowrap}.toolbar button[aria-pressed=true]{background:#ffcf64}.challengeAnswers button{min-height:36px;border:2px solid transparent;padding:4px;font-size:clamp(.73rem,1.9vmin,1.04rem)}.challengeAnswers .picked{border-color:#196138;background:#d8f6df}.feedback{color:#152541;background:#fff3d4;border-radius:12px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:clamp(.69rem,1.8vmin,1rem);margin:0;min-height:34px}.feedback button{background:#ffcf64;flex:none;padding:4px 8px;min-height:31px;white-space:nowrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog{background:var(--paper);border:0;border-radius:16px;color:var(--ink);box-shadow:0 12px 40px #101b35a0;max-width:calc(100vw - 20px);width:min(420px,95vw);padding:12px}dialog::backdrop{background:#102746b9}dialog h2{margin:0 0 4px;font-size:1.13rem}dialog p{margin:2px 0 8px;font-size:.81rem}dialog form{display:grid;gap:6px}dialog input{width:100%;min-width:0;padding:5px 7px;border:1px solid #93a6b8;border-radius:7px;background:white}dialog label{font-size:.76rem;font-weight:760}dialog .fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px}dialog .controls{display:flex;flex-wrap:wrap;gap:5px}dialog button{padding:6px 9px;min-height:30px;font-size:.8rem}dialog button[type=submit]{background:#ffcf64}.error{color:#8f1b1b}.rows{width:100%;border-collapse:collapse;font-size:.85rem}.rows th,.rows td{padding:3px 6px;text-align:right}.rows th:first-child,.rows td:first-child{text-align:left;overflow-wrap:anywhere}.rows tr:not(:last-child){border-bottom:1px solid #b9c9d4}
+@media(max-width:480px){.top{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:4px 7px}.brand{grid-column:1;grid-row:1}.tabs{grid-column:1 / -1}.fullscreen{grid-row:1;grid-column:2}.top button{min-height:30px;padding:4px 8px}.logo{width:19px;height:19px}.info{padding:4px 5px}}
+@media(max-height:460px) and (min-width:481px){.top{padding:3px 8px}.top button{min-height:28px;padding:3px 8px}.stage{padding:4px 10px;gap:4px}.kicker{display:none}.headline{padding:4px 9px}.headline h1{margin:0 0 2px}.vote{min-height:32px}.toolbar button{min-height:27px;padding:3px 7px}dialog{padding:7px}dialog p{margin:1px 0 2px}dialog form{gap:4px}}
+@media(prefers-reduced-motion:no-preference){.vote:active{transition:transform .12s}.bar{transition:y .28s,height .28s}.dot{animation:appear .24s both}@keyframes appear{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="app">
+<svg class="workshop" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#293c61"/><stop offset="1" stop-color="#637891"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#243b65"/><stop offset="1" stop-color="#b39abc"/></linearGradient><linearGradient id="desk" x2="0" y2="1"><stop stop-color="#d29559"/><stop offset="1" stop-color="#713d32"/></linearGradient><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#bfd3eb" opacity=".12" stroke-width="2"/></pattern><radialGradient id="glow"><stop stop-color="#ffd488" stop-opacity=".7"/><stop offset="1" stop-color="#ffd488" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#wall)" d="M0 0h1600v880H0z"/><path fill="url(#grid)" d="M0 0h1600v780H0z"/>
+<g transform="translate(48 95)"><rect width="374" height="470" rx="98" fill="#192b4d" stroke="#8f9ab0" stroke-width="14"/><rect x="17" y="15" width="340" height="439" rx="85" fill="url(#sky)"/><circle cx="92" cy="111" r="44" fill="#ffe2a0"/><path d="M20 384q42-125 118-76 72-133 219 8v105q-11 34-82 34H97q-63 2-77-48z" fill="#456484"/><path d="M21 390q70-118 154-13 96-74 180 9v32q-14 35-80 35H99q-57 0-78-44z" fill="#263e61"/><path d="M183 20v432M18 238h338" stroke="#162745" stroke-width="14"/><path d="M17 454h342" stroke="#d4aa7f" stroke-width="17" stroke-linecap="round"/></g>
+<g transform="translate(1240 144) rotate(8)"><rect width="230" height="245" rx="12" fill="#17345a" stroke="#738bab" stroke-width="6"/><path d="M42 190V61m0 129h148" fill="none" stroke="#d1e4ff" stroke-width="5"/><path d="m55 159 39-41 27 19 67-77" stroke="#ffcd69" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#f3f5ff"><circle cx="56" cy="159" r="7"/><circle cx="94" cy="118" r="7"/><circle cx="121" cy="137" r="7"/><circle cx="187" cy="61" r="7"/></g></g>
+<ellipse cx="1457" cy="493" rx="220" ry="215" fill="url(#glow)"/><path d="M1508 0v244" stroke="#162643" stroke-width="10"/><path d="M1433 322q5-90 76-92t76 92z" fill="#d99848" stroke="#18284a" stroke-width="7"/><ellipse cx="1509" cy="322" rx="75" ry="9" fill="#ffdd97"/>
+<path d="M0 709h1600v171H0z" fill="url(#desk)"/><path d="M0 712h1600M0 838h1600" stroke="#483548" stroke-width="11"/><path d="M0 750h1600M0 811h1600" stroke="#ffcd80" opacity=".27" stroke-width="4"/><g transform="translate(25 620) rotate(-8)"><rect width="199" height="104" rx="11" fill="#467e91" stroke="#23415d" stroke-width="6"/><path d="M13 21h169m-169 19h169m-169 19h169" stroke="#9cd0cf" stroke-width="4" opacity=".5"/><path d="m144 74 68-98" stroke="#ffc357" stroke-width="13" stroke-linecap="round"/></g><g transform="translate(1422 590)"><path d="m49 95-18-119m25 119 35-125m-27 125 64-96" stroke="#fdd084" stroke-width="13" stroke-linecap="round"/><path d="M12 43h108l-13 99H26z" fill="#56a492" stroke="#243d59" stroke-width="6"/></g>
+</svg>
+<header class="top"><div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="12" width="5" height="10" rx="1" fill="#ffcc5d"/><rect x="9" y="7" width="5" height="15" rx="1" fill="#77debf"/><rect x="16" y="2" width="5" height="20" rx="1" fill="#a2c6ff"/></svg>Statistikværkstedet</div><nav class="tabs" aria-label="Spiltype"><button id="voteTab" aria-pressed="true">Stem sammen</button><button id="axisTab" aria-pressed="false">Akse-detektiver</button></nav><button id="full" class="fullscreen">Fuld skærm</button></header>
+<main id="voteView" class="stage">
+<section class="headline"><div><div class="kicker">Klassens afstemning</div><h1 id="question"></h1><p>Hver elev trykker én gang på sit valg.</p></div><div id="total" class="info"></div></section>
+<div class="board"><div class="chartBox"><h2 id="chartTitle">Stemmer</h2><svg id="mainChart" role="img"></svg></div></div>
+<div class="options" id="voteButtons"></div>
+<div class="toolbar" aria-label="Diagram og lærerknapper"><button id="barMode" aria-pressed="true">Søjler</button><button id="dotMode" aria-pressed="false">Prikker</button><button id="tableOpen">Tal og %</button><button id="undo">Fortryd</button><button id="edit">Ny afstemning</button></div>
+</main>
+<main id="axisView" class="stage" hidden>
+<section class="headline"><div><div class="kicker">Find tricket</div><h1 id="challengeQ"></h1><p id="challengeHint"></p></div><div id="step" class="info"></div></section>
+<div class="board compare"><div class="chartBox"><h2>Diagram A</h2><svg id="chartA" role="img"></svg></div><div class="chartBox"><h2>Diagram B</h2><svg id="chartB" role="img"></svg></div></div>
+<div class="options challengeAnswers" id="answers"></div>
+<div class="feedback"><span id="feedback" aria-live="polite">Tal sammen, og vælg så et svar.</span><button id="next" hidden>Næste</button></div>
+</main>
+<div id="announce" class="sr" role="status"></div>
+</div>
+<dialog id="settings" aria-labelledby="editorTitle"><form id="editForm">
+<h2 id="editorTitle">Ny afstemning</h2><p>Brug 2–4 forskellige valg. Nye valg nulstiller stemmerne.</p>
+<label>Spørgsmål <input id="qInput" maxlength="64" required></label>
+<div class="fields"><label>Valg 1 <input id="o0" maxlength="16" required></label><label>Valg 2 <input id="o1" maxlength="16" required></label><label>Valg 3 <input id="o2" maxlength="16"></label><label>Valg 4 <input id="o3" maxlength="16"></label></div>
+<div class="controls"><button id="preset" type="button">Prøv et andet forslag</button><button id="editClose" type="button">Annuller</button><button type="submit">Start tom</button></div><span id="error" class="error" role="alert" hidden></span>
+</form></dialog>
+<dialog id="numbers" aria-labelledby="numbersTitle"><h2 id="numbersTitle">Tal og procenter</h2><p>Procenterne afrundes til én decimal.</p><table class="rows"><thead><tr><th scope="col">Valg</th><th scope="col">Stemmer</th><th scope="col">Andel</th></tr></thead><tbody id="numberRows"></tbody></table><div class="controls"><button id="tableClose">Luk</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg', KEY='statistikvaerkstedet-v1';
+const colors=['#2675bb','#c27315','#288368','#8356ad'], icons=['◆','●','▲','■'];
+const presets=[
+ ['Hvilket dyr ville du helst se i skoven?',['Ræv','Ugle','Egern','Hare']],
+ ['Hvilken aktivitet vil du vælge?',['Fodbold','Tegne','Bygge','Danse']],
+ ['Hvad ville du tage med i madpakken?',['Æble','Gulerod','Pære','Agurk']],
+ ['Hvordan kom du i skole i dag?',['Gik','Cykel','Bus','Bil']]
+];
+const blank=(i=0)=>({q:presets[i][0],labels:[...presets[i][1]],votes:[]});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d||typeof d.q!=='string'||!d.q.trim()||d.q.length>64||!Array.isArray(d.labels)||d.labels.length<2||d.labels.length>4||d.labels.some(l=>typeof l!=='string'||!l.trim()||l.length>16)||new Set(d.labels.map(l=>l.trim().toLocaleLowerCase('da'))).size!==d.labels.length||!Array.isArray(d.votes)||d.votes.length>500||d.votes.some(x=>!Number.isInteger(x)||x<0||x>=d.labels.length))return blank();return d}catch{return blank()}}
+let poll=load(), mode='bar', view='vote', preset=0, round=0, solved=false;
+const fmt=new Intl.NumberFormat('da-DK',{maximumFractionDigits:1,minimumFractionDigits:1});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(poll))}catch{}}
+function svg(tag, attrs, value){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;return e}
+function text(x,y,value,size=14,anchor='middle',fill='#243c58'){return svg('text',{x,y,fill,'font-size':size,'font-weight':760,'text-anchor':anchor},value)}
+function counts(){const c=poll.labels.map(()=>0);for(const v of poll.votes)c[v]++;return c}
+function niceStep(goal){const pow=10**Math.floor(Math.log10(goal));return [1,2,5,10].find(x=>x*pow>=goal)*pow}
+function axisScale(max,dots){if(dots)return Math.max(4,max);if(max<=8)return 8;const step=niceStep(max/5);return Math.ceil(max/step)*step}
+const chartCache=new WeakMap(), motion=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(el, labels, vals, cfg={}){
+ const b=el.getBoundingClientRect();if(!b.width||!b.height)return;
+ const W=Math.round(b.width),H=Math.round(b.height),small=W<260, bottom=H-24, top=19, left=small?29:43, right=W-7;
+ const min=cfg.min??0,max=cfg.max??axisScale(Math.max(...vals),cfg.dots), span=max-min;
+ const y=v=>bottom-(v-min)/span*Math.max(1,bottom-top);
+ const step=cfg.step??(cfg.dots?Math.max(1,Math.ceil(span/(H<130?3:6))):niceStep(span/(H<130?4:6)));
+ const prev=chartCache.get(el), layout=JSON.stringify([W,H,labels,!!cfg.dots,min,max,step]);
+ if(prev?.layout===layout&&prev.vals.every((v,i)=>v===vals[i]))return;
+ chartCache.set(el,{layout,vals:[...vals]});
+ const ticks=[min];for(let n=min+step;n<max;n+=step)ticks.push(n);ticks.push(max);
+ el.setAttribute('viewBox','0 0 '+W+' '+H);
+ el.setAttribute('aria-label',(cfg.unit??'Stemmer')+' fra '+min+' til '+max+'. '+labels.map((l,i)=>l+': '+vals[i]).join('. '));
+ el.replaceChildren();
+ const add=(...n)=>el.append(...n);
+ for(const v of ticks){const py=y(v);add(svg('line',{x1:left,x2:right,y1:py,y2:py,stroke:v===min?'#4e6074':'#c0cbd2','stroke-width':v===min?2:1}),text(left-5,py+4,v,small?10:12,'end'))}
+ add(svg('line',{x1:left,x2:left,y1:top-5,y2:bottom,stroke:'#4e6074','stroke-width':2}));
+ if(cfg.unit)add(text(left,12,cfg.unit,small?9:11,'start'));
+ const col=(right-left)/labels.length;
+ vals.forEach((v,i)=>{
+  const x=left+col*(i+.5),bw=Math.min(135,col*.64), py=y(v), ink=colors[i], tall=bottom-py;
+  if(cfg.dots){const r=Math.min(10,col*.14,(bottom-top)/max*.38);for(let n=1;n<=v;n++)add(svg('circle',{cx:x,cy:y(n-.45),r,fill:ink,class:prev?.layout===layout&&n>prev.vals[i]?'dot':''}))}
+  else if(tall>0){const bar=svg('rect',{x:x-bw/2,y:py,width:bw,height:tall,rx:Math.min(7,tall*.24),fill:ink});add(bar);if(!motion.matches&&prev?.layout===layout&&prev.vals[i]!==v){bar.style.transformOrigin=x+'px '+bottom+'px';bar.animate([{transform:'scaleY('+((bottom-y(prev.vals[i]))/tall)+')'},{transform:'scaleY(1)'}],{duration:270,easing:'ease-out'})}}
+  add(text(x,Math.max(12,py-4),v,small?11:15));
+  const l=svg('text',{x,y:H-6,'text-anchor':'middle','font-weight':780,fill:'#243c58','font-size':Math.max(8,Math.min(small?11:15,(col-4)/Math.max(2,labels[i].length*.63)))},labels[i]);add(l);
+ });
+}
+function refreshChart(){if(view==='vote'){const c=counts(),dots=mode==='dot'&&Math.max(...c)<=35;$('chartTitle').textContent=dots?'Én prik pr. stemme':'Stemmer';draw($('mainChart'),poll.labels,c,{dots})}else{
+ const {labels,vals,min,max,cut}=levels[round];draw($('chartA'),labels,vals,{min:cut===0?min:0,max,unit:'Antal',step:max===40?(cut===0?2:10):(cut===0?5:15)});draw($('chartB'),labels,vals,{min:cut===1?min:0,max,unit:'Antal',step:max===40?(cut===1?2:10):(cut===1?5:15)});
+ }}
+function updateVote(){const total=poll.votes.length;$('question').textContent=poll.q;$('total').textContent=total+(total===1?' stemme':' stemmer');$('undo').disabled=!total;const canDot=Math.max(...counts())<=35;$('dotMode').disabled=!canDot;$('dotMode').title=canDot?'':'Prikker kan vises med op til 35 stemmer pr. valg';if(!canDot)mode='bar';$('barMode').setAttribute('aria-pressed',mode==='bar');$('dotMode').setAttribute('aria-pressed',mode==='dot');Array.from($('voteButtons').children).forEach(b=>b.disabled=total>=500);refreshChart()}
+function makeVotes(){const box=$('voteButtons');box.style.setProperty('--n',poll.labels.length);box.replaceChildren();poll.labels.forEach((l,i)=>{const b=document.createElement('button'),icon=document.createElement('span');b.type='button';b.className='vote';b.style.setProperty('--choice',colors[i]);b.setAttribute('aria-label','Stem på '+l);icon.textContent=icons[i];icon.style.color=colors[i];icon.setAttribute('aria-hidden','true');b.append(icon,document.createTextNode(l));b.onclick=()=>{if(poll.votes.length>=500)return;poll.votes.push(i);save();updateVote();$('announce').textContent=l+': '+counts()[i]+' stemmer'};box.append(b)});updateVote()}
+const levels=[
+ {labels:['Ræv','Ugle'],vals:[34,36],min:30,max:40,cut:1,q:'Hvor ser forskellen størst ud?',hint:'Se på søjlerne. Sammenlign derefter tallene.',opts:['Diagram A','Diagram B','Ser lige stor ud'],answer:1,why:'B starter ved 30. Forskellen er stadig 2 i begge diagrammer.'},
+ {labels:['Morgen','Middag'],vals:[50,55],min:45,max:60,cut:0,q:'Hvad er den rigtige forskel?',hint:'Brug tallene, ikke søjlernes højde.',opts:['5','10','15'],answer:0,why:'55 − 50 = 5. Det ændrer sig ikke, når aksen beskæres.'},
+ {labels:['Hold 1','Hold 2'],vals:[48,54],min:45,max:60,cut:1,q:'Hvilket diagram starter ved nul?',hint:'Kig på det nederste tal på hver akse.',opts:['Diagram A','Diagram B','Begge'],answer:0,why:'A starter ved 0. Så svarer hele søjlens højde til antallet.'}
+];
+function renderRound(){const l=levels[round];solved=false;$('challengeQ').textContent=l.q;$('challengeHint').textContent=l.hint;$('step').textContent=(round+1)+' / '+levels.length;$('feedback').textContent='Tal sammen, og vælg så et svar.';$('next').hidden=true;$('answers').replaceChildren();$('answers').style.setProperty('--n',l.opts.length);l.opts.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{
+if(solved)return;if(i!==l.answer){$('feedback').textContent='Prøv igen. '+l.hint;return}
+solved=true;b.classList.add('picked');$('feedback').textContent=l.why;$('next').textContent=round===levels.length-1?'Spil igen':'Næste';$('next').hidden=false;
+};$('answers').append(b)});refreshChart()}
+function changeView(v){view=v;$('voteView').hidden=v!=='vote';$('axisView').hidden=v!=='axis';$('voteTab').setAttribute('aria-pressed',v==='vote');$('axisTab').setAttribute('aria-pressed',v==='axis');if(v==='axis'&&!$('answers').children.length)renderRound();else refreshChart()}
+function fillEditor(d){$('qInput').value=d.q;for(let i=0;i<4;i++)$('o'+i).value=d.labels[i]||'';$('error').hidden=true}
+$('voteTab').onclick=()=>changeView('vote');$('axisTab').onclick=()=>changeView('axis');$('next').onclick=()=>{round=(round+1)%levels.length;renderRound();$('answers').firstChild.focus()};
+$('undo').onclick=()=>{if(!poll.votes.length)return;poll.votes.pop();save();updateVote();$('announce').textContent='Sidste stemme fjernet';if(!poll.votes.length)$('voteButtons').firstChild.focus()};
+$('barMode').onclick=()=>{mode='bar';updateVote()};$('dotMode').onclick=()=>{mode='dot';updateVote()};
+$('edit').onclick=()=>{fillEditor(poll);$('settings').showModal()};$('editClose').onclick=()=>$('settings').close();$('preset').onclick=()=>{preset=(preset+1)%presets.length;fillEditor(blank(preset))};$('editForm').onsubmit=e=>{
+e.preventDefault();const q=$('qInput').value.trim(),labels=Array.from({length:4},(_,i)=>$('o'+i).value.trim()).filter(Boolean);
+const err=!q?'Skriv et spørgsmål.':labels.length<2?'Skriv mindst to valg.':new Set(labels.map(x=>x.toLocaleLowerCase('da'))).size!==labels.length?'Hvert valg skal være forskelligt.':'';
+if(err){$('error').textContent=err;$('error').hidden=false;return}
+poll={q,labels,votes:[]};mode='bar';save();makeVotes();$('settings').close();$('voteButtons').firstChild.focus();
+};
+$('tableOpen').onclick=()=>{const c=counts(),n=poll.votes.length,t=$('numberRows');t.replaceChildren();for(let i=0;i<c.length;i++){const tr=t.insertRow();const th=document.createElement('th');th.scope='row';th.textContent=poll.labels[i];tr.append(th);tr.insertCell().textContent=c[i];tr.insertCell().textContent=n?fmt.format(c[i]*100/n)+' %':'–'}const tr=t.insertRow();const th=document.createElement('th');th.scope='row';th.textContent='I alt';tr.append(th);tr.insertCell().textContent=n;tr.insertCell().textContent=n?'100 %':'–';$('numbers').showModal()};
+$('tableClose').onclick=()=>$('numbers').close();
+$('full').hidden=!document.fullscreenEnabled;$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('announce').textContent='Fuld skærm er ikke tilgængelig her.'}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Luk fuld skærm':'Fuld skærm'});
+makeVotes();const ro=new ResizeObserver(()=>refreshChart());for(const id of ['mainChart','chartA','chartB'])ro.observe($(id));
+</script>
+</body>
+</html>
