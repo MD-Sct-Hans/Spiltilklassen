@@ -72,6 +72,19 @@ body.jump-active .layout{grid-template-columns:1fr}body.jump-active .sidebar{dis
 .jump-active .chart svg{height:74px}.jump-panel .jump-label{margin-bottom:2px}.jump-panel .jump-btn{min-height:33px}
 .main .buttons{position:sticky;bottom:-1px;z-index:2;background:#fff;padding:3px 0}
 }
+</style><style id="fit-no-scroll">
+.fit-pageflow{overflow:hidden!important;scroll-behavior:auto!important}
+.fit-pageflow.fit-has-pages{scroll-padding-bottom:40px}
+.fit-pages{position:fixed;z-index:199;width:194px;display:flex;align-items:center;justify-content:center;gap:4px;padding:3px;background:#fff9de;color:#182d43;border:1px solid #6d849a;border-radius:8px;font-size:12px;box-shadow:0 2px 6px #0006}
+.fit-pages[hidden]{display:none!important}.fit-pages button{padding:3px 4px;line-height:1.15;min-height:27px;font-size:12px;color:#182d43;background:#e6f4fb;border:1px solid #7d96a7;border-radius:5px}
+
+@media screen{
+html,body{overflow:hidden}
+.main,.sidebar,.fit-range[open]{overflow:hidden}
+.fit-range[open]{max-height:27dvh}
+.main.fit-has-pages .buttons{position:static}
+.main.fit-has-pages,.sidebar.fit-has-pages,.fit-range.fit-has-pages{padding-bottom:45px}
+}
 </style></head><body><div class="wrap"><header class="top"><div><div class="eyebrow">SPIL TIL KLASSEN · MATEMATIK</div><div class="brand">Den interaktive tallinje 5.2</div><div class="muted">Undersøg tal, regnestrategier og mønstre sammen</div></div><button class="pill" id="full">⛶ Fuld skærm</button></header><nav class="modes" id="modes" aria-label="Aktivitetstyper"><button class="tab active" data-mode="explore">Fri tallinje</button><button class="tab" data-mode="find">Find tallet</button><button class="tab" data-mode="jump">Regnehop</button><button class="tab" data-mode="sequence">Talrækker</button><button class="tab" data-mode="fraction">Brøker</button></nav><div class="layout"><main class="card main"><div class="task"><div><div class="eyebrow" id="modeLabel">UDFORSK</div><h2 id="taskTitle">Tryk på tallinjen for at sætte mærker</h2></div><span class="pill" id="scoreBadge">Fri udforskning</span></div><div class="muted" id="subtitle">Sammenlign tal og forklar, hvorfor punkterne ligger netop dér.</div><div id="lineWrap" class="chart"><svg id="line" viewBox="0 0 1000 280" role="img" aria-label="Interaktiv tallinje"></svg></div><section id="openTool" class="open-tool" hidden>
 <div class="problem-editor"><div class="problem-form"><label for="problemInput">Lærerens regnestykke<input id="problemInput" type="text" inputmode="text" value="64 − 28" maxlength="32" aria-describedby="problemHelp" /></label><button type="button" class="primary" id="problemSet">Vis opgaven</button><button type="button" class="secondary" id="problemRandom">Tilfældig opgave</button><button type="button" class="secondary" id="problemClear">Skjul opgaven</button></div><div class="problem-status" id="problemStatus" role="status"></div><div id="problemDisplay" class="problem-display" aria-live="polite">64 − 28 = ?</div><div class="problem-note" id="problemHelp">Skriv fx 64 − 28, 38 + 27 eller −4 + 9. Opgaven vises over begge tallinjer. Der vises ikke en facitliste, så eleverne selv kan forklare deres løsninger.</div></div>
 <div class="open-bar"><div class="open-mode-group" role="group" aria-label="Vælg strategi"><button type="button" class="open-switch current" data-lane="0">Strategi A</button><button type="button" class="open-switch" data-lane="1">Strategi B</button></div><div class="open-mode-group" role="group" aria-label="Vælg tegneværktøj"><button type="button" class="open-switch current" data-kind="hop">Tegn hop</button><button type="button" class="open-switch" data-kind="point">Sæt tal</button><button type="button" class="open-switch" data-kind="move">Flyt / ret</button><button type="button" class="open-switch" data-kind="delete">Slet enkelt</button></div></div>
@@ -386,4 +399,50 @@ document.querySelectorAll('[data-range]').forEach(button=>button.addEventListene
 $('jumpStartQuick').value=a;setJumpRange(a,b)} }));
 $('jumpStartQuick').addEventListener('change',()=>{if(mode==='jump')newTask()});
 $('action').onclick=()=>{if(mode==='open'){if(confirm('Vil du rydde begge strategier?'))openTool.clearAll();}else newTask()};$('clear').onclick=()=>{if(mode==='open'){openTool.clearLane();return}record();marks=[];feedback('Tallinjen er ryddet.');draw()};$('undo').onclick=()=>{if(mode==='open'){openTool.undo();return}if(history.length){marks=history.pop();feedback('Sidste markering er fortrudt.');draw()}};$('solution').onclick=showSolution;['min','max','labels','snap'].forEach(id=>$(id).addEventListener('change',()=>{if(mode==='fraction'&&id==='min')return;if(mode==='open')openTool.render();else draw()}));$('step').addEventListener('change',()=>{if(mode==='jump'||mode==='sequence')newTask()});$('start').addEventListener('change',()=>{if(mode==='jump')newTask()});$('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};setupMode();})();
-</script></body></html>
+</script></body><script>const TARGETS=['.main','.sidebar','.fit-range'];
+(()=>{
+const regs=[];
+const cls='fit-pageflow';
+function pageFlow(e){
+ if(!e||regs.some(r=>r.e===e))return;
+ const label=document.createElement('span'), prev=document.createElement('button'), next=document.createElement('button');
+ prev.type=next.type='button';prev.textContent='← Forrige';next.textContent='Næste →';
+ label.setAttribute('aria-live','polite');
+ const nav=document.createElement('nav');nav.className='fit-pages';nav.setAttribute('aria-label','Vis flere sider');nav.append(prev,label,next);
+ (e.closest('dialog')||document.body).append(nav);
+ e.classList.add(cls);
+ const r={e,nav,label,prev,next};
+ regs.push(r);
+ prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
+ function shift(n){e.scrollTop+=n*Math.max(50,e.clientHeight-85);render()}
+ e.addEventListener('scroll',render,{passive:true});
+ e.addEventListener('focusin',()=>requestAnimationFrame(render));
+ function render(){
+  const b=e.getBoundingClientRect(), max=e.scrollHeight-e.clientHeight;
+  nav.hidden=max<3||b.height<25||!e.checkVisibility()||(document.querySelector('dialog[open]')&&!e.closest('dialog[open]'));
+  if(nav.hidden)return;
+  const outer=e.parentElement.closest('.fit-pageflow');
+  const limit=outer?Math.min(innerHeight,outer.getBoundingClientRect().bottom)-40:innerHeight;
+  if(outer && (b.top>=limit-22||b.bottom<=outer.getBoundingClientRect().top)){nav.hidden=true;return;}
+  nav.style.top=Math.max(2,Math.min(limit-37,b.bottom-37))+'px';
+  nav.style.left=Math.max(2,b.right-196)+'px';
+  prev.disabled=e.scrollTop<=1;next.disabled=e.scrollTop>=max-2;
+  const step=Math.max(50,e.clientHeight-85);label.textContent=(next.disabled?Math.ceil(max/step)+1:Math.round(e.scrollTop/step)+1)+' / '+(Math.ceil(max/step)+1);
+ }
+ r.render=render;
+}
+function fit(){
+ for(const sel of TARGETS)document.querySelectorAll(sel).forEach(pageFlow);
+ for(const r of regs){
+  const max=r.e.scrollHeight-r.e.clientHeight;
+  if(max>2&&r.e.clientHeight>=25&&!r.e.classList.contains('fit-has-pages'))r.e.classList.add('fit-has-pages');
+  else if(max<3&&r.e.classList.contains('fit-has-pages'))r.e.classList.remove('fit-has-pages');
+  r.render();
+ }
+}
+let timer;function defer(){cancelAnimationFrame(timer);timer=requestAnimationFrame(fit)}
+window.addEventListener('resize',defer,{passive:true});document.addEventListener('click',defer);document.addEventListener('toggle',defer,true);
+new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.fit-pages')))defer()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open']});
+defer();
+})();
+</script></html>

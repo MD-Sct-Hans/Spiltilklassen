@@ -51,6 +51,39 @@ body.layout-grid:not(.present) #plan .step:nth-child(4n):after{display:none}
 @media(max-width:650px){body.layout-vertical:not(.present) #plan .step{grid-template-columns:26px 52px minmax(0,1fr);gap:5px}body.layout-vertical:not(.present) #plan .step .controls{grid-column:2/-1;max-width:none;justify-content:flex-end}body.layout-grid:not(.present) #plan .step:after{display:none}}
 @media print{body.layout-grid #plan{display:grid!important;grid-template-rows:none!important;overflow:visible!important}body.layout-grid #plan .step{height:auto!important;display:flex!important;flex-direction:column!important}body.layout-grid #plan .step .pic{width:85px;height:85px}body.layout-grid #plan .step .name{font-size:16px!important;max-height:none!important}}
 </style><style>
+@media screen{
+body:not(.present){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:not(.present) header{flex:none;padding:5px 8px;gap:4px}
+body:not(.present) header button{padding:5px 6px;font-size:12px}
+body:not(.present) main{flex:1;min-height:0;gap:7px;padding:5px;width:100%;overflow:hidden}
+body:not(.present) #libraryPanel{min-height:0;max-height:none;position:static}
+body:not(.present) #boardPanel{min-height:0;overflow:hidden}
+body:not(.present) #library,body:not(.present) #plan{flex:1;min-height:0;overflow:hidden}
+body:not(.present) #planTitle{font-size:clamp(16px,3vw,26px);margin:4px 0!important;overflow-wrap:anywhere}
+body:not(.present) #plan{margin-top:4px;gap:4px}
+body:not(.present) #plan .step{gap:4px;padding:4px;min-height:0}
+body:not(.present) #plan .step .pic{height:45px;font-size:32px}
+body:not(.present) #plan .step .name{font-size:13px}
+body:not(.present) #plan .step .num{width:24px;height:24px;font-size:13px}
+body:not(.present) #plan .step:after{display:none!important}
+body:not(.present) #styleCredit{flex:none;padding:2px 6px}
+.editor-fit-pages,.editor-fit-tabs{display:none}
+body:not(.present) #symbolResults{height:min(40vh,325px);overflow:hidden}
+body:not(.present) #symbolResults button{padding:4px;font-size:12px;line-height:1.15;overflow-wrap:anywhere;align-self:start}
+body:not(.present) #symbolResults button img{width:64px;height:64px}
+body:not(.present) .editor-fit-pages:not([hidden]){display:flex;align-items:center;justify-content:center;gap:4px;flex:none;min-height:36px;font-size:12px}
+.editor-fit-pages button,.editor-fit-tabs button{font-size:12px;padding:4px 7px;min-height:30px}
+body:not(.present) [data-editor-hidden]{display:none!important}
+@media(max-width:620px){
+body:not(.present) .editor-fit-tabs{display:flex;gap:5px;padding:2px 7px}
+body:not(.present) main{display:flex}
+body:not(.present) #libraryPanel,body:not(.present) #boardPanel{flex:1}
+body:not(.present)[data-editor-tab="library"] #boardPanel,body:not(.present):not([data-editor-tab="library"]) #libraryPanel{display:none}
+}
+}
+@media print{.editor-fit-pages,.editor-fit-tabs{display:none!important}}
+</style>
+<style>
 .board-fit-pages{display:none}
 .present .board-fit-pages{display:flex;justify-content:center;align-items:center;gap:8px;flex:0 0 42px;font-size:13px;font-weight:650}
 .present .board-fit-pages button{min-height:36px;padding:4px 10px}
@@ -125,4 +158,34 @@ new ResizeObserver(scheduleBoardFit).observe($('plan'));
 window.addEventListener('resize',scheduleBoardFit);document.addEventListener('fullscreenchange',scheduleBoardFit);
 
 $('category').value='Alle';library();render();
+function setupEditPager(root, selector, rowSize, columns, label) {
+ const pager=document.createElement('nav');pager.className='editor-fit-pages';pager.setAttribute('aria-label',label);
+ pager.innerHTML='<button type="button">← Forrige</button><span aria-live="polite"></span><button type="button">Næste →</button>';
+ pager.hidden=true;root.after(pager);let page=0,all=[];
+ const [prev,status,next]=pager.children;
+ function update(){
+  if(document.body.classList.contains('present')||!root.clientHeight){pager.hidden=true;root.querySelectorAll('[data-editor-hidden]').forEach(x=>x.removeAttribute('data-editor-hidden'));return;}
+  const cards=[...root.querySelectorAll(selector)];
+  if(cards.length!==all.length||cards[0]!==all[0]){if(root.id==='library')page=0;all=cards}
+  const avail=root.clientHeight+(pager.hidden?0:pager.offsetHeight), col=columns();
+  const cap=Math.max(1,Math.floor(avail/rowSize))*col;
+  const per=cards.length<=cap?cap:Math.max(1,Math.floor((avail-40)/rowSize))*col;
+  const pages=Math.max(1,Math.ceil(cards.length/per));page=Math.max(0,Math.min(pages-1,page));
+  pager.hidden=pages===1;prev.disabled=page===0;next.disabled=page===pages-1;
+  const text='Side '+(page+1)+' af '+pages;if(status.textContent!==text)status.textContent=text;
+  cards.forEach((card,i)=>card.toggleAttribute('data-editor-hidden',i<page*per||i>=(page+1)*per));
+ }
+ prev.onclick=()=>{page--;update();if(prev.disabled)next.focus()};
+ next.onclick=()=>{page++;update();if(next.disabled)prev.focus()};
+ new ResizeObserver(update).observe(root);new MutationObserver(update).observe(root,{childList:true});
+ update();return update;
+}
+const editTabs=document.createElement('nav');editTabs.className='editor-fit-tabs';
+editTabs.innerHTML='<button type="button" aria-pressed="false">Piktogrammer</button><button type="button" aria-pressed="true">Plan</button>';
+document.querySelector('main').before(editTabs);
+[...editTabs.children].forEach((tab,i)=>tab.onclick=()=>{document.body.dataset.editorTab=i?'plan':'library';[...editTabs.children].forEach(b=>b.setAttribute('aria-pressed',String(b===tab)))});
+setupEditPager($('library'),'.tile',75,()=>2,'Bibliotekets sider');
+setupEditPager($('symbolResults'),'button',116,()=>Math.max(1,Math.floor($('symbolResults').clientWidth/108)),'Søgeresultaternes sider');
+setupEditPager($('plan'),'.step',140,()=>boardLayout==='grid'?Math.min(4,Math.max(1,Math.floor($('plan').clientWidth/120))):1,'Redigeringsplanens sider');
+
 </script></html>

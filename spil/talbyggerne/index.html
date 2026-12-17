@@ -44,7 +44,7 @@
 <style id="klasse-fit-tal">
 #work:not([hidden]){grid-template-rows:auto auto auto auto auto auto;align-content:center;overflow:visible}
 #work>div{margin:3px auto}
-#exercise{overflow:visible;width:100%}
+#exercise{overflow:visible;width:100%;min-height:0}#exerciseContent{margin:auto}
 #work #stock{margin:2px auto}
 #work .stock{min-height:34px;padding:2px 6px}
 #stock .piece{--u:3px!important}
@@ -144,7 +144,7 @@ function show(){
  controls='<span class="tag">'+icons[id]+' '+projects[area][id%3]+' · '+(data.p[id]+1)+'/3</span>'
  }
  let exercise=t===4?'<div class="row big">'+fmt(a)+['&lt;','=','&gt;'].map((x,i)=>'<button class="big" onclick="check('+(i-1)+')">'+x+'</button>').join('')+fmt(b)+'</div>':t===3?splitView(a):'<div id="stock" class="row"></div><div id="board"></div>'+(t===1?'<input id="number" class="answer" aria-label="Dit svar" inputmode="numeric" placeholder="Dit svar">':'');
- $('work').innerHTML='<div class="row">'+controls+'</div><h2>'+head+'</h2><p>'+intro+'</p><div id="exercise">'+exercise+'</div><div id="feedback" aria-live="polite"></div><div class="row" id="buttons">'+(!free?'<button id="watch" onclick="watch()">▶ Vis mig hvordan</button>':'')+((free||[0,5,6].includes(t))?'<button onclick="resetBoard()">'+(free?'Ryd':'Start forfra')+'</button>':'')+(!free&&t!==4?'<button class="go" onclick="check()">Tjek svar</button>':'')+'</div>';
+ $('work').innerHTML='<div class="row">'+controls+'</div><h2>'+head+'</h2><p>'+intro+'</p><div id="exercise"><div id="exerciseContent">'+exercise+'</div></div><div id="feedback" aria-live="polite"></div><div class="row" id="buttons">'+(!free?'<button id="watch" onclick="watch()">▶ Vis mig hvordan</button>':'')+((free||[0,5,6].includes(t))?'<button onclick="resetBoard()">'+(free?'Ryd':'Start forfra')+'</button>':'')+(!free&&t!==4?'<button class="go" onclick="check()">Tjek svar</button>':'')+'</div>';
  if($('board'))draw();window.scrollTo(0,0);
  $('work').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!won&&!free)check()};
 }
@@ -286,4 +286,13 @@ function seek(d){playing=false;pos=Math.max(0,Math.min(frames.length-1,pos+d));f
 function toggleFilm(){clearTimeout(timer);if(playing){playing=false;anims.forEach(a=>a.pause());schedule()}else{playing=true;if(ended){pos=0;frame()}else{anims.forEach(a=>{if(a.playState==='paused')a.play()});schedule()}}}
 function closeFilm(){$('demo').close()}
 $('demo').onclose=()=>{playing=false;clearFilm()}
+</script><script id="fit-tal-dense">
+(()=>{let frame=0;const work=document.getElementById('work');
+const fit=()=>{frame=0;const ex=document.getElementById('exercise'),content=document.getElementById('exerciseContent');if(work.hidden||!ex||!content)return;
+content.style.zoom='1';content.style.width=ex.clientWidth+'px';const needed=content.getBoundingClientRect().height, room=ex.clientHeight-7;
+if(needed>room+1&&room>0)content.style.zoom=String(room/needed);
+};
+const run=()=>{if(!frame)frame=requestAnimationFrame(fit)};
+new MutationObserver(run).observe(work,{childList:true,subtree:true,characterData:true,attributes:false});addEventListener('resize',run);run();
+})();
 </script></html>

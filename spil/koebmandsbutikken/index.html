@@ -30,7 +30,7 @@ button.item:hover{background:#fff5be;transform:translateY(-2px);border-color:#b9
 </style>
 <header><h1>Købmandsbutikken</h1><select id="level" aria-label="Niveau"><option>1 · Op til 10 kr.</option><option selected>2 · Op til 20 kr.</option><option>3 · Op til 50 kr.</option><option>4 · Op til 100 kr.</option><option>5 · Op til 500 kr.</option><option>6 · Kroner og øre</option></select></header>
 <nav id="tabs"></nav><main><span id="badge"></span><h2 id="title"></h2><p id="help"></p><div class="wrap"><div id="left"></div><div id="right"></div></div><div role="status" id="msg"></div><div class="row" id="actions"></div></main>
-<script>
+<style id="fit-second-css">main,main .wrap{overflow:visible!important} main>.wrap{flex:none}main{align-self:start}@media(max-width:600px){main>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wrap .item{min-width:0;width:58px;font-size:11px}.wrap .item input{min-width:0;width:100%;padding:2px}.wrap .cash{width:32px;height:32px;min-height:31px}.wrap .note{width:44px;height:31px}.wrap .display{font-size:15px}#tray{min-height:42px;margin:2px}.wrap h3{font-size:14px}}</style><script>
 const $=id=>document.getElementById(id), modes=['Tæl penge','Betal','Køb ind','Giv tilbage','Har du råd?','Tilbud','To spillere','Fri butik'],stock=['🍎 Æble','🍌 Banan','🥕 Gulerod','🍞 Brød','🥛 Mælk','🧀 Ost','🍓 Jordbær','🍐 Pære','🍉 Melon','🥚 Æg','🥨 Kringle','🥦 Broccoli','🍯 Honning','🍇 Druer','🍪 Kiks','🥐 Croissant'],rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)],sum=a=>a.reduce((s,n)=>s+n,0),money=n=>n.toLocaleString('da-DK',{minimumFractionDigits:n%1?2:0})+' kr.',row=x=>'<div class="row">'+x+'</div>',display=n=>'<div class="display">'+money(n)+'</div>',parse=s=>/^\d{1,4}([.,]\d{1,2})?$/.test(s.trim())?Number(s.replace(',','.')):NaN;
 let mode=1,score=0,level,max,unit,coins,items,prices,goal,total,paid,basket,phase,turn=0,done,shown,previous=[],freePrices=[3,6,9],budget;
 $('tabs').innerHTML=modes.map((x,i)=>'<button onclick="start('+i+')">'+x+'</button>').join('');
@@ -102,4 +102,10 @@ document.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)retu
 document.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;drag=null;if(!d.copy)return;d.copy.remove();if($('tray')?.contains(document.elementFromPoint(e.clientX,e.clientY)))add(+d.b.dataset.pick);let stop=x=>{x.stopImmediatePropagation();x.preventDefault()};d.b.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>d.b.removeEventListener('click',stop,true),350)});
 document.addEventListener('pointercancel',()=>{drag?.copy?.remove();drag=null});
 $('level').onchange=()=>{freePrices=[3,6,9];start(mode)};start(1)
+</script><script id="fitSecond">
+(()=>{const target=document.querySelector('main');if(!target)return;
+let pending=false,last='';
+function fit(){pending=false;const old=target.style.zoom;target.style.zoom='1';const r=target.getBoundingClientRect();const available=Math.max(1,innerHeight-r.top-14);let need=r.height;document.querySelectorAll('main,.wrap').forEach(n=>{const s=n.getBoundingClientRect();if(s.width&&s.height&&n.scrollHeight>n.clientHeight+1)need=Math.max(need,s.bottom-r.top+(n.scrollHeight-n.clientHeight));});if(need>available){target.style.height=need+'px';target.style.zoom=String(Math.min(1,available/need));}else{target.style.height='';target.style.zoom='1';}}
+function run(){if(!pending){pending=true;requestAnimationFrame(fit)}}
+addEventListener('resize',()=>{target.style.height='';run()});new MutationObserver(m=>{if(m.some(x=>x.type!=='attributes'||x.attributeName!=='style'||x.target!==target)){target.style.height='';run()}}).observe(target,{childList:true,subtree:true,attributes:true,characterData:true});run();})();
 </script></html>

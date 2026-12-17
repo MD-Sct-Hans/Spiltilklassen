@@ -1,4 +1,4 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.10 Tree First</title>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.11 Tree First</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#173b38;background:#e8f3e6}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f2ad46;outline-offset:2px}.top{background:#174b46;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 22px;flex-wrap:wrap}.top h1{font-size:1.35rem;margin:0}.top small{color:#bde3d5}.button{border:0;background:#176c57;color:#fff;border-radius:12px;padding:11px 15px;font-weight:700}.button:hover{background:#145443}.button.alt{color:#255950;background:#e8f6ee}.button.ghost{background:#ffffff22;color:#fff}.main{max-width:1450px;margin:auto;padding:16px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar p{margin:0;color:#4e7069;font-size:.9rem}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 385px;gap:14px}.treepanel{position:relative;min-height:750px;overflow:hidden;border:1px solid #cfe4d5;border-radius:25px;background:linear-gradient(#dff5f9 0%,#e8f8f4 60%,#d7eabc 61%,#c4dfaa 100%);box-shadow:0 9px 30px #22543d16}.treepanel:before{content:'';position:absolute;right:7%;top:6%;background:#ffe6a3;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 14px #ffe8ab55}.treepanel svg{display:block;width:100%;height:730px;max-width:100%;overflow:visible}.treepanel .branchline{stroke:#8b5c38;stroke-width:28;stroke-linecap:round;fill:none}.treepanel .branchline.active{stroke:#55853a}.treepanel .twig{stroke:#93633f;stroke-width:8;fill:none;stroke-linecap:round}.treepanel .twig.active{stroke:#5b9a4e}.branchlabel{font-size:13px;font-weight:750;fill:#214b35;paint-order:stroke;stroke:#e2f3d9;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.branch-click{cursor:pointer}.branch-click:focus-visible{outline:none;filter:drop-shadow(0 0 5px #d47d1a)}.branch-click:focus-visible .branch-disc{stroke:#e4a51a;stroke-width:6}.branch-disc{fill:#d5efba;stroke:#5da269;stroke-width:3}.branch-click.selected .branch-disc{fill:#fbedb7;stroke:#dfaa53;stroke-width:5}.branch-click:not(.ready) .branch-disc{fill:#e9e8dc;stroke:#a5aaa1}.branchtext{font-size:14px;font-weight:800;fill:#234837;text-anchor:middle;pointer-events:none}.branchsmall{font-size:11px;fill:#58776a;text-anchor:middle;pointer-events:none}.trunklabel{font-size:28px;fill:#fff8e6;text-anchor:middle;font-weight:900;paint-order:stroke;stroke:#754e32;stroke-width:4}.ground{fill:#a9cf91}.side{background:#fff;border:1px solid #d4e4d9;border-radius:25px;padding:20px;box-shadow:0 9px 30px #22543d12;min-height:400px;max-height:800px;overflow:auto}.side h2{margin:0 0 5px;font-size:1.28rem}.side .hint{color:#61776d;font-size:.88rem;line-height:1.45}.close{border:0;color:#547a6b;background:#f0f6f1;border-radius:50%;font-size:1.3rem;line-height:1;width:34px;height:34px;float:right}.close:hover{background:#e0eae2}.skills{display:flex;flex-direction:column;gap:8px;margin-top:16px}.skill{display:flex;text-align:left;align-items:center;gap:10px;border:1px solid #d7e4d9;border-radius:13px;padding:10px;background:#f8fbf8;color:#233d38}.skill:disabled{cursor:not-allowed}.skill:hover:not(:disabled){border-color:#4aab75}.skill .mark{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:50%;background:#e4efe8}.skill.done .mark{background:#c5edd4;color:#246949}.skill.teacher .mark{background:#d4e6fa;color:#295b84}.skill.locked{opacity:.65}.skill.current{border:2px solid #d9aa4f;background:#fffaf0}.skill .tiny{display:block;color:#627b6c;font-size:.75rem;font-weight:400;margin-top:2px}.notice{background:#fff2d5;border:1px solid #ebd09c;padding:10px 12px;border-radius:12px;color:#7e5a25;font-size:.88rem;margin-top:12px}.lesson{border-radius:16px;padding:17px;background:#edf8f6;margin-top:15px}.question{text-align:center;background:#fffaf0;border-radius:18px;padding:19px 12px;margin-top:12px}.question h3{font-size:1.55rem;margin:10px 0}.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.choice{min-width:59px;padding:12px 14px;border-radius:12px;border:2px solid #b8d6c2;background:white;font-size:1.2rem;font-weight:800}.choice:hover{background:#e8f8eb}.dots{font-size:1.3rem;letter-spacing:4px}.success{background:#def7df;border-radius:16px;padding:18px;text-align:center}.statline{color:#d7f2df;font-size:.88rem}.smalltext{font-size:.84rem;color:#6a7e73}.teacher-tools{border-top:1px solid #dfebdf;margin-top:16px;padding-top:14px}.teacher-tools label{display:block;margin-bottom:8px}.teacher-tools input[type=search]{width:100%;padding:10px;border:1px solid #cadbd0;border-radius:12px}.teacher-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #edf2ee;padding:10px 0}.teacher-row span{font-size:.82rem}.teacher-row button{font-size:.77rem;padding:7px}.legend{padding:10px;color:#507367;font-size:.83rem}.hidden{display:none!important}@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{max-height:unset}.treepanel,.treepanel svg{min-height:570px;height:570px}.main{padding:9px}.top{padding:12px}}
 
@@ -922,8 +922,33 @@ html:has(#side:not(.hidden)){overflow:hidden;overscroll-behavior:none}
  #side.gamefit-quiz .g585-mission:has(#cubeBuildArea)>#cubeCount{grid-row:7}
  #side.gamefit-quiz .g585-mission:has(#cubeBuildArea)>#cubeCheck{grid-row:8;justify-self:center}
 }
-</style></head><body>
-<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.10</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
+</style><style id="mt-page-fit">
+html,body{overflow:hidden!important;overscroll-behavior:none}
+#side:not(.hidden),.voice-dialog,.progress-dialog,.voice-settings,.progress-overlay,#mtGuidePaper{overflow:hidden!important;overscroll-behavior:none}
+#side:not(.hidden){min-height:0!important;padding-bottom:8px!important}
+.voice-dialog,.progress-dialog{padding-bottom:12px!important}
+#side.mt-page-active{padding-bottom:61px!important}
+#side.mt-page-active .question{margin-block:2px;box-shadow:none}
+.voice-dialog.mt-page-active,.progress-dialog.mt-page-active{padding-bottom:65px!important}
+.mt-page-nav{position:fixed;bottom:max(5px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1020;display:flex;align-items:center;justify-content:center;gap:6px;max-width:calc(100vw - 12px);padding:4px 5px;background:#fffbea;color:#244b31;border:1px solid #9cad82;border-radius:20px;box-shadow:0 3px 14px #2c4d3870}
+.mt-page-nav[hidden]{display:none}
+.mt-page-nav button,#mtGuideClose{min-height:38px;min-width:42px;border:1px solid #aac19b;border-radius:13px;font-weight:750;background:#e6f4dd;color:#234833;padding:4px 8px;white-space:nowrap;font-size:.84rem}
+.mt-page-nav button:disabled{opacity:.52}
+.mt-page-nav span{min-width:41px;text-align:center;font-size:.85rem;font-weight:750}
+.voice-settings .mt-page-nav,.progress-overlay .mt-page-nav{z-index:10030}
+#taskMenu589 .list589{max-height:none;overflow:visible!important;grid-template-columns:repeat(2,minmax(0,1fr));min-width:min(87vw,300px)}
+#taskMenu589 .list589 button{padding:5px 6px;min-height:34px;font-size:.8rem}
+#mtGuideDialog{width:min(95vw,680px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border:1px solid #9aaf85;border-radius:18px;background:#fffbed;color:#214533;padding:6px;overflow:hidden}
+#mtGuideDialog::backdrop{background:#17392897}
+#mtGuidePaper{max-height:calc(100dvh - 66px);padding:3px 8px}
+#mtGuidePaper.mt-page-active{padding-bottom:57px}
+#mtGuidePaper #betaGuide{margin:0}
+#mtGuideDialog .mt-page-nav{position:absolute}
+#mtGuideClose{display:block;margin-left:auto}
+@media(max-height:470px){#taskMenu589 .list589{min-width:min(88vw,430px);grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head><body>
+<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.11</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
 <header class="top"><div><h1><svg class="badge589" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="#766139" stroke-width="2.7" stroke-linecap="round" d="M18 29V11m0 11q-5-7-10-8m10 11q6-8 12-10M12 30q6-3 12 0"/><path fill="#66a52d" stroke="#437918" stroke-width=".7" d="M18 16q-7-4 0-13 7 9 0 13M12 18Q4 19 3 10q8-2 9 8m12 0q1-10 9-8-1 9-9 8"/></svg>Matematiktræet</h1><small>Interaktiv matematik · udviklingsversion</small></div><div class="language-toolbar"><label for="appLanguage" class="language-label">🌐 <span>Sprog</span></label><select id="appLanguage" aria-label="Vælg sprog"><option value="da">Dansk</option><option value="en">English</option><option value="es">Español</option></select><span class="statline" id="stats"></span><details class="menu589" id="taskMenu589"><summary><span aria-hidden="true">☷</span> <span id="menuCaption589">Vælg opgaver</span></summary><div class="list589"></div></details> <button class="button ghost" id="voiceSettingsBtn" type="button" aria-haspopup="dialog">🔊 Vælg oplæser</button> <button class="button ghost" id="saveProgressBtn" type="button">💾 Gem fremgang</button> <button class="button ghost" id="teacherBtn">Lærerindstillinger</button></div></header>
 <main class="main"><p id="languageCoverage" class="translation-note" hidden></p>
 <p id="storageNotice" class="progress-tip progress-storage-notice" role="status" hidden></p><div class="toolbar"><div><strong id="heading">Matematiktræet</strong><p id="prompt589">Vælg en lysende knop på træet for at spille.</p></div><button class="button alt" id="homeBtn">Vis hele træet</button></div><div class="wrap"><section class="treepanel" id="scene" aria-label="Interaktivt matematiktræ"><svg id="treeSvg" viewBox="0 0 900 730" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Træ med otte matematiske grene"></svg><div id="woodlandProgress" class="woodland-progress" aria-live="polite"></div><div class="legend">Grønne blade er gennemført · Lysende knopper er næste eventyr</div></section><aside class="side hidden" id="side" aria-live="polite"></aside></div><p class="smalltext">Fremskridt gemmes automatisk på denne enhed. Brug “Gem fremgang” til at tage en kopi eller flytte fremgang til en anden enhed. Lærerpanelet er ikke adgangsbeskyttet. Opgaverne er endnu ikke kvalitetssikret til elevafprøvning. Træets vækst er en designprototype.</p></main>
@@ -1716,8 +1741,8 @@ function translateView(){
  }finally{translatingView=false}
 }
 const betaTranslation566={
- en:{betaBadge:'🧪 Math Tree · Beta 5.8.10',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
- es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.10',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
+ en:{betaBadge:'🧪 Math Tree · Beta 5.8.11',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
+ es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.11',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
 };
 const betaDanish566=Object.fromEntries(['betaBadge','betaLead','betaGuideLink','betaGuideTitle','betaIntro','betaStep1','betaStep2','betaStep3','betaStep4','betaTeacherNote','betaPrivacyNote','betaLicenseNote'].map(id=>[id,document.getElementById(id)?.textContent||'']));
 function renderBeta566(){const content=currentLang==='da'?betaDanish566:betaTranslation566[currentLang]||betaDanish566;for(const [id,value] of Object.entries(content)){const el=document.getElementById(id);if(el&&el.textContent!==value)el.textContent=value}}
@@ -7021,4 +7046,78 @@ fitWholeTree588();
  observer.observe(side,{childList:true,subtree:true,characterData:true});
  window.addEventListener('resize',queue,{passive:true});queue();
 })();
-</script></body></html>
+</script><script id="mt-no-scroll-runtime">
+(()=>{
+ const words=()=>({da:['Forrige','Næste','Side','Luk'],en:['Previous','Next','Page','Close'],es:['Anterior','Siguiente','Página','Cerrar']}[currentLang]||['Forrige','Næste','Side','Luk']);
+ const statePages=[];
+ let frame=0;
+ const queue=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ const guide=document.createElement('dialog');
+ guide.id='mtGuideDialog';guide.setAttribute('aria-labelledby','betaGuideTitle');
+ guide.innerHTML='<button id="mtGuideClose" type="button" aria-label="Luk">×</button><div id="mtGuidePaper"></div>';
+ document.body.append(guide);
+ const info=$('betaGuide'), paper=$('mtGuidePaper');
+ paper.append(info,document.querySelector('.main>.smalltext'));
+ $('betaGuideLink').addEventListener('click',e=>{e.preventDefault();info.open=true;guide.showModal();paper.scrollTop=0;queue()});
+ $('mtGuideClose').onclick=()=>guide.close();
+ guide.addEventListener('close',()=>{$('betaGuideLink').focus();queue()});
+ function register(panel,host,extra){
+  if(!panel||!host)return;
+  const nav=document.createElement('nav');
+  nav.className='mt-page-nav';nav.hidden=true;
+  nav.innerHTML='<button type="button" data-mt-back></button><span data-mt-count aria-live="polite"></span><button type="button" data-mt-next></button>';
+  host.append(nav);
+  const x={panel,nav,extra,stops:[0],prev:nav.querySelector('[data-mt-back]'),next:nav.querySelector('[data-mt-next]'),label:nav.querySelector('[data-mt-count]')};
+  function turn(delta){
+   const i=nearest(x);
+   const p=Math.max(0,Math.min(x.stops.length-1,i+delta));
+   panel.scrollTop=x.stops[p];paint(x);
+  }
+  x.prev.onclick=()=>turn(-1);x.next.onclick=()=>turn(1);
+  panel.addEventListener('scroll',()=>paint(x),{passive:true});
+  panel.addEventListener('focusin',()=>requestAnimationFrame(()=>paint(x)));
+  statePages.push(x);
+ }
+ function nearest(x){
+  const n=x.panel.scrollTop;
+  return x.stops.reduce((best,p,i)=>Math.abs(p-n)<Math.abs(x.stops[best]-n)?i:best,0);
+ }
+ function paint(x){
+  if(x.nav.hidden)return;
+  const w=words(),i=nearest(x),last=x.stops.length-1;
+  x.prev.textContent='‹ '+w[0];x.next.textContent=w[1]+' ›';x.nav.setAttribute('aria-label',w[2]);
+  x.label.textContent=(i+1)+' / '+(last+1);
+  x.prev.disabled=i<=0;x.next.disabled=i>=last;
+ }
+ function update(){
+  frame=0;
+  $('mtGuideClose').setAttribute('aria-label',words()[3]);
+  for(const x of statePages){
+   const {panel,nav}=x;
+   if(!panel.getClientRects().length||panel.clientHeight<30){nav.hidden=true;panel.classList.remove('mt-page-active');continue}
+   // Do not count the padding reserved for the pager itself when content happens to become shorter.
+   const active=panel.classList.contains('mt-page-active');
+   const overflow=panel.scrollHeight-panel.clientHeight;
+   const needs=overflow>(active?x.extra+2:2);
+   if(active!==needs)panel.classList.toggle('mt-page-active',needs);
+   const limit=panel.scrollHeight-panel.clientHeight;
+   if(limit<=2){nav.hidden=true;panel.scrollTop=0;continue}
+   nav.hidden=false;
+   const step=Math.max(65,panel.clientHeight-85);x.stops=[0];
+   for(let p=step;p<limit-30;p+=step)x.stops.push(p);
+   if(limit>2)x.stops.push(limit);
+   paint(x);
+  }
+ }
+ register($('side'),document.body,53);
+ register(document.querySelector('.progress-dialog'),$('progressOverlay'),53);
+ register(document.querySelector('.voice-dialog'),document.querySelector('.voice-settings'),53);
+ register(paper,guide,54);
+ const observer=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.mt-page-nav')))queue()});
+ for(const x of statePages)observer.observe(x.panel,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open','style']});
+ for(const n of [$('progressOverlay'),document.querySelector('.voice-settings'),guide])if(n)observer.observe(n,{attributes:true,attributeFilter:['hidden','open']});
+ window.addEventListener('resize',queue,{passive:true});
+ document.fonts?.ready.then(queue);queue();
+})();
+</script>
+</body></html>
