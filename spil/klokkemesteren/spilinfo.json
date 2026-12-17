@@ -1,0 +1,8 @@
+{
+  "titel": "Klokkemesteren",
+  "fag": "Matematik",
+  "klassetrin": [0, 1, 2, 3, 4],
+  "beskrivelse": "Aflæs uret, stil viserne og regn med tid.",
+  "ikon": "🕐",
+  "billede": "klokkemesteren.webp"
+}
