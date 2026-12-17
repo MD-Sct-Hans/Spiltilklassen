@@ -238,7 +238,58 @@ select{padding:8px 9px;border-radius:8px;font-size:13px}
 .correct-animation.wrong.active .correct-circle{animation:correct-pop 1.05s cubic-bezier(.2,.8,.2,1) both}
 .correct-animation:not(.wrong) .animation-label{display:none}
 @media(prefers-reduced-motion:reduce){.correct-animation.wrong.active .correct-circle,.correct-animation.wrong.active .animation-label{animation-duration:.7s}}
-</style></head><body>
+</style><style id="klasse-fit-c">
+@media(max-width:700px){
+ body{height:100dvh;display:flex;flex-direction:column}
+ .top{flex:none}.topinner{padding:4px 7px!important;min-height:0!important;gap:3px!important}.brand{font-size:14px!important}.headbuttons .tag{display:none}
+ main.wrap{flex:1;min-height:0;width:100%;padding:3px 5px!important}.layout{height:100%}.play{height:100%;padding:4px;display:flex;flex-direction:column}
+ .tabs{gap:3px;margin:0 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none}.tabs .tab{padding:4px 2px;min-height:29px;font-size:10px;white-space:normal;line-height:1.05;min-width:0}
+ .task{flex:none;min-height:0;padding:4px 7px}.task h2{font-size:clamp(13px,3.8vw,16px)}.task p{font-size:10px}
+ .factory{flex:1;min-height:0;height:auto;margin-top:4px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto;padding:4px;gap:3px;justify-items:center;align-items:center}
+ .factoryTopBar{gap:3px}.factory-corner{padding:2px 4px;gap:2px}.factory-corner.right{gap:2px}.factory-corner select{padding:2px;font-size:10px}
+ .mini-control-row{gap:3px}.mini-control-row span{min-width:0}.mini-btn{padding:2px 4px;min-width:24px}.minihead{display:none}
+ .crate{gap:2px;padding:4px;border-width:4px;box-shadow:inset 0 2px 5px #613b287a,0 3px 0 #6e4529}
+ .factory>.crate-label{padding:2px 5px;font-size:10px;margin:0}.factory>.choice-wrap,.factory>.feedback,.factory>.hint-corner{position:static;inset:auto;width:auto;max-width:100%;margin:0}
+ .factory>.feedback{padding:2px 5px;font-size:10px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:auto}
+ .factory>.choice-wrap{gap:2px;justify-content:center}.factory>.choice-wrap .answerintro{font-size:10px}.factory>.choice-wrap .choice-button{font-size:12px;min-width:32px;min-height:26px;padding:2px 5px}
+ .hint-corner .hint-bubble{position:absolute;inset:auto 4px 38px;max-width:none;z-index:5}
+ .corner-actions{justify-content:center}.corner-actions .btn{font-size:10px;min-height:28px;padding:4px 5px}.corner-actions .hint-icon{height:28px;width:28px}
+ #palette:not(.hidden){margin:3px 0 0;display:flex;flex:none;justify-content:center;gap:2px;flex-wrap:wrap}
+}
+</style>
+<style>
+@media(max-width:700px){
+ .topinner{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between}
+ .brand{min-width:0}.headbuttons{min-width:0;gap:4px!important}
+ .headbuttons .headerbutton{font-size:10px;padding:4px 5px}
+ .headbuttons .top-score{min-width:0;width:70px!important;max-width:70px!important;padding:3px 4px}
+ .scoreline{font-size:10px;gap:2px}
+ .mini-control-block{gap:2px}.mini-control-row{line-height:1.05}
+ .factory .corner-actions .checkrow{flex-wrap:wrap;justify-content:center}
+ .fullcover .modal{max-height:calc(100dvh - 25px);overflow:auto}
+}
+@media(max-height:440px) and (min-width:500px) and (max-width:700px){
+ .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .factory{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-content:center}
+ .factoryTopBar{grid-column:2;grid-row:1}
+ .crate{grid-column:1;grid-row:1/3}
+ .factory .crate-label{grid-column:1;grid-row:3}
+ .factory>.feedback,.factory>.choice-wrap{grid-column:2;grid-row:2;align-self:start}
+ .factory:has(.choice-wrap:not(.hidden))>.feedback{align-self:end}
+ .factory>.hint-corner{grid-column:2;grid-row:3}
+}
+</style>
+<style>
+@media(min-width:701px){
+ body{height:100dvh;display:flex;flex-direction:column}
+ .top{flex:none}
+ main.wrap{flex:1;min-height:0;width:100%;padding-bottom:4px}
+ .layout{height:100%}.play{height:100%;display:flex;flex-direction:column}
+ .tabs,.task,#palette{flex:none}
+ .factory{flex:1;min-height:0;height:auto}
+}
+</style>
+</head><body>
 <header class="top"><div class="wrap topinner"><div class="brand"><span class="logo">🥤</span><span>Sodavandsfabrikken</span></div><div class="headbuttons"><span class="tag">KlasseSpil · Matematik</span><div class="scorebox top-score"><div class="scoreline"><span>⭐ Point</span><strong><span id="points">0</span> / 30</strong></div><div aria-label="Point til mål" aria-valuemax="30" aria-valuemin="0" aria-valuenow="0" class="meter" id="meter" role="progressbar"><div class="fill" id="fill"></div></div></div><button class="headerbutton" id="fullscreen">⛶ Fuld skærm</button></div></div></header>
 <main class="wrap">
 <div class="layout"><section class="panel play"><div class="tabs" id="tabs"><button class="tab active" data-mode="free">🧪 Fri leg</button><button class="tab" data-mode="count">🔢 Tæl flasker</button><button class="tab" data-mode="fraction">🍹 Find brøkdelen</button><button class="tab" data-mode="split">🎨 Del i grupper</button><button class="tab" data-mode="arrays">📦 Byg en kasse</button></div><div aria-live="polite" class="task"><div><small id="taskCategory">PRØV DIG FREM</small><h2 id="taskTitle">Lav din egen sodavandskasse!</h2><p id="taskDetail">Vælg rækker og kolonner, og tryk på flaskerne for at markere dem.</p></div><span aria-hidden="true" class="taskicon" id="taskIcon">🥤</span></div><div class="factory"><div class="factoryTopBar"><div class="factory-corner left" id="factoryDifficulty"><label for="level">Sværhedsgrad</label><select id="level"><option value="easy">Begynder</option><option value="medium">Øvet</option><option value="hard">Ekspert</option></select></div><div class="factory-corner right" id="buildControls"><div class="minihead">Rækker og kolonner</div><div class="mini-control-block"><div class="mini-control-row"><span>Rækker</span><button aria-label="Færre rækker" class="mini-btn" id="rowsDown">−</button><b id="rowsValue">3</b><button aria-label="Flere rækker" class="mini-btn" id="rowsUp">+</button></div><div class="mini-control-row"><span>Kolonner</span><button aria-label="Færre kolonner" class="mini-btn" id="colsDown">−</button><b id="colsValue">4</b><button aria-label="Flere kolonner" class="mini-btn" id="colsUp">+</button></div></div></div></div><div aria-label="Sodavandskasse" class="crate" id="crate" role="group"></div><div class="crate-label" id="crateLabel">3 rækker × 4 kolonner = ? flasker</div><div aria-live="polite" class="feedback" id="feedback" role="status">Tip: En kasse med 3 rækker og 4 kolonner indeholder 3 × 4 = 12 flasker.</div><div class="checkrow choice-wrap" id="countAnswer"><span class="answerintro">Tryk på det rigtige svar:</span><div class="choice-list" id="countChoices" role="group" aria-label="Svarmuligheder"></div></div><div class="hint-corner"><div class="hint-bubble hidden" id="hintBubble" role="status"><span id="hintText"></span><button type="button" class="hint-close" id="hintClose" aria-label="Luk hint">×</button></div><div class="corner-actions"><div class="checkrow"><button class="btn secondary" id="reset">↻ Nulstil</button><button class="btn primary" id="check">✓ Tjek svar</button><button class="btn dark" id="next">Ny opgave →</button></div><button type="button" id="hint" class="hint-icon" title="Vis et hint" aria-label="Vis et hint" aria-expanded="false">💡</button></div></div></div><div class="tools" id="palette"></div></section>
@@ -263,7 +314,8 @@ function fitCrate(){
   const mobile=window.matchMedia('(max-width:700px)').matches;
   const widthBudget=Math.max(60,factory.clientWidth-42);
   // Reserve room for the top settings, the result label, and the hint button.
-  const heightBudget=mobile?Math.max(190,window.innerHeight*.53):Math.max(75,factory.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-28);
+  const mobileFixed=[...factory.children].filter(e=>e!==crate&&getComputedStyle(e).display!=='none').reduce((n,e)=>n+e.offsetHeight,0);
+  const heightBudget=mobile?Math.max(55,factory.clientHeight-(innerHeight<=440&&innerWidth>=500?21:mobileFixed+24)):Math.max(75,factory.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-28);
   const gap=3,frame=24;
   const maxW=mobile?44:62,maxH=mobile?55:78;
   const byWidth=(widthBudget-frame-(cols-1)*gap)/cols;
@@ -272,7 +324,7 @@ function fitCrate(){
   crate.style.setProperty('--fitted-bottle-width',unit.toFixed(2)+'px');
   crate.style.setProperty('--fitted-bottle-height',Math.min(maxH,unit*1.27).toFixed(2)+'px');
 }
-function renderCrate(){let total=rows*cols,container=$('crate');container.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;container.innerHTML='';for(let i=0;i<total;i++){let b=document.createElement('button');b.type='button';const isAssigned=mode==='split'&&!!assignments[i];const isSelected=mode!=='split'&&selected.includes(i);b.className='bottle'+(isSelected?' selected':'')+(isAssigned?' assigned':'');b.dataset.index=String(i);if(isAssigned){b.style.color=colors[(assignments[i]-1)%colors.length];b.style.background=`linear-gradient(135deg,#ffffff,${colors[(assignments[i]-1)%colors.length]}55)`}else{b.style.color='';b.style.background=''}b.setAttribute('aria-label',`Flaske ${i+1}, ${mode==='split'?(assignments[i]?'gruppe '+assignments[i]:'ikke fordelt'):(selected.includes(i)?'markeret':'ikke markeret')}`);b.setAttribute('aria-pressed',mode==='split'?!!assignments[i]:selected.includes(i));b.innerHTML=bottleSvg(i);b.addEventListener('click',e=>{if(e.detail!==0)return;paintSingle(i)});container.append(b)}fitCrate()}
+function renderCrate(){let total=rows*cols,container=$('crate');container.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;container.innerHTML='';for(let i=0;i<total;i++){let b=document.createElement('button');b.type='button';const isAssigned=mode==='split'&&!!assignments[i];const isSelected=mode!=='split'&&selected.includes(i);b.className='bottle'+(isSelected?' selected':'')+(isAssigned?' assigned':'');b.dataset.index=String(i);if(isAssigned){b.style.color=colors[(assignments[i]-1)%colors.length];b.style.background=`linear-gradient(135deg,#ffffff,${colors[(assignments[i]-1)%colors.length]}55)`}else{b.style.color='';b.style.background=''}b.setAttribute('aria-label',`Flaske ${i+1}, ${mode==='split'?(assignments[i]?'gruppe '+assignments[i]:'ikke fordelt'):(selected.includes(i)?'markeret':'ikke markeret')}`);b.setAttribute('aria-pressed',mode==='split'?!!assignments[i]:selected.includes(i));b.innerHTML=bottleSvg(i);b.addEventListener('click',e=>{if(e.detail!==0)return;paintSingle(i)});container.append(b)}fitCrate();requestAnimationFrame(fitCrate)}
 // A stroke uses a single action: either paint or erase, never toggles each bottle again.
 let drag=null;
 function canPaint(){return (mode==='free'||mode==='fraction'||mode==='split')&&(!solved||mode==='free')}

@@ -401,6 +401,63 @@ body.karen-mode #splitTrays .color-tray{
 }
 
 </style>
+<style id="klasse-fit-c">
+body.karen-mode .tray-panel .tray-slot,body.karen-mode .tray-panel .color-grid .tray-slot{height:clamp(34px,6dvh,60px)!important;min-height:0!important}
+body.karen-mode #splitTrays{row-gap:4px!important}
+@media(max-width:760px){
+ .shell{padding:5px 6px;max-width:100%;min-height:0;height:100dvh;display:flex;flex-direction:column;gap:5px}
+ .top{margin:0;min-height:0;gap:4px}.brand{gap:4px}.brand h1{font-size:17px}.brand .logo{width:26px;height:26px;font-size:15px}.brand small{display:none}
+ .top-actions{gap:3px}.softbutton,.top-actions .softbutton{font-size:10px;padding:4px 5px;min-height:28px}
+ .game-layout{flex:1;min-height:0;width:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:4px}
+ .arena{grid-template-columns:minmax(45px, .34fr) minmax(0,1fr) minmax(45px,.34fr);gap:3px;min-height:0;height:100%}
+ .arena .centerpanel{height:100%;min-height:0;padding:2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .arena .board-shell{width:min(100%,calc(100dvh - 295px),360px);padding:4px}.arena .board-head{padding:0 3px 3px;width:100%}.arena .board-head h2{font-size:12px}
+ .arena .board-caption{margin:5px 0 0;font-size:10px;line-height:1.1}.board{gap:3px}
+ .player-side{gap:4px}.player-side .claim{padding:2px 0;min-height:36px;font-size:10px}.player-side .claim span{font-size:8px}
+ .player-side .score{padding:3px;min-height:0}.score strong{font-size:19px}.score-name{display:none}.score .who{font-size:9px}
+ .tray-panel{padding:3px 5px}.tray-header h2{font-size:12px}.tray-header .sub,.settingnote,.footer{display:none}
+ .tray-panel .tray{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin-top:3px}
+ .tray-panel .tray-slot,.tray-panel .color-grid .tray-slot{height:34px!important;min-height:0!important;aspect-ratio:auto;padding:1px!important}.tray-panel .piece-meta{display:none}
+ .tray-panel .rulesline{margin:3px 0 0;padding:3px;font-size:9px}.tray-panel .legend{display:none}
+ .game-controls{padding:3px 5px;grid-template-columns:1fr 1fr;gap:3px}
+ .game-controls .turnbox{grid-column:1/-1;min-height:0;padding:3px 5px}.turnbox .eyebrow{display:none}.turnbox h3{margin:0;font-size:13px}.turnbox p{margin:2px 0 0;font-size:10px}
+ .game-controls .control-buttons{display:flex;flex-direction:row;flex-wrap:wrap;gap:2px}
+ .game-controls .settings{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 3px}.settings label{font-size:9px;margin:0;grid-row:1}.settings select{grid-row:2;min-width:0;width:100%;padding:3px;font-size:10px}
+}
+@media(max-height:440px) and (min-width:500px) and (max-width:760px){
+ .game-layout{grid-template-columns:1.12fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+ .arena{grid-row:span 2}.arena .board-shell{width:min(100%,calc(100dvh - 95px))}.tray-panel{align-self:center}
+}
+</style>
+<style>
+@media(max-width:760px){
+ .arena .centerpanel{container-type:size}
+ .arena .board-shell{width:min(100%, max(68px,calc(100cqh - 42px)))}
+ .centerpanel .board-caption{flex:none}
+ .tray-panel .color-tray{padding:3px 4px!important;border-radius:8px;min-width:0}
+ .tray-panel .color-head{margin:0 0 2px;padding:0;font-size:9px;line-height:1.15;display:block}
+ .tray-panel .color-head small{font-size:8px;display:inline}
+ .tray-panel .rulesline{line-height:1.1;margin-top:3px;font-size:9px}
+ .game-controls .control-buttons button,.control-buttons .softbutton{min-height:26px!important;padding:3px 4px!important;font-size:9px!important;white-space:normal;margin:0}
+ .game-controls .turnbox{min-height:0!important}.turnbox .eyebrow{display:none!important}.turnbox h3{margin:0!important}.turnbox p{margin:0!important}
+ .tray-panel #splitTrays{gap:4px!important;margin:3px 0 0}.tray-panel .color-grid{gap:3px!important}
+ .modal{max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media(min-width:761px) and (max-width:980px){
+ .game-controls{grid-template-columns:1fr 1.1fr 1fr}
+}
+</style>
+<style>
+@media(max-height:440px) and (min-width:500px) and (max-width:760px){
+ .game-layout{grid-template-rows:minmax(0,1fr) auto}
+ .tray-panel{align-self:end}
+ .tray-panel .rulesline{display:none}
+ .tray-panel .tray-slot,.tray-panel .color-grid .tray-slot{height:27px!important}
+ .game-controls{grid-template-columns:1fr}
+ .game-controls .settings{grid-template-columns:1fr 1fr}
+ .game-controls .control-buttons button,.control-buttons .softbutton{min-height:22px!important}
+}
+</style>
 </head>
 <body>
 <div class="shell">
