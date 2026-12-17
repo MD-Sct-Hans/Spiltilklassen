@@ -55,8 +55,8 @@ footer{padding:3px 7px;background:#142343}
 @keyframes bounce-glow{0%{opacity:1}100%{opacity:0}}
 @media(max-height:385px){.hud{padding:2px 3px}}
 body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
-#bouncePad{pointer-events:none}
-#bouncePad.triggered .pad-ring{fill:#4a8d83;stroke:#e5fff2;stroke-width:4}
+.pad-field{pointer-events:none}
+.pad-field.triggered .pad-ring{fill:#4a8d83;stroke:#e5fff2;stroke-width:4}
 @media(max-height:360px){#rules h2{font-size:18px}#rules p,#rules .hintlist{font-size:12px}#rules .hintlist{gap:3px}}
 #launchArt.at-edge .hint-gesture{display:none}
 </style></head>
@@ -86,14 +86,6 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 
 </g>
 <g id="fields" aria-hidden="true"></g>
-<g id="bouncePad" aria-hidden="true" transform="translate(605 261)">
- <circle r="39" fill="#86f3e5" opacity=".14"/>
- <circle class="pad-ring" r="32" fill="#174861" stroke="#90ffee" stroke-width="2.8" stroke-dasharray="4.3 2.8"/>
- <circle r="24" fill="#236778" opacity=".86"/>
- <path d="M-21-19l7-7m35 7-7-7M-21 19l7 7m35-7-7 7" fill="none" stroke="#defbf4" stroke-width="2.6" stroke-linecap="round"/>
- <text y="7" text-anchor="middle" fill="#d7fff2" font-size="29" font-weight="950">×2</text>
- <text y="20" text-anchor="middle" fill="#e1fff7" font-size="8.7" font-weight="850" letter-spacing=".8">HOPCIRKEL</text>
-</g>
 <g id="aimDots"></g>
 <g id="walls" aria-hidden="true"></g><g id="trail"></g><g id="impact"></g>
 <g id="shot" transform="translate(142 260)"><circle r="31" fill="var(--play)" opacity=".21"/><circle r="20" fill="url(#ballLight)" stroke="#fff0b8" stroke-width="2"/><path d="M-9-5l4-6 7 4 5 7-5 8-7-4z" fill="#7d5571" opacity=".45"/><circle cx="-6" cy="-10" r="4" fill="#fffae7"/></g>
@@ -101,7 +93,7 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 </svg>
 </main>
 <footer><p id="status" role="status" aria-live="polite">Tryk for at placere kometen. Svirp frem for at kaste.</p></footer>
-<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Tryk i startfeltet for at placere kometen, eller flyt den langsomt med fingeren. Svirp frem for at kaste. Kometen hopper fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Hopper væk og giver dobbelt ved landing. De to ×2-bonusser kan ikke stables.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
+<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Tryk i startfeltet for at placere kometen, eller flyt den langsomt med fingeren. Svirp frem for at kaste. Kometen hopper fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Bouncer kometen og giver dobbelt ved landing. Hopcirklen roterer også.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
 <dialog id="resetDialog" class="dialog"><h2>Start en ny kamp?</h2><p>Pointene i den nuværende kamp nulstilles.</p><form method="dialog" class="actions"><button value="nej">Fortsæt spil</button><button value="ja">Ny kamp</button></form></dialog>
 <dialog id="finish" class="dialog"><h2 id="finalTitle">Kampen er slut</h2><p id="finalText"></p><form method="dialog" class="actions"><button value="vis">Se banen</button><button value="igen" id="again">Spil igen</button></form></dialog>
 <script>
@@ -117,20 +109,21 @@ const fields=[
  {id:'diamant',x:896,y:119,r:45,base:100,kind:'points',name:'Diamant',a:'#f4cf90',b:'#a47375',rim:'#fff0af'},
  {id:'bonus',x:690,y:415,r:52,base:15,kind:'extra',name:'Ekstra kast',a:'#74cba0',b:'#2f776c',rim:'#b1f1b3'},
  {id:'dobbel',x:871,y:368,r:57,base:10,kind:'double',name:'Dobbelt point',a:'#b190e2',b:'#695596',rim:'#eacdff'},
- {id:'hul',x:908,y:246,r:42,base:0,kind:'hole',name:'Sort hul',a:'#3a3b6d',b:'#1d1b3b',rim:'#a69bd2'}
+ {id:'hul',x:908,y:246,r:42,base:0,kind:'hole',name:'Sort hul',a:'#3a3b6d',b:'#1d1b3b',rim:'#a69bd2'},
+ {id:'hop',x:605,y:261,r:46,base:0,kind:'pad',name:'Hopcirkel',a:'#236778',b:'#174861',rim:'#90ffee'}
 ];
 const orb=$('shot'),board=$('board'),grab=$('grab'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 let shapeX=1,shapeY=1;
 let phase='ready',current=0,limit=5,pendingLength=5,bonus=false,normal=[0,0],score=[0,0],double=[false,false],drag=null,playCount=0,animationId=0;
 const cycles={
- lagune:[35,15,20],rav:[50,25,35],is:[20,40,35],koral:[45,75,60],diamant:[70,90,100],
- bonus:[45,'double',25,'extra'],dobbel:[60,'extra',30,'double'],hul:[40,'double','hole']
+ lagune:[35,'pad',15,20],rav:[50,25,'pad',35],is:[20,40,'pad',35],koral:[45,'pad',75,60],diamant:[70,90,'pad',100],
+ bonus:[45,'double','pad',25,'extra'],dobbel:[60,'pad','extra',30,'double'],hul:[40,'double','pad','hole'],hop:[45,'extra','double','pad']
 };
 const palette={
  mint:['#66c4ae','#306e70','#bcf3ce'],blue:['#83adda','#414d8e','#c3eaff'],plum:['#d096d8','#864b91','#f1c3fb'],
  orange:['#e19669','#97536d','#ffd19f'],double:['#c29ae9','#5c4d99','#eacbff'],extra:['#78c69a','#36786c','#b3f1ac'],
- hole:['#3a3b6d','#1d1b3b','#a69bd2']
+ hole:['#3a3b6d','#1d1b3b','#a69bd2'],pad:['#236778','#174861','#90ffee']
 };
 const pointColors=['mint','blue','plum','orange'];
 const defaults=fields.map(f=>({...f}));
@@ -145,7 +138,7 @@ function changeField(hit){
  Object.assign(hit,{step,kind,base,a,b,rim});
  const el=$('fields').querySelector('[data-field="'+hit.id+'"]');
  el.outerHTML=fieldMarkup(hit,true);
- return kind==='points'?base+' point':kind==='double'?'×2':kind==='extra'?'ekstrakast':'sort hul';
+ return kind==='points'?base+' point':kind==='double'?'×2':kind==='extra'?'ekstrakast':kind==='pad'?'hopcirkel':'sort hul';
 }
 function art(){
  let seed=8127;
@@ -156,8 +149,16 @@ function art(){
  }).join('')+'<circle cx="747" cy="72" r="13" fill="#8095cb" opacity=".32"/><ellipse cx="747" cy="72" rx="27" ry="7" stroke="#beaee7" stroke-opacity=".45" fill="none" transform="rotate(-24 747 72)"/>';
 }
 function fieldMarkup(f,changed=false){
+ if(f.kind==='pad')return `<g class="field pad-field${changed?' field-changed':''}" data-field="${f.id}" data-reward="pad:0" transform="translate(${f.x} ${f.y}) scale(${shapeX} ${shapeY})">
+  <circle r="39" fill="#86f3e5" opacity=".14"/>
+  <circle class="target-outline pad-ring" r="32" fill="#174861" stroke="#90ffee" stroke-width="2.8" stroke-dasharray="4.3 2.8"/>
+  <circle r="24" fill="#236778" opacity=".86"/>
+  <path d="M-21-19l7-7m35 7-7-7M-21 19l7 7m35-7-7 7" fill="none" stroke="#defbf4" stroke-width="2.6" stroke-linecap="round"/>
+  <text y="7" text-anchor="middle" fill="#d7fff2" font-size="29" font-weight="950">×2</text>
+  <text y="20" text-anchor="middle" fill="#e1fff7" font-size="8.7" font-weight="850" letter-spacing=".8">HOPCIRKEL</text>
+ </g>`;
   const label=f.kind==='double'?'×2':f.kind==='extra'?'↻':f.kind==='hole'?'⊘':f.base;
-  const sub=f.kind==='double'?'NÆSTE KAST':f.kind==='extra'?'EKSTRA KAST':f.kind==='hole'?'MIST ALT':'POINT';
+  const sub=f.kind==='double'?'NÆSTE KAST':f.kind==='extra'?'EKSTRA KAST':f.kind==='hole'?'SORT HUL':'POINT';
   return `<g class="field${changed?' field-changed':''}" data-field="${f.id}" data-reward="${f.kind}:${f.base}" transform="translate(${f.x} ${f.y}) scale(${shapeX} ${shapeY})">
    <defs><radialGradient id="grad-${f.id}" cx=".34" cy=".24" r=".88"><stop stop-color="${f.a}"/><stop offset="1" stop-color="${f.b}"/></radialGradient><clipPath id="clip-${f.id}"><circle r="${f.r-2}"/></clipPath></defs>
    <circle r="${f.r+9}" fill="${f.rim}" opacity=".12"/><circle class="target-outline" r="${f.r}" fill="url(#grad-${f.id})" stroke="${f.rim}" stroke-width="2.5"/>
@@ -193,7 +194,7 @@ function resetBall(){
 function resetGame(n=+$('length').value){
  cancelAnimationFrame(animationId);phase='ready';current=0;limit=n;pendingLength=n;bonus=false;normal=[0,0];score=[0,0];double=[false,false];drag=null;playCount=0;keyStart=null;keyAngle=0;
  Object.assign(O,HOME); fields.forEach((f,i)=>Object.assign(f,defaults[i],{step:0}));$('fields').innerHTML=fields.map(f=>fieldMarkup(f)).join('');
- $('bouncePad').classList.remove('triggered');document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Tryk for at placere kometen. Svirp frem for at kaste.');
+ document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Tryk for at placere kometen. Svirp frem for at kaste.');
  resetBall();placeStart(O.x,O.y);updateHUD();
 }
 function coords(e){
@@ -252,7 +253,6 @@ function dimensions(){
   $('fields').querySelector('[data-field="'+f.id+'"]')?.setAttribute('transform','translate('+f.x+' '+f.y+') scale('+shapeX+' '+shapeY+')');
  }
  if(phase==='ready'||phase==='over'||phase==='drag')placeStart(O.x,O.y);
- $('bouncePad').setAttribute('transform','translate('+PAD.x+' '+PAD.y+') scale('+shapeX+' '+shapeY+')');
 }
 function placeStart(x,y){
  O.x=clamp(x,START.left,START.right);O.y=clamp(y,START.top,START.bottom);
@@ -262,28 +262,29 @@ function placeStart(x,y){
  $('startLabel').style.opacity=O.y<79?'.22':'1';
  place(O.x,O.y);
 }
-const PAD={x:605,y:261,r:33};
+const PAD_RADIUS=33;
 const EPS=1e-6;
-function hitPad(x,y,dx,dy){
- const rx=(PAD.r+12)*shapeX,ry=(PAD.r+12)*shapeY;
- const px=(x-PAD.x)/rx,py=(y-PAD.y)/ry,ux=dx/rx,uy=dy/ry;
+function hitPad(f,x,y,dx,dy){
+ const rx=(PAD_RADIUS+12)*shapeX,ry=(PAD_RADIUS+12)*shapeY;
+ const px=(x-f.x)/rx,py=(y-f.y)/ry,ux=dx/rx,uy=dy/ry;
  const a=ux*ux+uy*uy,b=px*ux+py*uy,c=px*px+py*py-1,disc=b*b-a*c;
  if(disc<=0)return null;
  const t=(-b-Math.sqrt(disc))/a;
  if(t<=EPS)return null;
- const qx=x+t*dx,qy=y+t*dy,nx=(qx-PAD.x)/(rx*rx),ny=(qy-PAD.y)/(ry*ry);
+ const qx=x+t*dx,qy=y+t*dy,nx=(qx-f.x)/(rx*rx),ny=(qy-f.y)/(ry*ry);
  const len=Math.hypot(nx,ny);
- return {t,nx:nx/len,ny:ny/len};
+ return {t,nx:nx/len,ny:ny/len,field:f.id};
 }
 function flightPath(vx,vy){
  const v=boundedVelocity(vx,vy),speed=Math.hypot(v.vx,v.vy);
  if(speed<EPS)return {length:0,segments:[],events:[],dest:O,banked:false};
- const length=speed*speed/(2*DECEL), segments=[],events=[];
+ const length=speed*speed/(2*DECEL), segments=[],events=[],pads=fields.filter(f=>f.kind==='pad');
  let x=O.x,y=O.y,dx=v.vx/speed,dy=v.vy/speed,at=0;
  while(at<length-EPS&&segments.length<20){
   const wx=dx>EPS?(BOUNDS.right-x)/dx:dx<-EPS?(BOUNDS.left-x)/dx:Infinity;
   const wy=dy>EPS?(BOUNDS.bottom-y)/dy:dy<-EPS?(BOUNDS.top-y)/dy:Infinity;
-  const wall=Math.min(wx,wy),pad=hitPad(x,y,dx,dy),remaining=length-at;
+  const wall=Math.min(wx,wy),remaining=length-at;
+  const pad=pads.map(f=>hitPad(f,x,y,dx,dy)).filter(Boolean).sort((a,b)=>a.t-b.t)[0];
   const isPad=pad&&pad.t<=wall&&pad.t<=remaining;
   const intersectsWall=!isPad&&wall<=remaining;
   const dist=isPad?pad.t:intersectsWall?Math.max(wall,0):remaining;
@@ -291,7 +292,7 @@ function flightPath(vx,vy){
   x+=dist*dx;y+=dist*dy;at+=dist;
   if(isPad){
    const dot=dx*pad.nx+dy*pad.ny;
-   dx-=2*dot*pad.nx;dy-=2*dot*pad.ny;events.push({at,x,y,type:'pad'});
+   dx-=2*dot*pad.nx;dy-=2*dot*pad.ny;events.push({at,x,y,type:'pad',field:pad.field});
   }else if(intersectsWall){
    if(Math.abs(wx-wall)<EPS)dx=-dx;
    if(Math.abs(wy-wall)<EPS)dy=-dy;
@@ -306,7 +307,7 @@ function traceAt(path,d){
 }
 function collisionMark(hit){
  if(hit.type==='pad'){
-  $('bouncePad').classList.add('triggered');
+  $('fields').querySelector('[data-field="'+hit.field+'"]')?.classList.add('triggered');
   status('Hopcirkel! Dobbelt point ved landing.');
  }
  if(reduce.matches)return;
@@ -351,10 +352,10 @@ function release(e,cancel=false){
 grab.addEventListener('pointerdown',begin);
 board.addEventListener('pointermove',motion);board.addEventListener('pointerup',e=>release(e));
 board.addEventListener('pointercancel',e=>release(e,true));board.addEventListener('lostpointercapture',e=>release(e,true));
-function hitAt(x,y){return fields.find(f=>Math.hypot((f.x-x)/shapeX,(f.y-y)/shapeY)<=f.r)||null}
+function hitAt(x,y){return fields.find(f=>f.kind!=='pad'&&Math.hypot((f.x-x)/shapeX,(f.y-y)/shapeY)<=f.r)||null}
 function throwBall(vx,vy){
  if(phase!=='ready')return;
- phase='flying';updateHUD();$('aimDots').replaceChildren();$('impact').replaceChildren();$('bouncePad').classList.remove('triggered');
+ phase='flying';updateHUD();$('aimDots').replaceChildren();$('impact').replaceChildren();
  status(teams[current].name+' har kastet…');
  const path=flightPath(vx,vy),{duration}=flightOf(vx,vy),dur=reduce.matches?160:Math.max(120,1000*duration),date=performance.now();
  let nextEvent=0;
@@ -370,11 +371,11 @@ function throwBall(vx,vy){
    }).join('');
   }
   if(t<1)animationId=requestAnimationFrame(frame);
-  else settle(path.dest,path.banked);
+  else settle(path.dest,path.banked,[...new Set(path.events.filter(e=>e.type==='pad').map(e=>e.field))]);
  }
  animationId=requestAnimationFrame(frame);
 }
-function settle(dest,banked=false){
+function settle(dest,banked=false,pads=[]){
  const hit=hitAt(dest.x,dest.y),player=current,wasBonus=bonus,spent=double[player],boosted=spent||banked,gain=(hit?.base||0)*(boosted?2:1);
  const loss=hit?.kind==='hole'?score[player]:0;
  playCount++;score[player]+=gain-loss;double[player]=hit?.kind==='double';
@@ -385,8 +386,10 @@ function settle(dest,banked=false){
  if(hit?.kind==='double')verbal+=' Dobbelt point på holdets næste kast.';
  if(extra)verbal+=' '+teams[player].name+' får et ekstrakast!';
  else if(hit?.kind==='extra'&&wasBonus)verbal+=' Ét ekstrakast pr. tur.';
+ for(const id of pads){const pad=fields.find(f=>f.id===id);if(pad?.kind==='pad')changeField(pad);}
  const next=hit?changeField(hit):null;
  if(next)verbal+=' Nu: '+next+'.';
+ else if(pads.length)verbal+=' Hopcirklen skiftede.';
  const over=normal.every(n=>n>=limit)&&!extra;
  if(!extra&&!over)current=1-current;
  phase=over?'over':'ready';resetBall();updateHUD();
