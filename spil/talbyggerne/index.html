@@ -41,6 +41,26 @@
 <div class="row"><button id="back" onclick="seek(-1)">← Tilbage</button><button id="pause" onclick="toggleFilm()">Ⅱ Pause</button><button id="forward" onclick="seek(1)">Næste →</button></div>
 <button class="go" onclick="closeFilm()">Prøv selv →</button>
 </dialog>
+<style id="klasse-fit-tal">
+#work:not([hidden]){grid-template-rows:auto auto auto auto auto auto;align-content:center;overflow:visible}
+#work>div{margin:3px auto}
+#exercise{overflow:visible;width:100%}
+#work #stock{margin:2px auto}
+#work .stock{min-height:34px;padding:2px 6px}
+#stock .piece{--u:3px!important}
+#board{padding:4px;gap:4px}
+#board .column{padding:4px 2px}
+#board .column .blocks{min-height:30px;margin:2px 0;gap:1px}
+#board .column .blocks button{min-height:26px;min-width:24px;padding:1px}
+#board .column .piece{--u:3px!important}
+#board .column .piece[style$="--w:1;--h:1"]{--u:12px!important}
+#board .column>.trade{min-height:0;gap:2px}
+#board .column>.trade button{min-height:28px;padding:1px}
+#board .column .qty{margin:1px auto;height:25px;font-size:17px}
+#work #feedback{font-size:clamp(13px,3vw,16px);min-height:1.15em}
+#work #buttons button{min-height:34px;padding:4px 7px}
+@media(max-width:600px){#stock .piece{--u:2.4px!important}#board .column .piece{--u:2.2px!important}#board .column .blocks button{min-width:19px;min-height:23px}#board .column .piece[style$="--w:1;--h:1"]{--u:8px!important}#work h2{margin:0}#work #buttons button{font-size:13px}}
+</style>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('da-DK'),sum=a=>a.reduce((s,n,i)=>s+n*10**i,0),rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)],caps=[10,20,100,500,1000,10000,100000],areas=['Campingpladsen','Landsbyen','Villakvarteret','Skolekvarteret','Storbyen','Industrikvarteret','Rumstationen'],projects=['Teltplads,Kiosk,Træhytte','Bageri,Bondegård,Mølle','Villa,Isbutik,Dyreklinik','Skole,Bibliotek,Idrætshal','Brandstation,Hotel,Biograf','Fabrik,Lager,Værksted','Rumhavn,Observatorium,Månebase'].map(x=>x.split(',')),icons=['⛺','🍦','🪵','🥨','🐮','🌾','🏡','🍧','🐾','🎒','📚','⚽','🚒','🛎️','🎬','⚙️','📦','🔧','🚀','🔭','🌙'],units=['Enere','Tiere','Hundreder','Tusinder','Titusinder','Hundredtusinder'],colors=['#ffc338','#59c580','#59adf0','#f37661','#b78ae5','#49c9cb'],types=['Byg tallet','Aflæs klodserne','Veksl','Opdel tallet','Sammenlign','Læg sammen','Træk fra'],decos=['🌳','🌷','🛝','⛲','🐕','🌻','🦕'],vehicles=['🚜','🚚','🚛','🚐','🚒','🏗️','🚀'],key='talbyggerne-v1';
 let data={p:Array(21).fill(0),d:Array(7).fill(null),a:0,quests:{}},saved=true;
