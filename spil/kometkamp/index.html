@@ -55,6 +55,9 @@ footer{padding:3px 7px;background:#142343}
 @keyframes bounce-glow{0%{opacity:1}100%{opacity:0}}
 @media(max-height:385px){.hud{padding:2px 3px}}
 body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
+#bouncePad{pointer-events:none}
+#bouncePad.triggered .pad-ring{fill:#4a8d83;stroke:#e5fff2;stroke-width:4}
+@media(max-height:360px){#rules h2{font-size:18px}#rules p,#rules .hintlist{font-size:12px}#rules .hintlist{gap:3px}}
 </style></head>
 <body>
 <header><h1><span class="titlemark" aria-hidden="true">✦</span> Kometkamp</h1><div class="tools"><select id="length" aria-label="Kast pr. hold"><option value="5">5 kast</option><option value="8">8 kast</option><option value="12">12 kast</option></select><button id="info" type="button">Sådan spilles</button><button id="restart" type="button" aria-label="Start ny kamp" title="Start ny kamp">↺</button><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
@@ -82,6 +85,14 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 <text x="143" y="361" text-anchor="middle" font-size="20" font-weight="800" fill="#d9e7ff">Svirp frem</text>
 </g>
 <g id="fields" aria-hidden="true"></g>
+<g id="bouncePad" aria-hidden="true" transform="translate(605 261)">
+ <circle r="39" fill="#86f3e5" opacity=".14"/>
+ <circle class="pad-ring" r="32" fill="#174861" stroke="#90ffee" stroke-width="2.8" stroke-dasharray="4.3 2.8"/>
+ <circle r="24" fill="#236778" opacity=".86"/>
+ <path d="M-21-19l7-7m35 7-7-7M-21 19l7 7m35-7-7 7" fill="none" stroke="#defbf4" stroke-width="2.6" stroke-linecap="round"/>
+ <text y="7" text-anchor="middle" fill="#d7fff2" font-size="29" font-weight="950">×2</text>
+ <text y="20" text-anchor="middle" fill="#e1fff7" font-size="8.7" font-weight="850" letter-spacing=".8">HOPCIRKEL</text>
+</g>
 <g id="aimDots"></g>
 <g id="walls" aria-hidden="true"></g><g id="trail"></g><g id="impact"></g>
 <g id="shot" transform="translate(142 260)"><circle r="31" fill="var(--play)" opacity=".21"/><circle r="20" fill="url(#ballLight)" stroke="#fff0b8" stroke-width="2"/><path d="M-9-5l4-6 7 4 5 7-5 8-7-4z" fill="#7d5571" opacity=".45"/><circle cx="-6" cy="-10" r="4" fill="#fffae7"/></g>
@@ -89,7 +100,7 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 </svg>
 </main>
 <footer><p id="status" role="status" aria-live="polite">Svirp kometen frem med fingeren. Brug også kanterne!</p></footer>
-<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Sol og Måne svirper kometen frem fra samme sted. Jo hurtigere svirp, jo hurtigere kast. Kometen springer tilbage fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2:</b> 10 point nu, dobbelt point på holdets næste kast.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
+<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Sol og Måne svirper kometen frem fra samme sted. Jo hurtigere svirp, jo hurtigere kast. Kometen springer tilbage fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Hopper væk og giver dobbelt ved landing. De to ×2-bonusser kan ikke stables.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
 <dialog id="resetDialog" class="dialog"><h2>Start en ny kamp?</h2><p>Pointene i den nuværende kamp nulstilles.</p><form method="dialog" class="actions"><button value="nej">Fortsæt spil</button><button value="ja">Ny kamp</button></form></dialog>
 <dialog id="finish" class="dialog"><h2 id="finalTitle">Kampen er slut</h2><p id="finalText"></p><form method="dialog" class="actions"><button value="vis">Se banen</button><button value="igen" id="again">Spil igen</button></form></dialog>
 <script>
@@ -181,7 +192,7 @@ function resetBall(){
 function resetGame(n=+$('length').value){
  cancelAnimationFrame(animationId);phase='ready';current=0;limit=n;pendingLength=n;bonus=false;normal=[0,0];score=[0,0];double=[false,false];drag=null;playCount=0;keyStart=null;keyAngle=0;
  fields.forEach((f,i)=>Object.assign(f,defaults[i],{step:0}));$('fields').innerHTML=fields.map(f=>fieldMarkup(f)).join('');
- document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Svirp kometen frem med fingeren. Brug også kanterne!');
+ $('bouncePad').classList.remove('triggered');document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Svirp kometen frem med fingeren. Brug også kanterne!');
  resetBall();updateHUD();
 }
 function coords(e){
@@ -240,6 +251,7 @@ function dimensions(){
  }
  const transform='translate('+O.x+' '+O.y+') scale('+shapeX+' '+shapeY+') translate('+(-O.x)+' '+(-O.y)+')';
  $('launchArt').setAttribute('transform',transform);grab.setAttribute('transform',transform);
+ $('bouncePad').setAttribute('transform','translate('+PAD.x+' '+PAD.y+') scale('+shapeX+' '+shapeY+')');
  if(phase==='ready'||phase==='over')place(O.x,O.y);
 }
 function gesture(dx,dy,ms){
@@ -247,13 +259,57 @@ function gesture(dx,dy,ms){
  const factor=clamp(.9+(length/Math.max(.085,ms/1000))/5600,.92,1.22);
  return vector(dx*factor,dy*factor);
 }
-function wallMark(raw,axis){
+const PAD={x:605,y:261,r:33};
+const EPS=1e-6;
+function hitPad(x,y,dx,dy){
+ const rx=(PAD.r+12)*shapeX,ry=(PAD.r+12)*shapeY;
+ const px=(x-PAD.x)/rx,py=(y-PAD.y)/ry,ux=dx/rx,uy=dy/ry;
+ const a=ux*ux+uy*uy,b=px*ux+py*uy,c=px*px+py*py-1,disc=b*b-a*c;
+ if(disc<=0)return null;
+ const t=(-b-Math.sqrt(disc))/a;
+ if(t<=EPS)return null;
+ const qx=x+t*dx,qy=y+t*dy,nx=(qx-PAD.x)/(rx*rx),ny=(qy-PAD.y)/(ry*ry);
+ const len=Math.hypot(nx,ny);
+ return {t,nx:nx/len,ny:ny/len};
+}
+function flightPath(vx,vy){
+ const v=boundedVelocity(vx,vy),speed=Math.hypot(v.vx,v.vy);
+ if(speed<EPS)return {length:0,segments:[],events:[],dest:O,banked:false};
+ const length=speed*speed/(2*DECEL), segments=[],events=[];
+ let x=O.x,y=O.y,dx=v.vx/speed,dy=v.vy/speed,at=0;
+ while(at<length-EPS&&segments.length<20){
+  const wx=dx>EPS?(BOUNDS.right-x)/dx:dx<-EPS?(BOUNDS.left-x)/dx:Infinity;
+  const wy=dy>EPS?(BOUNDS.bottom-y)/dy:dy<-EPS?(BOUNDS.top-y)/dy:Infinity;
+  const wall=Math.min(wx,wy),pad=hitPad(x,y,dx,dy),remaining=length-at;
+  const isPad=pad&&pad.t<=wall&&pad.t<=remaining;
+  const intersectsWall=!isPad&&wall<=remaining;
+  const dist=isPad?pad.t:intersectsWall?Math.max(wall,0):remaining;
+  segments.push({start:at,end:at+dist,x,y,dx,dy});
+  x+=dist*dx;y+=dist*dy;at+=dist;
+  if(isPad){
+   const dot=dx*pad.nx+dy*pad.ny;
+   dx-=2*dot*pad.nx;dy-=2*dot*pad.ny;events.push({at,x,y,type:'pad'});
+  }else if(intersectsWall){
+   if(Math.abs(wx-wall)<EPS)dx=-dx;
+   if(Math.abs(wy-wall)<EPS)dy=-dy;
+   events.push({at,x,y,type:'wall'});
+  }
+ }
+ return {length:at,segments,events,dest:{x,y},banked:events.some(e=>e.type==='pad')};
+}
+function traceAt(path,d){
+ const s=path.segments.find(s=>d<=s.end+EPS)||path.segments.at(-1);
+ return s?{x:s.x+s.dx*(d-s.start),y:s.y+s.dy*(d-s.start)}:O;
+}
+function collisionMark(hit){
+ if(hit.type==='pad'){
+  $('bouncePad').classList.add('triggered');
+  status('Hopcirkel! Dobbelt point ved landing.');
+ }
  if(reduce.matches)return;
- const hit=reflected(raw);
- if(axis==='x')hit.x=hit.x<(BOUNDS.left+BOUNDS.right)/2?BOUNDS.left:BOUNDS.right;
- else hit.y=hit.y<(BOUNDS.top+BOUNDS.bottom)/2?BOUNDS.top:BOUNDS.bottom;
  const marker=document.createElementNS('http://www.w3.org/2000/svg','circle');
- marker.setAttribute('cx',hit.x);marker.setAttribute('cy',hit.y);marker.setAttribute('r','15');marker.setAttribute('class','bounce-mark');
+ marker.setAttribute('cx',hit.x);marker.setAttribute('cy',hit.y);
+ marker.setAttribute('r',hit.type==='pad'?'22':'15');marker.setAttribute('class','bounce-mark');
  $('walls').append(marker);setTimeout(()=>marker.remove(),300);
 }
 
@@ -283,37 +339,34 @@ board.addEventListener('pointercancel',e=>release(e,true));board.addEventListene
 function hitAt(x,y){return fields.find(f=>Math.hypot((f.x-x)/shapeX,(f.y-y)/shapeY)<=f.r)||null}
 function throwBall(vx,vy){
  if(phase!=='ready')return;
- phase='flying';updateHUD();$('aimDots').replaceChildren();$('impact').replaceChildren();
+ phase='flying';updateHUD();$('aimDots').replaceChildren();$('impact').replaceChildren();$('bouncePad').classList.remove('triggered');
  status(teams[current].name+' har kastet…');
- const {dest,duration}=flightOf(vx,vy),dur=reduce.matches?160:Math.max(120,1000*duration),date=performance.now();
- let last=O;
- const rawAt=t=>({x:O.x+(dest.x-O.x)*t,y:O.y+(dest.y-O.y)*t});
+ const path=flightPath(vx,vy),{duration}=flightOf(vx,vy),dur=reduce.matches?160:Math.max(120,1000*duration),date=performance.now();
+ let nextEvent=0;
  function frame(now){
   if(phase!=='flying')return;
-  const t=clamp((now-date)/dur,0,1),t1=2*t-t*t;
-  const raw=rawAt(t1),p=reflected(raw);
+  const t=clamp((now-date)/dur,0,1),distance=path.length*(2*t-t*t),p=traceAt(path,distance);
   place(p.x,p.y,1-.23*t);
-  for(const axis of ['x','y'])if(edgeAt(raw,axis)!==edgeAt(last,axis))wallMark(raw,axis);
-  last=raw;
+  while(nextEvent<path.events.length&&path.events[nextEvent].at<=distance+EPS)collisionMark(path.events[nextEvent++]);
   if(!reduce.matches){
-   $('trail').innerHTML=[.023,.049,.078,.115,.151].map((dt,i)=>{
-    const d=reflected(rawAt(Math.max(0,t1-dt*(1-t*.58))));
+   $('trail').innerHTML=[.026,.056,.091,.132,.18].map((dt,i)=>{
+    const d=traceAt(path,Math.max(0,distance-path.length*dt*(1-t*.58)));
     return '<circle cx="'+d.x+'" cy="'+d.y+'" r="'+(12-i*1.8)+'" fill="var(--play)" opacity="'+(.41-i*.066)+'"/>';
    }).join('');
   }
   if(t<1)animationId=requestAnimationFrame(frame);
-  else settle(reflected(dest));
+  else settle(path.dest,path.banked);
  }
  animationId=requestAnimationFrame(frame);
 }
-function settle(dest){
- const hit=hitAt(dest.x,dest.y),player=current,wasBonus=bonus,spent=double[player],gain=(hit?.base||0)*(spent?2:1);
+function settle(dest,banked=false){
+ const hit=hitAt(dest.x,dest.y),player=current,wasBonus=bonus,spent=double[player],boosted=spent||banked,gain=(hit?.base||0)*(boosted?2:1);
  const loss=hit?.kind==='hole'?score[player]:0;
  playCount++;score[player]+=gain-loss;double[player]=hit?.kind==='double';
  if(!wasBonus)normal[player]++;
  const extra=hit?.kind==='extra'&&!wasBonus;
  bonus=extra;
- let verbal=hit?(hit.kind==='hole'?(loss?'Sort hul! Mister '+loss+' point.':'Sort hul! Holdet har 0 point.'):'+'+gain+' point'+(spent?' med ×2':'')+'.'):'Forbi feltet. 0 point.';
+ let verbal=hit?(hit.kind==='hole'?(loss?'Sort hul! Mister '+loss+' point.':'Sort hul! Holdet har 0 point.'):'+'+gain+' point'+(banked?' via hopcirklen ×2':spent?' med ×2':'')+'.'):'Forbi feltet. 0 point.';
  if(hit?.kind==='double')verbal+=' Dobbelt point på holdets næste kast.';
  if(extra)verbal+=' '+teams[player].name+' får et ekstrakast!';
  else if(hit?.kind==='extra'&&wasBonus)verbal+=' Ét ekstrakast pr. tur.';
