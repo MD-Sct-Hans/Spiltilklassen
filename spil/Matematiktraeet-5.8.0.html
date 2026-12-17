@@ -1,4 +1,4 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.0 Tree First</title>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.7 Tree First</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#173b38;background:#e8f3e6}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f2ad46;outline-offset:2px}.top{background:#174b46;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 22px;flex-wrap:wrap}.top h1{font-size:1.35rem;margin:0}.top small{color:#bde3d5}.button{border:0;background:#176c57;color:#fff;border-radius:12px;padding:11px 15px;font-weight:700}.button:hover{background:#145443}.button.alt{color:#255950;background:#e8f6ee}.button.ghost{background:#ffffff22;color:#fff}.main{max-width:1450px;margin:auto;padding:16px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar p{margin:0;color:#4e7069;font-size:.9rem}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 385px;gap:14px}.treepanel{position:relative;min-height:750px;overflow:hidden;border:1px solid #cfe4d5;border-radius:25px;background:linear-gradient(#dff5f9 0%,#e8f8f4 60%,#d7eabc 61%,#c4dfaa 100%);box-shadow:0 9px 30px #22543d16}.treepanel:before{content:'';position:absolute;right:7%;top:6%;background:#ffe6a3;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 14px #ffe8ab55}.treepanel svg{display:block;width:100%;height:730px;max-width:100%;overflow:visible}.treepanel .branchline{stroke:#8b5c38;stroke-width:28;stroke-linecap:round;fill:none}.treepanel .branchline.active{stroke:#55853a}.treepanel .twig{stroke:#93633f;stroke-width:8;fill:none;stroke-linecap:round}.treepanel .twig.active{stroke:#5b9a4e}.branchlabel{font-size:13px;font-weight:750;fill:#214b35;paint-order:stroke;stroke:#e2f3d9;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.branch-click{cursor:pointer}.branch-click:focus-visible{outline:none;filter:drop-shadow(0 0 5px #d47d1a)}.branch-click:focus-visible .branch-disc{stroke:#e4a51a;stroke-width:6}.branch-disc{fill:#d5efba;stroke:#5da269;stroke-width:3}.branch-click.selected .branch-disc{fill:#fbedb7;stroke:#dfaa53;stroke-width:5}.branch-click:not(.ready) .branch-disc{fill:#e9e8dc;stroke:#a5aaa1}.branchtext{font-size:14px;font-weight:800;fill:#234837;text-anchor:middle;pointer-events:none}.branchsmall{font-size:11px;fill:#58776a;text-anchor:middle;pointer-events:none}.trunklabel{font-size:28px;fill:#fff8e6;text-anchor:middle;font-weight:900;paint-order:stroke;stroke:#754e32;stroke-width:4}.ground{fill:#a9cf91}.side{background:#fff;border:1px solid #d4e4d9;border-radius:25px;padding:20px;box-shadow:0 9px 30px #22543d12;min-height:400px;max-height:800px;overflow:auto}.side h2{margin:0 0 5px;font-size:1.28rem}.side .hint{color:#61776d;font-size:.88rem;line-height:1.45}.close{border:0;color:#547a6b;background:#f0f6f1;border-radius:50%;font-size:1.3rem;line-height:1;width:34px;height:34px;float:right}.close:hover{background:#e0eae2}.skills{display:flex;flex-direction:column;gap:8px;margin-top:16px}.skill{display:flex;text-align:left;align-items:center;gap:10px;border:1px solid #d7e4d9;border-radius:13px;padding:10px;background:#f8fbf8;color:#233d38}.skill:disabled{cursor:not-allowed}.skill:hover:not(:disabled){border-color:#4aab75}.skill .mark{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:50%;background:#e4efe8}.skill.done .mark{background:#c5edd4;color:#246949}.skill.teacher .mark{background:#d4e6fa;color:#295b84}.skill.locked{opacity:.65}.skill.current{border:2px solid #d9aa4f;background:#fffaf0}.skill .tiny{display:block;color:#627b6c;font-size:.75rem;font-weight:400;margin-top:2px}.notice{background:#fff2d5;border:1px solid #ebd09c;padding:10px 12px;border-radius:12px;color:#7e5a25;font-size:.88rem;margin-top:12px}.lesson{border-radius:16px;padding:17px;background:#edf8f6;margin-top:15px}.question{text-align:center;background:#fffaf0;border-radius:18px;padding:19px 12px;margin-top:12px}.question h3{font-size:1.55rem;margin:10px 0}.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.choice{min-width:59px;padding:12px 14px;border-radius:12px;border:2px solid #b8d6c2;background:white;font-size:1.2rem;font-weight:800}.choice:hover{background:#e8f8eb}.dots{font-size:1.3rem;letter-spacing:4px}.success{background:#def7df;border-radius:16px;padding:18px;text-align:center}.statline{color:#d7f2df;font-size:.88rem}.smalltext{font-size:.84rem;color:#6a7e73}.teacher-tools{border-top:1px solid #dfebdf;margin-top:16px;padding-top:14px}.teacher-tools label{display:block;margin-bottom:8px}.teacher-tools input[type=search]{width:100%;padding:10px;border:1px solid #cadbd0;border-radius:12px}.teacher-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #edf2ee;padding:10px 0}.teacher-row span{font-size:.82rem}.teacher-row button{font-size:.77rem;padding:7px}.legend{padding:10px;color:#507367;font-size:.83rem}.hidden{display:none!important}@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{max-height:unset}.treepanel,.treepanel svg{min-height:570px;height:570px}.main{padding:9px}.top{padding:12px}}
 
@@ -695,8 +695,61 @@ button.grove-tick:hover,button.grove-tick[aria-pressed=true]{border-radius:8px;b
 .map-dot{position:absolute;transform:translate(-50%,-50%);width:var(--dot);height:var(--dot);padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}.map-dot.map-active,.map-pin{background:#bd4d21;fill:#bd4d21;stroke:#59291d;box-shadow:inset 0 0 0 2px #59291d}
 .map-choices,.map-input{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px auto;max-width:350px}.map-choice,.map-input select{color:#1e4631;background:#f8fff5;border:2px solid #598463;border-radius:12px;font:inherit;font-weight:700;min-height:44px;min-width:0;cursor:pointer}.map-choice:focus-visible,.map-input select:focus-visible{outline:3px solid #9a4f18;outline-offset:2px}.map-input label{display:flex;align-items:center;gap:6px;font-weight:bold}.map-input select{width:100%;padding-inline:6px}
 .map-solid{display:block;width:min(100%,96px);height:auto;margin:auto}.map-model .map-solid{width:min(100%,122px)}.map-wood{filter:sepia(.94) saturate(1.1)}.map-model{width:min(100%,145px);margin:auto;border-radius:12px;background:#ffedc5}.map-tip,#mapPicked,.map-clue{text-align:center;font-weight:600}.map-clue{padding:10px;background:#fff2d6;border-radius:10px}
-</style></head><body>
-<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.0</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
+</style><style>.fence-mission .wood-card h3{margin-block:8px 12px}.fence-model{max-width:220px;margin:0 auto}.fence-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:380px}
+.fence-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px auto;max-width:420px}
+.fence-choice{min-height:44px;background:#f8fff5;border:2px solid #5b825b;color:#1f442e;border-radius:12px;padding:4px 6px;font:inherit;font-weight:750;cursor:pointer}
+.fence-choice:focus-visible{outline:3px solid #9a4f18;outline-offset:2px}.fence-choice svg,.fence-board{display:block;width:min(100%,150px);height:auto;margin:auto}
+.fence-choice polygon{fill:#fff0c1;stroke:#284c38;stroke-width:2}.fence-choice path,.fence-choice polyline{fill:none;stroke:#623016;stroke-width:2;stroke-linecap:round}
+.fence-tile{fill:#b5d89d;stroke:#487649;stroke-width:.05}.fence-edge{stroke:#5a2c15;stroke-width:.14;fill:none}.fence-board circle{fill:#fff5d6;stroke:#5a2c15;stroke-width:.035}.fence-outline{fill:#d9ebbf;stroke:#663821;stroke-width:.09}.fence-board text{fill:#243c2a;text-anchor:middle;font-weight:700;font-size:.44px}
+</style><style>.flock-fix .wood-card h3{margin:8px 0}.flock-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px auto;max-width:560px}.flock-panel,.flock-direct{border:2px solid #6f9572;background:#f4faee;color:#21432d;border-radius:12px;padding:5px;text-align:center;min-width:0}.flock-panel strong{display:block;color:#264830}.flock-scene{position:relative;display:block;width:100%;height:clamp(72px,20vw,105px);background:#e2efd2;border-radius:8px}.flock-animal{position:absolute;transform:translate(-50%,-50%);font-size:clamp(15px,4vw,27px);line-height:1}.flock-answer{border:2px solid #6f9572;background:#f4faee;color:#21432d;border-radius:12px;font:inherit;font-weight:800;min-height:44px;padding:6px 12px;cursor:pointer}.flock-answer:focus-visible{outline:3px solid #98531b;outline-offset:2px}.flock-direct{padding:5px}.flock-number{display:block;font-size:clamp(29px,7vw,46px)}.flock-answer small{display:block}.flock-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-block:8px}
+</style><style>.pilot-bridge{position:relative}.pilot-bridge #clearScene svg{width:100%;height:auto}.pilot-spot{position:absolute;left:50%;transform:translate(-50%,-50%);width:48px;height:44px;border:2px dashed #396c52;border-radius:22px;background:#fff9;color:#214832;display:grid;place-items:center;cursor:pointer;font-size:23px}.pilot-spot[data-clear-spot="0"]{top:21%}.pilot-spot[data-clear-spot="1"]{top:81%}.pilot-spot[aria-pressed=true]{background:transparent;border-style:solid;border-color:#1f603f}.pilot-spot[aria-pressed=true] span{visibility:hidden}.pilot-spot:focus-visible,.pilot-add-den:focus-visible{outline:3px solid #964b23;outline-offset:3px}.pilot-animals{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px auto}.pilot-animals span{display:inline-grid;place-items:center;min-width:31px;height:34px;background:#e4eedb;border:1px solid #92a48a;border-radius:6px;font-size:23px}.pilot-tally{display:flex;justify-content:center;gap:3px;min-height:26px;margin-top:3px}.pilot-tally svg{width:31px;height:26px;stroke:#23472d;stroke-width:2;stroke-linecap:round}.pilot-dv .button,.pilot-add-den{min-height:44px;min-width:44px}.pilot-add-den{border:1px solid #799a78;border-radius:9px;background:#e8f4dc;color:#214431;font-weight:800}.pilot-div-meter{margin-top:7px}.pilot-div-bank:empty{display:flex;min-height:38px}.pilot-div-groups{display:grid;grid-template-columns:repeat(var(--dens),minmax(0,1fr));gap:7px}.pilot-div-groups .div-drop{min-height:90px;padding:4px}.pilot-div-groups .div-count{width:100%;text-align:center}@media(max-width:550px){.pilot-div-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pilot-div-groups .div-drop.dv-needs-check{border:2px solid #ac6535}.pilot-spot[aria-pressed=false]:hover{background:#fffa}
+</style><style>.den-forest{position:relative;isolation:isolate;overflow:hidden;padding:15px clamp(7px,2.4vw,25px) 17px;border-radius:20px;border:1px solid #6c8d63;background:#6c8e4c;max-width:920px;margin:12px auto;color:#233529}.den-landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.den-glade{width:min(100%,520px);margin:0 auto 10px;padding:4px 8px 7px;background:#f8e5acde;border-radius:28px 24px 32px 26px;box-shadow:0 3px 0 #84643e55}.den-glade .pilot-div-meter{margin:0 auto 3px;font-weight:800;color:#2d4327}.den-glade .pilot-div-bank{background:transparent;border:0;margin:0;padding:2px;gap:3px;min-height:44px}.den-forest .drag-animal{display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px;padding:3px;border:1px solid #916747;border-radius:50%;background:#fff1cf;box-shadow:0 1px 0 #553b2d8a;cursor:grab}.den-forest .drag-animal:focus-visible{outline:3px solid #ffd379;outline-offset:2px}.den-forest .drag-animal:active{cursor:grabbing}.den-squirrel{width:34px;height:33px;pointer-events:none}.den-forest .pilot-div-groups{align-items:start;gap:7px;max-width:800px;margin:auto}.den-hill{position:relative;min-width:0;padding:24px 5px 5px}.den-roof{position:absolute;left:0;right:0;top:0;width:100%;height:60px;pointer-events:none}.den-forest .div-drop{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;align-items:center;gap:4px;min-height:119px;padding:8px 3px 7px;margin:0 4%;border:2px solid #566957;border-radius:43% 43% 15px 15px / 19px 19px 15px 15px;background:linear-gradient(180deg,#263e35,#334e3e 74%,#4b6147);box-shadow:0 6px 0 #24392c55;cursor:pointer}.den-forest .div-drop .div-count{width:auto;flex-basis:100%;color:#fff3d4;font-size:13px;font-weight:800;white-space:nowrap;margin:1px 0}.den-forest .pilot-add-den{border-radius:50%;border:2px solid #d2e0b0;background:#e4eebf;color:#223a29}.den-forest .pilot-add-den:disabled{opacity:.55}.den-forest .div-drop.dv-needs-check{border:3px solid #ffbc78}.den-forest .div-drop:hover{background:linear-gradient(180deg,#2b4639,#3b5c46 74%,#4b6147)}@media(max-width:550px){.den-forest{border-radius:14px}.den-forest .pilot-div-groups{gap:4px}.den-hill{padding-top:22px}.den-roof{height:55px}.den-forest .div-drop{margin-inline:2%;min-height:108px;padding-inline:1px}}
+</style><style>
+.g585-mission{background:linear-gradient(180deg,#f8fbf2,#eaf5e9);border-radius:16px;padding:8px 10px 12px}
+.g585-mission .hint{max-width:46ch;margin-inline:auto}
+.g585-tri{display:block;width:100%;max-width:385px;margin:6px auto;overflow:visible}
+.g585-tri text{font-size:15px;paint-order:stroke;stroke:#f2faeb;stroke-width:3px}
+.g585-layer-card{text-align:center;padding:8px;color:#234635}
+.g585-layer{display:grid;grid-template-columns:repeat(var(--cells),minmax(24px,34px));gap:5px;width:max-content;margin:6px auto}
+.g585-layer span{aspect-ratio:1;border:2px solid #5b733c;border-radius:4px;background:linear-gradient(130deg,#d9e7ae,#98b36b);box-shadow:inset -3px -3px #789453}
+.g585-compound{gap:2px}
+.g585-compound span:not(.on){visibility:hidden}
+.g585-compound[data-cut="a"] [data-parta="two"],.g585-compound[data-cut="b"] [data-partb="two"]{background:repeating-linear-gradient(45deg,#f9df97 0 6px,#eed18a 6px 8px);border-color:#855b30;box-shadow:none}
+.g585-mission button[aria-pressed="true"]:not(.cube-cell){outline:2px solid #32673f;outline-offset:2px}
+</style><style>
+.g586-guide{margin:10px auto 12px;max-width:48ch;padding:9px 12px;background:#edf6e9;border-left:3px solid #639269;border-radius:8px;color:#294936;font-weight:650;font-size:1rem}
+.g586-dice{display:grid;grid-template-columns:repeat(3,1fr);margin:10px auto;width:min(100%,165px);background:#f6f7e7;border:2px solid #abc09b;border-radius:18px;padding:5px}
+.g586-dice span{font-size:clamp(1.45rem,8vw,2.1rem);min-height:1.15em;line-height:1.15;display:grid;place-items:center}
+.strategy-stop.g586-ten .tick{border-bottom:4px solid #a65d20}
+</style><style>
+.b587-card{padding:10px 12px 14px;text-align:center}
+.b587-card h3{margin:0 0 3px}
+.b587-formula{display:block;font-size:clamp(1.35rem,5vw,2rem);font-variant-numeric:tabular-nums}
+.b587 .g586-guide{text-align:start;font-weight:600;line-height:1.35;margin:8px auto}
+.b587-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px;margin:auto}
+.b587-groups>div{background:#fffcf0ea;border:1px solid #b5c6a9;border-radius:12px;padding:5px;min-width:0}
+.b587-frame{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px 0}
+.b587-nut{display:grid;place-items:center;min-height:26px;margin:0;padding:0;border:1px solid #9fa984;border-radius:5px;background:#f4e3b6;font-size:clamp(.85rem,3vw,1.3rem);line-height:1}
+button.b587-nut{cursor:pointer;min-height:38px;touch-action:manipulation}
+.b587-empty{background:#f8fbf2;border-style:dashed}
+.b587-equations,.b587-progress{background:#fffcf0ed;border-radius:8px;margin:8px auto;padding:5px 12px;width:fit-content;font-weight:750;font-size:1.12rem}
+.b587-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.b587-options button{min-width:54px}
+.b587 .bridge-input{width:5.25rem}
+.b587 button:focus-visible,.b587 input:focus-visible{outline:3px solid #175529;outline-offset:2px}
+.b587-track{height:83px;position:relative;margin:0 14px;color:#183a23;direction:ltr}
+.b587-track:before{content:'';position:absolute;inset:auto 0 29px;height:3px;background:#586e53}
+.b587-track i{height:9px;width:2px;background:#586e53;position:absolute;bottom:26px;transform:translateX(-50%);font-style:normal}
+.b587-track i.b587-ten{height:18px;width:4px;background:#8c4a18}
+.b587-track i b{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);background:#fffaf0;border-radius:5px;padding:0 2px}
+.b587-rabbit{position:absolute;bottom:36px;font-size:1.25rem;transform:translateX(-50%);line-height:1}
+.b587-leg{position:absolute;bottom:57px;border-top:2px solid #355a30;border-radius:22px 22px 0 0;min-height:9px;color:#264d22;font-size:.81rem;font-weight:750;line-height:1}
+.b587-leg.b587-next{color:#7b4014;border-color:#985e31}
+@media(max-width:390px){.b587-card{padding-inline:7px}.b587-groups{grid-template-columns:1fr;max-width:220px}.b587-groups b{font-size:.9rem}.b587-frame{padding:2px 0}}
+</style>
+</head><body>
+<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.7</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
 <header class="top"><div><h1>🌳 Matematiktræet</h1><small>Interaktiv matematik · udviklingsversion</small></div><div class="language-toolbar"><label for="appLanguage" class="language-label">🌐 <span>Sprog</span></label><select id="appLanguage" aria-label="Vælg sprog"><option value="da">Dansk</option><option value="en">English</option><option value="es">Español</option></select><span class="statline" id="stats"></span> <button class="button ghost" id="voiceSettingsBtn" type="button" aria-haspopup="dialog">🔊 Vælg oplæser</button> <button class="button ghost" id="saveProgressBtn" type="button">💾 Gem fremgang</button> <button class="button ghost" id="teacherBtn">Lærerindstillinger</button></div></header>
 <main class="main"><p id="languageCoverage" class="translation-note" hidden></p>
 <p id="storageNotice" class="progress-tip progress-storage-notice" role="status" hidden></p><div class="toolbar"><div><strong id="heading">Matematiktræet</strong><p>Vælg en lysende knop på træet for at spille.</p></div><button class="button alt" id="homeBtn">Vis hele træet</button></div><div class="wrap"><section class="treepanel" id="scene" aria-label="Interaktivt matematiktræ"><svg id="treeSvg" viewBox="0 0 900 730" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Træ med otte matematiske grene"></svg><div id="woodlandProgress" class="woodland-progress" aria-live="polite"></div><div class="legend">Grønne blade er gennemført · Lysende knopper er næste eventyr</div></section><aside class="side hidden" id="side" aria-live="polite"></aside></div><p class="smalltext">Fremskridt gemmes automatisk på denne enhed. Brug “Gem fremgang” til at tage en kopi eller flytte fremgang til en anden enhed. Lærerpanelet er ikke adgangsbeskyttet. Opgaverne er endnu ikke kvalitetssikret til elevafprøvning. Træets vækst er en designprototype.</p></main>
@@ -1489,8 +1542,8 @@ function translateView(){
  }finally{translatingView=false}
 }
 const betaTranslation566={
- en:{betaBadge:'🧪 Math Tree · Beta 5.8.0',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
- es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.0',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
+ en:{betaBadge:'🧪 Math Tree · Beta 5.8.7',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
+ es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.7',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
 };
 const betaDanish566=Object.fromEntries(['betaBadge','betaLead','betaGuideLink','betaGuideTitle','betaIntro','betaStep1','betaStep2','betaStep3','betaStep4','betaTeacherNote','betaPrivacyNote','betaLicenseNote'].map(id=>[id,document.getElementById(id)?.textContent||'']));
 function renderBeta566(){const content=currentLang==='da'?betaDanish566:betaTranslation566[currentLang]||betaDanish566;for(const [id,value] of Object.entries(content)){const el=document.getElementById(id);if(el&&el.textContent!==value)el.textContent=value}}
@@ -1790,6 +1843,7 @@ if(state.quiz && state.quiz.interaction==='equalgroups'){bindEqualGroups()}
 if(state.quiz && state.quiz.interaction==='dragcount'){bindDragTask()}
 if(state.quiz && state.quiz.interaction==='splittwo'){bindSplitTask()}
 if(state.quiz && state.quiz.interaction==='tenframe'){bindTenframeTask()}
+if(state.quiz?.interaction==='bridge587')bindBridge587();
 if(state.quiz && state.quiz.interaction==='tenbridge'){bindTenBridge()}
 if(state.quiz && state.quiz.interaction==='strategyline'){bindStrategyLine()}
 if(state.quiz && state.quiz.interaction==='rabbitline'){bindRabbitLine()}
@@ -1823,6 +1877,8 @@ if(state.quiz && state.quiz.interaction==='creekmission'){bindCreek()}
 if(state.quiz && state.quiz.interaction==='workshopmission'){bindWorkshop()}
 if(state.quiz && state.quiz.interaction==='trailmission'){bindTrail()}
 if(state.quiz && state.quiz.interaction==='mapmission'){bindMap()}
+if(state.quiz && state.quiz.interaction==='fencemission'){bindFence()}
+if(state.quiz && state.quiz.interaction==='flockfix'){bindFlock()}
 $('side').querySelectorAll('[data-answer]').forEach(b=>{
   b.onclick=()=>answer(Number(b.dataset.answer));
   // Kun mus: en lille forsinkelse forhindrer oplæsning, når markøren blot passerer.
@@ -2161,14 +2217,56 @@ function middleNumberProblem(id,kind){
  return {q,correct,choices:pool,hint,explain:`Det rigtige svar er ${correct}. ${hint}`,kind};
 }
 
-function variedProblem(id,kind){
+const FLOCK_TEXT={
+ da:['Skovens dyr','Hvilket tal er størst?','Hvor er der flest dyr?','Hvor er der færrest dyr?','Lige store','Lige mange','Er der lige mange dyr før og efter?','Hvor mange dyr er der efter flytningen?','Før','Efter','Ja','Nej','Tæl dyrene i hver flok. Peg på ét dyr ad gangen.','Kig på, hvor mange dyr der er, ikke hvor meget plads de fylder.','dyr','Venstre','Højre'],
+ en:['Woodland animals','Which number is greater?','Which group has more animals?','Which group has fewer animals?','Equal','Same number','Are there the same number of animals before and after?','How many animals are there after the move?','Before','After','Yes','No','Count the animals in each group, one at a time.','Count the animals. The space they take up can change.','animals','Left','Right'],
+ es:['Animales del bosque','¿Qué número es mayor?','¿Qué grupo tiene más animales?','¿Qué grupo tiene menos animales?','Son iguales','La misma cantidad','¿Hay la misma cantidad de animales antes y después?','¿Cuántos animales hay después del cambio de sitio?','Antes','Después','Sí','No','Cuenta los animales de cada grupo, uno por uno.','Fíjate en cuántos animales hay, no en cuánto espacio ocupan.','animales','Izquierda','Derecha']
+};
+const flockText=()=>FLOCK_TEXT[currentLang]||FLOCK_TEXT.da;
+function flockProblem(id,kind){
+ const p={id,kind,interaction:'flockfix',a:rq(3,8),b:0,icon:pickFrom(['🦔','🐰','🐿️','🦊','🦉'])};
+ if(id==='T08'){
+  p.a=rq(2,6);p.b=rq(0,3)===0?p.a:pickFrom([2,3,4,5,6].filter(n=>n!==p.a));p.other=pickFrom(['🦔','🐰','🐿️','🦊','🦉'].filter(x=>x!==p.icon));
+  p.correct=p.a===p.b?3:((p.a>p.b)!==(kind==='fewer')?1:2);
+ }else{
+  p.b=kind==='move'?p.a:p.a+pickFrom([-1,0,0,1]);
+  p.correct=kind==='move'?p.b:(p.a===p.b?1:2);
+  if(kind==='move')p.choices=shuffled535([p.b-1,p.b,p.b+1]);
+ }
+ Object.defineProperties(p,{q:{get:()=>flockText()[id==='T09'?(kind==='move'?7:6):kind==='numbers'?1:kind==='fewer'?3:2]},hint:{get:()=>flockText()[id==='T08'?12:13]}});
+ return p;
+}
+function flockScene(n,icon,spread,label){
+ const spots=spread?[[13,28],[35,14],[59,29],[84,15],[23,72],[46,56],[68,76],[89,60],[49,85]]:[[19,29],[39,29],[59,29],[79,29],[19,70],[39,70],[59,70],[79,70],[89,53]];
+ return '<span class="flock-scene" role="img" aria-label="'+esc(label+': '+n+' '+flockText()[14])+'">'+spots.slice(0,n).map(([x,y])=>'<span class="flock-animal" aria-hidden="true" style="left:'+x+'%;top:'+y+'%">'+icon+'</span>').join('')+'</span>';
+}
+function flockHTML(p){
+ const t=flockText(),btn=(id,aria,html,cls='')=>'<button type="button" class="flock-answer '+cls+'" data-flock-answer="'+id+'" aria-label="'+esc(aria)+'">'+html+'</button>';
+ let main='';
+ if(p.id==='T08'){
+  const nums=p.kind==='numbers',pair=[p.a,p.b],icons=[p.icon,p.other];
+  main='<div class="flock-pair">'+pair.map((n,i)=>{
+   const label=t[15+i],html=nums?'<strong class="flock-number">'+n+'</strong>':flockScene(n,icons[i],false,label);
+   return btn(i+1,nums?(p.a===p.b?label+': ':'')+n:label+': '+n+' '+t[14],html+(nums&&p.a===p.b?'<small>'+esc(label)+'</small>':''),'flock-direct');
+  }).join('')+'</div><div class="flock-buttons">'+btn(3,t[nums?4:5],esc(t[nums?4:5]))+'</div>';
+ }else{
+  main='<div class="flock-pair">'+[p.a,p.b].map((n,i)=>'<div class="flock-panel"><strong>'+esc(t[8+i])+'</strong>'+flockScene(n,p.icon,i===1,t[8+i])+'</div>').join('')+'</div>';
+  main+='<div class="flock-buttons">'+(p.kind==='move'?p.choices.map(n=>btn(n,String(n),String(n))).join(''):btn(1,t[10],esc(t[10]))+btn(2,t[11],esc(t[11])))+'</div>';
+ }
+ return '<section class="wood-mission flock-fix"><div class="wood-card">'+woodLandscape('field')+'<div class="wood-kicker">🌿 '+esc(t[0])+'</div><h3>'+esc(p.q)+'</h3></div>'+main+'</section>';
+}
+function bindFlock(){
+ for(const b of $('side').querySelectorAll('[data-flock-answer]'))b.onclick=()=>answer(+b.dataset.flockAnswer);
+}
+
+function variedProblem(id,kind,values){
  if(/^T(2[6-9]|3[0-9]|40)$/.test(id))return middleNumberProblem(id,kind);
  if(/^T(1[6-9]|2[0-5])$/.test(id))return advancedNumberProblem(id,kind);
  let a,b,c,correct,q,hint,explain,choices,icon,iconA,iconB,left,right,bird;
  const frame=(n)=>'<div class="tenframe">'+Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')+'</div>';
  switch(id){
  case 'T01': case 'T06':
-   a=rq(1,id==='T01'?3:5);correct=a;
+   a=values?.[0]??rq(1,id==='T01'?3:5);correct=a;
    icon=pickFrom(FOREST_ANIMALS);
    if(kind==='drag'){
      const tray=Array.from({length:a+3},()=>icon);
@@ -2204,14 +2302,7 @@ function variedProblem(id,kind){
    explain='Der er ingen dyr tilbage. Det er 0.';
    return {q,correct,choices,kind,hint,explain};
  }
- case 'T08':
-   a=rq(2,6);b=rq(2,6);correct=a>b?1:a<b?2:3;
-   iconA=pickFrom(FOREST_ANIMALS); iconB=pickFrom(FOREST_ANIMALS.filter(x=>x!==iconA)); q=kind==='numbers'?`Hvad er størst?<div class="numberwalk">${a} eller ${b}</div><div class="choice-legend">1 = første · 2 = andet · 3 = lige store</div>`:`Hvem er flest?${pairRows(a,b,iconA,iconB,'1','2')}<div class="choice-legend">1 = venstre · 2 = højre · 3 = lige mange</div>`;
-   hint='Tæl eller sammenlign hvert antal. De kan også være lige store.';break;
- case 'T09':
-   a=rq(3,8);correct=kind==='move'?a:1;
-   icon=pickFrom(FOREST_ANIMALS); q=kind==='move'?`Hvor mange dyr er der stadig?<div class="visual-count">${animalRow(a,icon,'small')}</div><div class="visual-count">${animalRow(a,icon,'small')}</div>`:`Er der lige mange? <div class="choice-legend">1 = ja · 2 = nej</div>`;
-   hint='At flytte rundt på genstande ændrer ikke deres antal.';break;
+ case 'T08': case 'T09': return flockProblem(id,kind);
  case 'T10':{
    // Én helhed og to dele. Aldrig mere end fem dyr i dette niveau.
    const total=5;
@@ -2261,7 +2352,7 @@ function variedProblem(id,kind){
    q=`${a} dyr. ${b} går væk. Hvor mange bliver? <div class="visual-count">${animalRow(a,icon,'small')}</div>`;
    hint=`Tæl baglæns ${b} fra ${a}.`;break;
  case 'A01':
-   a=rq(1,5);b=rq(1,5);correct=a+b;
+   [a,b]=values||[rq(1,5),rq(1,5)];correct=a+b;
    if(kind==='gather')return {q:'Saml dyrene i lysningen.',correct,kind,interaction:'gather',groupA:a,groupB:b,animalA:'🐿️',animalB:'🐰',hint:'Flyt alle dyrene fra begge grupper ind i lysningen. Tæl dem sammen.',explain:`${a} + ${b} = ${correct}.`};
    bird='🐦'; q=kind==='story'?`Hvor mange fugle nu?<div class="split-card"><div class="mini-card">${animalRow(a,bird,'small')}<small>før</small></div><div class="mini-card">${animalRow(b,bird,'small')}<small>kommer til</small></div></div>`:`Hvor mange i alt?<div class="group-compare">${animalRow(a,bird,'small')} <b>+</b> ${animalRow(b,bird,'small')}</div>`;
    hint='Start med den første gruppe, og tæl den næste gruppe med.';break;
@@ -2320,7 +2411,7 @@ function varyKinds(id){
  if(id==='S01')return ['remove','numbers'];
  if(['T03','T04','T11'].includes(id))return ['visual','story'];
  if(id==='T07')return ['cave','clearing','leave','frame'];
- if(id==='T08')return ['visual','numbers'];
+ if(id==='T08')return ['visual','fewer','numbers'];
  if(id==='T09')return ['move','concept'];
  if(id==='T10')return ['split','normal','reverse'];
  if(id==='T14')return ['normal','reverse'];
@@ -2414,14 +2505,14 @@ function bindTenBridge(){
 
 
 // 5.6.0: Eleven demonstrerer en strategi med korte instruktioner.
-function strategyLineProblem(id,kind){
+function strategyLineProblem(id,kind,values){
  let start,steps,correct,formula,command;
  if(id==='A03'){
-   start=rq(2,9);steps=rq(1,5);correct=start+steps;
+   [start,steps]=values||[rq(2,9),rq(1,5)];correct=start+steps;
    formula=`${start} + ${steps} = ?`;
    command=`Hop ${steps} frem`;
  }else if(id==='A04'){
-   const small=rq(1,4),large=rq(5,9);
+   const [large,small]=values||[rq(5,9),rq(1,4)];
    start=large;steps=small;correct=large+small;
    formula=`${small} + ${large} = ?`;
    command=`Start på ${large} · Hop ${small} frem`;
@@ -2435,23 +2526,25 @@ function strategyLineProblem(id,kind){
   explain:id==='S06'?`${start+steps} − ${start} = ${steps}.`:`${formula.replace('?',String(correct))}`};
 }
 function strategyLineHTML(p){
+ const z=startWords586(), tr=p.early586;
  const first=Math.max(0,p.start-2),last=p.end+1;
  const cells=Array.from({length:last-first+1},(_,i)=>{
    const n=first+i;
-   return `<button type="button" class="strategy-stop ${n===p.start?'start here':''}" data-strategy-stop="${n}" aria-label="Tal ${n}" disabled><span class="rabbit">${n===p.start?'🐰':''}</span><span class="tick">${n}</span></button>`;
+   return `<button type="button" class="strategy-stop ${n===p.start?'start here':''} ${tr&&n===10?'g586-ten':''}" data-strategy-stop="${n}" aria-label="${tr?z.number:'Tal'} ${n}" disabled><span class="rabbit">${n===p.start?'🐰':''}</span><span class="tick">${n}</span></button>`;
  }).join('');
- return `<div class="strategyline"><div class="strategy-prompt">${p.formula}</div><div class="strategy-command">${p.command}</div>
-  <div class="strategy-track-scroll"><div class="strategy-track" aria-label="Tallinje">${cells}</div></div>
-  <div class="strategy-counter" id="strategyCounter">0 / ${p.steps} hop</div>
-  <div class="strategy-actions"><button class="button" type="button" id="strategyNext">Hop +1</button><button class="button alt" type="button" id="strategyBack" disabled>↶ Fortryd</button></div>
+ return `<div class="strategyline"><div class="strategy-prompt">${p.formula}</div><div class="strategy-command">${tr?z.step(p.start,p.steps):p.command}</div>
+  <div class="strategy-track-scroll"><div class="strategy-track" aria-label="${tr?z.track:'Tallinje'}">${cells}</div></div>
+  <div class="strategy-counter" id="strategyCounter">0 / ${p.steps} ${tr?z.hops:'hop'}</div>
+  <div class="strategy-actions"><button class="button" type="button" id="strategyNext">${tr?z.hop:'Hop'} +1</button><button class="button alt" type="button" id="strategyBack" disabled>↶ ${tr?z.undo:'Fortryd'}</button></div>
   <div class="strategy-answer" id="strategyAnswer" hidden><div class="strategy-answerline">${p.id==='S06'?`${p.end} − ${p.start} =`:`${p.formula.slice(0,-1)}` } <span>?</span></div>
-  <div class="strategy-inputrow"><input type="number" inputmode="numeric" id="strategyInput" class="strategy-input" aria-label="Skriv svaret"><button class="button" type="button" id="strategyCheck">Tjek</button></div></div>
+  <div class="strategy-inputrow"><input type="number" inputmode="numeric" id="strategyInput" class="strategy-input" aria-label="${tr?z.end:'Skriv svaret'}"><button class="button" type="button" id="strategyCheck">${tr?z.check:'Tjek'}</button></div></div>
  </div>`;
 }
 function bindStrategyLine(){
  const p=state.quiz;if(!p||p.interaction!=='strategyline')return;
  const stops=[...document.querySelectorAll('[data-strategy-stop]')],input=$('strategyInput');
- let hops=0;
+ let hops=p.early586?(p.hops586||0):0;
+ if(p.early586)input.value=p.input586||'';
  function render(){
    stops.forEach(el=>{
     const n=Number(el.dataset.strategyStop),here=p.start+hops;
@@ -2461,30 +2554,38 @@ function bindStrategyLine(){
     el.querySelector('.rabbit').textContent=n===here?'🐰':'';
     el.disabled=!(n===here+1&&hops<p.steps);
    });
-   $('strategyCounter').textContent=`${hops} / ${p.steps} hop`;
+   $('strategyCounter').textContent=`${hops} / ${p.steps} ${p.early586?startWords586().hops:'hop'}`;
    $('strategyNext').disabled=hops>=p.steps;
    $('strategyBack').disabled=hops===0;
    const done=hops===p.steps;
    $('strategyAnswer').hidden=!done;
    if(done){const current=stops.find(x=>Number(x.dataset.strategyStop)===p.end);current?.scrollIntoView?.({block:'nearest',inline:'nearest'});}
  }
- const hop=()=>{if(answeringFeedback||hops>=p.steps)return;hops++;render()};
+ const hop=(e)=>{if(answeringFeedback||hops>=p.steps)return;hops++;
+  if(p.early586)p.hops586=hops;
+  render();
+  if(p.early586&&e?.detail===0){
+   if(hops===p.steps)input.focus();
+   else if(e.currentTarget.matches('[data-strategy-stop]'))stops.find(el=>!el.disabled)?.focus();
+  }
+ };
  $('strategyNext').onclick=hop;
- $('strategyBack').onclick=()=>{if(answeringFeedback||hops===0)return;hops--;render()};
+ $('strategyBack').onclick=()=>{if(answeringFeedback||hops===0)return;hops--;if(p.early586)p.hops586=hops;render()};
  stops.forEach(el=>el.onclick=hop);
  $('strategyCheck').onclick=()=>{if(hops!==p.steps||input.value.trim()==='')return;const v=Number(input.value);if(Number.isInteger(v))answer(v)};
+ input.oninput=()=>{if(p.early586)p.input586=input.value};
  input.onkeydown=e=>{if(e.key==='Enter')$('strategyCheck').click()};
  render();
 }
 
 // Addition: to repræsentationer for hvert niveau. Facit beregnes direkte ud fra de viste tal.
 const ADD_LEVELS=new Set(Array.from({length:23},(_,i)=>'A'+String(i+2).padStart(2,'0')));
-function additionProblem(id,kind){
+function additionProblem(id,kind,values){
  const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  let a=0,b=0,c=0,correct=0,q='',hint='Brug en strategi, du kender.';
  const alt=kind==='b';
  switch(id){
- case 'A02': a=r(1,7);b=r(1,9-a);correct=a+b;q=alt?`Hvad betyder = ?<div class="numberwalk">${a} + ${b} = ?</div>`:`Find summen.<div class="numberwalk">${a} + ${b} = ?</div>`;hint='Plus betyder læg sammen. Lighedstegnet viser, at begge sider har samme værdi.';break;
+ case 'A02': a=values?.[0]??r(1,7);b=values?.[1]??r(1,9-a);correct=a+b;q=alt?`Hvad betyder = ?<div class="numberwalk">${a} + ${b} = ?</div>`:`Find summen.<div class="numberwalk">${a} + ${b} = ?</div>`;hint='Plus betyder læg sammen. Lighedstegnet viser, at begge sider har samme værdi.';break;
  case 'A03': a=r(2,8);b=r(1,4);correct=a+b;q=alt?`Tæl ${b} videre fra ${a}.<div class="numberwalk">${a} → ?</div>`:`Hop frem.<div class="numberwalk">${a} + ${b} = ?</div>`;hint=`Start på ${a} og tæl ${b} trin frem.`;break;
  case 'A04': a=r(1,4);b=r(5,9);correct=a+b;q=alt?`Start med ${b}. Tæl ${a} videre.`:`Regn smart.<div class="numberwalk">${a} + ${b} = ?</div>`;hint=`Begynd med det største tal (${b}) og tæl ${a} videre.`;break;
  case 'A05': a=r(1,4);c=alt?10:5;correct=c-a;q=`Find den manglende del.<div class="numberwalk">${a} + ? = ${c}</div>`;hint=`Hvor meget mangler der fra ${a} til ${c}?`;break;
@@ -2624,19 +2725,52 @@ function divisionProblem(id,kind){
  for(let i=choices.length-1;i>0;i--){let j=r(0,i);[choices[i],choices[j]]=[choices[j],choices[i]];}
  return {q,correct,choices,hint,explain:`${display(correct)}. ${hint}`,display,kind};
 }
+function divisionForestArt(){
+ const trees=[[20,225,222,'#224e41'],[104,244,182,'#377058'],[173,224,132,'#3f785c'],[237,199,102,'#598468'],[570,209,111,'#5b8668'],[630,229,148,'#3c7158'],[710,235,174,'#31644e'],[785,240,217,'#204b3e']];
+ return '<svg class="den-landscape" viewBox="0 0 820 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="denSky" x2="0" y2="1"><stop stop-color="#b9ddc9"/><stop offset="1" stop-color="#f8eab9"/></linearGradient></defs><rect width="820" height="360" fill="url(#denSky)"/><circle cx="483" cy="72" r="44" fill="#fff1bc" opacity=".92"/><path d="M0 164Q137 89 255 157T481 157 676 133 820 151V360H0Z" fill="#96b68b"/><path d="M0 214Q139 173 229 206T464 202 647 184 820 217V360H0Z" fill="#709e72"/>'+trees.map(([x,y,h,c])=>'<g transform="translate('+x+' '+y+') scale('+(h/145)+')"><path d="M-5 5H5L3-96H-3Z" fill="#624b37"/><path d="M0-145L-24-99H-13L-33-68H-18L-41-36Q0-17 41-36L18-68H33L13-99H24Z" fill="'+c+'"/><path d="M0-137L-18-102H-8L-26-73" fill="none" stroke="#bfd3a0" stroke-opacity=".33" stroke-width="2"/></g>').join('')+'<path d="M0 244Q157 223 318 264T820 237V360H0Z" fill="#72934e"/><path d="M90 360Q148 284 328 266T660 245Q615 271 538 292T520 360Z" fill="#d7bb79"/><path d="M4 297l10 12m13-24-8 26m741 4 12-18m16 13-6-13M102 323l-9-13m588-14 8 15" stroke="#456b39" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+function divisionDenRoof(i){
+ const colors=[['#6d7565','#9a9d82'],['#68766b','#969f87'],['#7a7665','#a2a082'],['#686f63','#939b82']][i%4];
+ return '<svg class="den-roof" viewBox="0 0 160 68" preserveAspectRatio="none" aria-hidden="true"><path d="M2 68 11 45 26 35 33 23 62 12 89 9 121 18 143 37 157 68Z" fill="'+colors[0]+'" stroke="#424c3f" stroke-width="3"/><path d="M14 57 29 38 38 25 65 15 90 12 119 21 142 44 148 58 122 42 100 38 73 36 42 44Z" fill="'+colors[1]+'"/><path d="M29 67V58C30 43 48 32 80 32s50 12 51 26v9Z" fill="#263e35"/><path d="M8 53c13-6 26-9 36-8m81-6c8 2 17 10 23 20M42 24l16-6m49 5 13 5" fill="none" stroke="#c3cc9d" stroke-width="2" opacity=".6"/><path d="M23 41c3-10 15-12 26-12-5-7 12-12 23-5 10 6-16 7-25 12-12 6-16 3-24 5Zm85-13c11-6 17 0 24 6l6 8c-13 0-16-6-30-14Z" fill="#678551"/><path d="M18 62q0-12-8-15m8 15q6-13 14-13m107 15q5-14 13-15" fill="none" stroke="#abc07a" stroke-width="2"/></svg>';
+}
+function divisionSquirrel(){
+ return '<svg class="den-squirrel" viewBox="0 0 40 38" aria-hidden="true"><path d="M22 30C35 30 39 22 38 13 37 4 31 1 27 5c-4 4 1 8 0 13-1 4-5 6-9 8" fill="#a95432" stroke="#4d342d" stroke-width="1.5"/><path d="M29 6c5-1 7 6 6 11-1 6-4 9-10 11" fill="none" stroke="#e18c4f" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="20" cy="27" rx="8" ry="7" fill="#b7633b" stroke="#4d342d" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="4" ry="5" fill="#efcc95"/><path d="M10 19 9 7l7 6 6-4-1 11" fill="#ab5b36" stroke="#4d342d" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 15c7-5 13-2 14 3 2 5-2 8-7 8-4 0-10-2-11-6l4-1Z" fill="#c47646" stroke="#4d342d" stroke-width="1.45"/><path d="M9 19c3 0 4 3 9 3-2 3-8 3-10 0" fill="#f3d9aa"/><circle cx="12" cy="17.5" r="1.35" fill="#252922"/><circle cx="5.8" cy="20" r="1.35" fill="#3b2b26"/><path d="M11 33h7m3 0h6" stroke="#4d342d" stroke-width="2" stroke-linecap="round"/></svg>';
+}
 function divisionAnimalsHTML(p){
- return `<h3>${p.q}</h3><p class="drag-note">Flyt et dyr ved at klikke på det eller trække det. Klik på et dyr i en hule for at flytte det tilbage.</p><div id="divGroups" style="display:grid;grid-template-columns:repeat(${p.groups},minmax(0,1fr));gap:7px">${Array.from({length:p.groups},(_,i)=>`<div class="dropzone div-drop" data-group="${i}" style="min-height:100px;cursor:pointer"><b class="div-count">Hule ${i+1} · 0</b></div>`).join('')}</div><div class="drop-label" style="margin-top:10px">Skoven</div><div id="divBank" class="animal-bank">${Array.from({length:p.total},(_,i)=>`<button type="button" class="drag-animal" draggable="true" id="div-animal-${i}" aria-label="Flyt dyr">${p.animal}</button>`).join('')}</div><div class="drag-actions"><button type="button" class="button" id="checkDiv">Tjek</button><button type="button" class="button alt" id="resetDiv">Start forfra</button></div>`;
+ const t=pilotText();
+ const pots=Array.from({length:p.groups},(_,i)=>'<div class="den-hill">'+divisionDenRoof(i)+'<div class="dropzone div-drop" data-group="'+i+'"><b class="div-count"></b><button type="button" class="pilot-add-den" aria-label="'+esc(t.add+' · '+t.cave+' '+(i+1))+'">+</button></div></div>').join('');
+ const animals=Array.from({length:p.total},(_,i)=>'<button type="button" class="drag-animal" draggable="true" id="div-animal-'+i+'" aria-label="'+esc(t.animal)+' '+(i+1)+'">'+divisionSquirrel()+'</button>').join('');
+ return '<h3>'+p.q+'</h3><p class="drag-note">'+esc(t.share)+'</p><div class="den-forest">'+divisionForestArt()+'<div class="den-glade"><div id="divBankLabel" class="drop-label pilot-div-meter" aria-live="polite"></div><div id="divBank" class="animal-bank pilot-div-bank">'+animals+'</div></div><div id="divGroups" class="pilot-div-groups" style="--dens:'+p.groups+'">'+pots+'</div></div><div class="drag-actions"><button type="button" class="button" id="checkDiv">'+esc(t.check)+'</button><button type="button" class="button alt" id="resetDiv">'+esc(t.reset)+'</button></div>';
 }
 function bindDivisionAnimals(){
- const p=state.quiz,bank=document.getElementById('divBank'),groups=[...document.querySelectorAll('.div-drop')];if(!bank||!groups.length)return;
- const count=g=>g.querySelectorAll('.drag-animal').length;
- const refresh=()=>groups.forEach((g,i)=>{g.querySelector('.div-count').textContent=`Hule ${i+1} · ${count(g)}`;});
- const move=(el,to)=>{if(answeringFeedback||!el||!to)return;to.appendChild(el);refresh();};
- groups.forEach(g=>{g.addEventListener('click',e=>{if(e.target.closest('.drag-animal'))return;move(bank.querySelector('.drag-animal'),g)});g.addEventListener('dragover',e=>e.preventDefault());g.addEventListener('drop',e=>{e.preventDefault();const el=document.getElementById(e.dataTransfer.getData('text/plain'));if(el?.classList.contains('drag-animal'))move(el,g)});});
- bank.addEventListener('dragover',e=>e.preventDefault());bank.addEventListener('drop',e=>{e.preventDefault();const el=document.getElementById(e.dataTransfer.getData('text/plain'));if(el?.classList.contains('drag-animal'))move(el,bank)});
- document.querySelectorAll('#divBank .drag-animal').forEach(el=>{el.addEventListener('click',()=>move(el,el.parentElement===bank?groups.find(g=>count(g)<p.size)||groups[0]:bank));el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.id));});
- document.getElementById('checkDiv').onclick=()=>{const good=groups.every(g=>count(g)===p.size)&&bank.querySelectorAll('.drag-animal').length===0;answer(good?p.correct:-999);};
- document.getElementById('resetDiv').onclick=()=>{groups.forEach(g=>[...g.querySelectorAll('.drag-animal')].forEach(el=>bank.appendChild(el)));refresh()};refresh();
+ const p=state.quiz,bank=$('divBank'),groups=[...document.querySelectorAll('.div-drop')],t=pilotText();if(!bank||!groups.length)return;
+ const animals=[...bank.querySelectorAll('.drag-animal')],count=g=>g.querySelectorAll('.drag-animal').length;
+ const slots=Array.isArray(p.divSlots)&&p.divSlots.length===p.total?[...p.divSlots]:animals.map(()=>-1);
+ animals.forEach((a,i)=>{if(groups[slots[i]])groups[slots[i]].appendChild(a)});
+ const refresh=()=>{
+  const n=count(bank);$('divBankLabel').textContent=t.forest+': '+n;
+  bank.classList.toggle('pilot-div-empty',!n);
+  groups.forEach((g,i)=>{
+   const m=count(g);
+   g.querySelector('.div-count').textContent=t.cave+' '+(i+1)+' · '+m;
+   g.querySelector('.pilot-add-den').disabled=n===0;
+   g.classList.toggle('dv-needs-check',!!p.divIncorrect&&m!==p.size);
+  });
+  // When complete, the check button can evaluate unequal groups and give feedback.
+  $('checkDiv').disabled=n!==0;
+ };
+ const clear=()=>{p.divIncorrect=false;state.feedback='';const f=document.querySelector('.answer-feedback');if(f)f.textContent='';};
+ const move=(el,to)=>{
+  if(answeringFeedback||!animals.includes(el)||!to||to===el.parentElement)return;
+  to.appendChild(el);slots[animals.indexOf(el)]=groups.indexOf(to);p.divSlots=[...slots];clear();refresh();
+ };
+ const drop=(zone,dest)=>{zone.addEventListener('dragover',e=>e.preventDefault());zone.addEventListener('drop',e=>{e.preventDefault();move($(e.dataTransfer.getData('text/plain')),dest)})};
+ groups.forEach(g=>{g.addEventListener('click',e=>{if(e.target.closest('.drag-animal'))return;move(bank.querySelector('.drag-animal'),g)});drop(g,g)});
+ drop(bank,bank);
+ animals.forEach(el=>{el.addEventListener('click',()=>move(el,el.parentElement===bank?groups.reduce((a,b)=>count(b)<count(a)?b:a):bank));el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.id));});
+ $('checkDiv').onclick=()=>{if(answeringFeedback||count(bank))return;const good=pilotShareGood(groups.map(count),p.total,p.size,count(bank));p.divIncorrect=!good;answer(good?p.correct:-999);};
+ $('resetDiv').onclick=()=>{if(answeringFeedback)return;animals.forEach(el=>bank.appendChild(el));slots.fill(-1);p.divSlots=[...slots];clear();refresh()};
+ refresh();
 }
 
 function equalGroupsHTML(p){
@@ -2975,53 +3109,117 @@ function bindCoordinates(){
 }
 
 
+const GEO585 = {
+ da:{
+  tri:'Hvad er trekantens areal?', triDo:'Brug grundlinjen og den stiplede højde. Vælg arealet.', triHelp:'To ens trekanter kan danne et parallelogram. Gang grundlinje med den vinkelrette højde, og del med 2.', base:'Grundlinje',height:'Højde',
+  compound:'Hvor stort er det L-formede skovbed?',compoundDo:'Tæl hvert felt én gang, eller del bedet i to rektangler. Vælg arealet.',compoundHelp:'Find arealet af hver del, og læg delene sammen.',compoundDescription:'Nederst er kun feltet længst til venstre med i figuren i hver række.',horizontal:'Del vandret',vertical:'Del lodret',copy:'Byg den samme sammensatte figur.',look:'Se på figuren',build:'Byg den her',copyDo:'Tryk på felterne for at kopiere figuren. Tryk så på Tjek.',copyHelp:'Del figuren op i mindre stykker. Kopiér ét stykke ad gangen.',erase:'Visk ud',
+  rect:'Giv skovbedet det rigtige areal.',goal:'Mål',sq:'kvadratfelter',width:'bredde',depth:'dybde',tall:'højde',rectDo:'Brug + og − til at ændre bredde og højde. Tjek, når arealet passer.',area:'Areal',edge:'Omkreds',units:'længdeenheder',rectHelp:'Areal er felterne inden i bedet. Omkreds er længden hele vejen rundt.',
+  box:'Byg en kasse til skovboden.',boxDo:'Tryk på + i hvert felt. Vælg Næste lag, når laget er fyldt. Tjek, når hele kassen er fuld.',layer:'Lag',of:'af',prev:'Forrige lag',next:'Næste lag',row:'række',column:'kolonne',rotate:'Drej modellen',clear:'Tøm kassen',count:'klodser placeret',check:'Tjek',view:'Bygget kasse set',views:['forfra','fra højre','bagfra','fra venstre'],boxHelp:'Fyld alle felter i hvert lag. Brug pileknapperne til at se, om du har fyldt alle lag.',
+  number:'Hvor mange klodser i hele kassen?',numberDo:'Se på ét lag, og læs, hvor mange ens lag der er. Vælg antallet i hele kassen.',oneLayer:'Ét lag',equalLayers:'ens lag i alt',cubeUnits:'klodser',numberHelp:'Tæl klodserne i ét lag, og gang med antallet af ens lag.'
+ },
+ en:{
+  tri:'What is the area of the triangle?',triDo:'Use the base and the dotted height. Choose the area.',triHelp:'Two identical triangles can form a parallelogram. Multiply the base by the perpendicular height, then divide by 2.',base:'Base',height:'Height',
+  compound:'What is the area of the L-shaped forest bed?',compoundDo:'Count each square once or split the bed into two rectangles. Choose the area.',compoundHelp:'Find the area of each part, then add the parts.',compoundDescription:'In the lower rows, only the leftmost square is part of the shape.',horizontal:'Split horizontally',vertical:'Split vertically',copy:'Build the same compound shape.',look:'Look at the shape',build:'Build it here',copyDo:'Select the squares to copy the shape. Then select Check.',copyHelp:'Break the shape into smaller pieces. Copy one piece at a time.',erase:'Clear',
+  rect:'Give the forest bed the right area.',goal:'Goal',sq:'square units',width:'width',depth:'depth',tall:'height',rectDo:'Use + and − to change the width and height. Check when the area matches.',area:'Area',edge:'Perimeter',units:'length units',rectHelp:'Area is the squares inside the bed. The perimeter is the length all the way around it.',
+  box:'Build a box for the forest shop.',boxDo:'Select + in every square. Choose Next layer when it is full. Check when the whole box is full.',layer:'Layer',of:'of',prev:'Previous layer',next:'Next layer',row:'row',column:'column',rotate:'Turn the model',clear:'Empty the box',count:'cubes placed',check:'Check',view:'Built box viewed',views:['from the front','from the right','from the back','from the left'],boxHelp:'Fill every square in each layer. Use the arrow buttons to see whether you have filled every layer.',
+  number:'How many cubes in the whole box?',numberDo:'Look at one layer and read how many identical layers there are. Choose the number for the whole box.',oneLayer:'One layer',equalLayers:'identical layers in total',cubeUnits:'cubes',numberHelp:'Count the cubes in one layer and multiply by the number of identical layers.'
+ },
+ es:{
+  tri:'¿Cuál es el área del triángulo?',triDo:'Usa la base y la altura punteada. Elige el área.',triHelp:'Dos triángulos iguales pueden formar un paralelogramo. Multiplica la base por la altura perpendicular y divide entre 2.',base:'Base',height:'Altura',
+  compound:'¿Cuál es el área del huerto en forma de L?',compoundDo:'Cuenta cada casilla una vez o divide el huerto en dos rectángulos. Elige el área.',compoundHelp:'Halla el área de cada parte y suma las dos áreas.',compoundDescription:'En las filas inferiores, solo la primera casilla de la izquierda forma parte de la figura.',horizontal:'Dividir horizontalmente',vertical:'Dividir verticalmente',copy:'Construye la misma figura compuesta.',look:'Mira la figura',build:'Constrúyela aquí',copyDo:'Marca las casillas para copiar la figura. Luego pulsa Comprobar.',copyHelp:'Divide la figura en piezas más pequeñas. Copia una pieza a la vez.',erase:'Borrar',
+  rect:'Dale al huerto del bosque el área indicada.',goal:'Meta',sq:'unidades cuadradas',width:'ancho',depth:'profundidad',tall:'altura',rectDo:'Usa + y − para cambiar el ancho y la altura. Comprueba cuando el área coincida.',area:'Área',edge:'Perímetro',units:'unidades de longitud',rectHelp:'El área son las casillas dentro del huerto. El perímetro es la longitud de todo el borde.',
+  box:'Construye una caja para la tienda del bosque.',boxDo:'Pulsa + en cada casilla. Elige Siguiente capa cuando esté llena. Comprueba cuando se llene toda la caja.',layer:'Capa',of:'de',prev:'Capa anterior',next:'Siguiente capa',row:'fila',column:'columna',rotate:'Girar el modelo',clear:'Vaciar la caja',count:'cubos colocados',check:'Comprobar',view:'Caja construida vista',views:['desde delante','desde la derecha','desde detrás','desde la izquierda'],boxHelp:'Llena todas las casillas de cada capa. Usa los botones con flechas para ver si has llenado todas las capas.',
+  number:'¿Cuántos cubos hay en toda la caja?',numberDo:'Mira una capa y lee cuántas capas iguales hay. Elige el total de la caja.',oneLayer:'Una capa',equalLayers:'capas iguales en total',cubeUnits:'cubos',numberHelp:'Cuenta los cubos de una capa y multiplica por el número de capas iguales.'
+ }
+};
+const gs585=()=>GEO585[currentLang]||GEO585.da;
+const geo585Text=(p,q,hint)=>Object.defineProperties(p,{q:{enumerable:true,get:()=>gs585()[q]},hint:{enumerable:true,get:()=>gs585()[hint]}});
+function tri585(p) {
+ const z=gs585(), k=Math.min(144/p.b,81/p.h);
+ const mid=153, a=mid-p.b*k/2,b=mid+p.b*k/2, by=123, cy=by-p.h*k;
+ const cx=a+p.offset*p.b*k;
+ const tr=(x,y)=>p.flip?[306-x,164-y]:[x,y];
+ const pts=(x,y)=>tr(x,y).join(',');
+ const [hx,hy]=tr(cx,cy+p.h*k/2);
+ const [tx,ty]=tr(mid,by+19);
+ const sign=cx>=b?-1:1,s=9, dx=p.offset>=1?1:-1;
+ return `<svg viewBox="0 0 306 164" class="g585-tri" role="img" aria-label="${z.base}: ${p.b} cm. ${z.height}: ${p.h} cm.">
+  <polygon points="${pts(a,by)} ${pts(b,by)} ${pts(cx,cy)}" fill="#c6df9f" stroke="#356651" stroke-width="2.5"/>
+  ${cx>b||cx<a?`<polyline points="${pts(cx,by)} ${pts(dx>0?b:a,by)}" fill="none" stroke="#425b48" stroke-dasharray="4 3"/>`:''}
+  <polyline points="${pts(cx,cy)} ${pts(cx,by)}" fill="none" stroke="#a64721" stroke-width="2.6" stroke-dasharray="5 3"/>
+  <polyline points="${pts(cx,by-s)} ${pts(cx+sign*s,by-s)} ${pts(cx+sign*s,by)}" fill="none" stroke="#a64721" stroke-width="1.8"/>
+  <text x="${tx}" y="${ty+5}" text-anchor="middle" fill="#174130" font-weight="700">${p.b} cm</text>
+  <text x="${hx+(p.flip?-1:1)*(cx>mid?10:-10)}" y="${hy+5}" text-anchor="${(p.flip?cx<=mid:cx>mid)?'start':'end'}" fill="#87370f" font-weight="700">${p.h} cm</text>
+ </svg>`;
+}
+
 function areaVolumeProblem(id){
  if(id==='G27'||id==='G28'){
   const w=rq(2,5),h=rq(2,4);
   return {interaction:'areavolume',mode:'area',id,w,h,correct:1,q:id==='G27'?'Farvelæg det samme areal som den viste figur.':'Byg et rektangel med den viste bredde og højde.',hint:'Hvert lille kvadrat tæller én kvadratenhed. Areal er antal dækkede felter.'};
  }
  const w=rq(2,4),h=rq(2,3),d=rq(2,3);
- return {interaction:'areavolume',mode:'volume',id,w,h,d,correct:w*h*d,q:id==='G32'?'Hvor mange små klodser fylder hele kassen?':'Find kassens rumfang i kubikenheder.',hint:'Tæl klodser i hvert lag og gang med antallet af lag.'};
+ const layer=w*h,correct=layer*d;
+ const read=state.quiz?.id===id&&state.quiz.mode==='volume';
+ if(read){
+   const choices=[layer,correct,layer+d,correct+layer].map(x=>[x,Math.random()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+   return geo585Text({interaction:'areavolume',mode:'volumeRead',id,w,h,d,correct,choices},'number','numberHelp');
+ }
+ return geo585Text({interaction:'areavolume',mode:'volume',id,w,h,d,correct},'box','boxHelp');
 }
 function areaVolumeHTML(p){
  if(p.mode==='area'){
+  const z=fenceText();
   const target=Array.from({length:32},(_,i)=>{const x=i%8,y=Math.floor(i/8);return `<div class="geo-build-cell ${x<p.w&&y<p.h?'active':''}" aria-hidden="true"></div>`}).join('');
-  const cells=Array.from({length:32},(_,i)=>`<button class="geo-build-cell" type="button" data-area-cell="${i}" aria-label="Farvelæg felt ${i+1}" aria-pressed="false"></button>`).join('');
-  return `<div class="gg-game"><h3>${p.q}</h3><p class="gm-status">Se figuren: ${p.w} felter bred · ${p.h} felter høj</p><div class="geo-build">${target}</div><p class="gm-status">Byg figuren nedenunder:</p><div class="geo-build">${cells}</div><p class="gm-status" id="geoAreaCount">0 felter farvet</p><div class="geo-build-actions"><button class="button" id="geoAreaCheck">Tjek</button><button class="button alt" id="geoAreaReset">Visk ud</button></div></div>`;
+  const cells=Array.from({length:32},(_,i)=>`<button class="geo-build-cell" type="button" data-area-cell="${i}" aria-label="${z[22]} ${i+1}" aria-pressed="false"></button>`).join('');
+  return `<div class="gg-game"><h3>${p.q}</h3><p class="gm-status">${z[20]}: ${p.w} × ${p.h}</p><div class="geo-build">${target}</div><p class="gm-status">${z[21]}:</p><div class="geo-build">${cells}</div><p class="gm-status" id="geoAreaCount" aria-live="polite">0 ${z[19]}</p><div class="geo-build-actions"><button class="button" id="geoAreaCheck">${z[17]}</button><button class="button alt" id="geoAreaReset">${z[18]}</button></div></div>`;
  }
 
- // Eleven bygger selv kassen lag for lag. Intet facit afsløres før svar.
- return `<div class="gg-game"><h3>${p.q}</h3>
- <p class="gm-status">Byg en kasse: ${p.w} bred · ${p.h} dyb · ${p.d} lag høj</p>
- <p class="hint">Tryk på felterne for at lægge en klods. Skift lag med pilene.</p>
- <div class="geo-build-actions"><button type="button" class="button alt" id="cubePrev">← Forrige lag</button><strong id="cubeLayerLabel">Lag 1 af ${p.d}</strong><button type="button" class="button alt" id="cubeNext">Næste lag →</button></div>
- <div id="cubeBuildArea" class="cube-build-area" role="group" aria-label="Byg klodser i dette lag"></div>
- <div class="geo-build-actions"><button type="button" class="button alt" id="cubeRotate">↻ Drej modellen</button><button type="button" class="button alt" id="cubeClear">Tøm kassen</button></div>
- <div id="cubeView" class="cube-perspective" aria-label="Oversigt over klodser"></div>
- <p class="gm-status" id="cubeCount" aria-live="polite">0 klodser placeret</p>
- <button type="button" class="button" id="cubeCheck">Tjek min kasse</button></div>`;
-
+ const z=gs585();
+ if(p.mode==='volumeRead'){
+  const cells=Array.from({length:p.w*p.h},()=>'<span aria-hidden="true"></span>').join('');
+  return `<div class="gg-game g585-mission"><h3>${p.q}</h3><p class="hint">${z.numberDo}</p>
+   <div class="g585-layer-card"><strong>${z.oneLayer}</strong><div class="g585-layer" style="--cells:${p.w}" role="img" aria-label="${z.width}: ${p.w} · ${z.depth}: ${p.h}">${cells}</div></div>
+   <p class="gm-status">${p.d} ${z.equalLayers}</p>
+   <div class="gm-btns">${p.choices.map(n=>`<button type="button" class="button" data-volume-answer="${n}">${n} ${z.cubeUnits}</button>`).join('')}</div></div>`;
+ }
+ return `<div class="gg-game g585-mission"><h3>${p.q}</h3>
+ <p class="gm-status">${z.width}: ${p.w} · ${z.depth}: ${p.h} · ${z.tall}: ${p.d}</p>
+ <p class="hint">${z.boxDo}</p>
+ <p class="gm-status" id="cubeLayerLabel" aria-live="polite"></p>
+ <div id="cubeBuildArea" class="cube-build-area" role="group" aria-labelledby="cubeLayerLabel"></div>
+ <div class="geo-build-actions"><button type="button" class="button alt" id="cubePrev">← ${z.prev}</button><button type="button" class="button alt" id="cubeNext">${z.next} →</button></div>
+ <p class="gm-status" id="cubeCount" aria-live="polite"></p>
+ <button type="button" class="button" id="cubeCheck">${z.check}</button>
+ <div id="cubeView" class="cube-perspective" aria-hidden="true"></div>
+ <div class="geo-build-actions"><button type="button" class="button alt" id="cubeRotate">↻ ${z.rotate}</button><button type="button" class="button alt" id="cubeClear">${z.clear}</button></div></div>`;
 }
 function bindAreaVolume(){
  const p=state.quiz;
+ if(p.mode==='volumeRead'){
+  document.querySelectorAll('[data-volume-answer]').forEach(btn=>btn.onclick=()=>answer(Number(btn.dataset.volumeAnswer)));
+  return;
+ }
  if(p.mode==='volume'){
-  // Alle celler er adresseret entydigt med (x,y,z), også efter rotation.
-  const filled=new Set();let layer=0,turn=0;
+  const z=gs585(), m=p.cubes||(p.cubes={filled:new Set(),layer:0,turn:0});
+  const filled=m.filled;
   const key=(x,y,z)=>`${x},${y},${z}`;
+  const area=document.getElementById('cubeBuildArea'),view=document.getElementById('cubeView');
+  area.style.gridTemplateColumns=`repeat(${p.w}, minmax(0,1fr))`;
+  area.innerHTML=Array.from({length:p.w*p.h},(_,i)=>
+     `<button type="button" class="cube-cell" data-cube-x="${i%p.w}" data-cube-y="${Math.floor(i/p.w)}"></button>`).join('');
+  const cells=[...area.querySelectorAll('[data-cube-x]')];
   const render=()=>{
-   const area=document.getElementById('cubeBuildArea'),view=document.getElementById('cubeView');
-   if(!area||!view)return;
-   document.getElementById('cubeLayerLabel').textContent=`Lag ${layer+1} af ${p.d}`;
-   area.style.gridTemplateColumns=`repeat(${p.w}, minmax(0,1fr))`;
-   area.innerHTML=Array.from({length:p.w*p.h},(_,i)=>{
-    const x=i%p.w,y=Math.floor(i/p.w),yes=filled.has(key(x,y,layer));
-    return `<button type="button" class="cube-cell ${yes?'occupied':''}" data-cube-x="${x}" data-cube-y="${y}" aria-label="Lag ${layer+1}, række ${y+1}, kolonne ${x+1}" aria-pressed="${yes}">${yes?'■':'+'}</button>`;
-   }).join('');
-   area.querySelectorAll('[data-cube-x]').forEach(btn=>btn.onclick=()=>{
-    if(answeringFeedback)return;
-    const x=Number(btn.dataset.cubeX),y=Number(btn.dataset.cubeY),k=key(x,y,layer);
-    if(filled.has(k))filled.delete(k);else filled.add(k);
-    render();
+   const {layer,turn}=m;
+   const label=`${z.layer} ${layer+1} ${z.of} ${p.d}`;
+   const heading=document.getElementById('cubeLayerLabel');
+   if(heading.textContent!==label)heading.textContent=label;
+   cells.forEach(btn=>{
+    const x=Number(btn.dataset.cubeX),y=Number(btn.dataset.cubeY),yes=filled.has(key(x,y,layer));
+    btn.classList.toggle('occupied',yes);
+    btn.setAttribute('aria-label',`${z.layer} ${layer+1}, ${z.row} ${y+1}, ${z.column} ${x+1}`);
+    btn.setAttribute('aria-pressed',String(yes));
+    btn.textContent=yes?'■':'+';
    });
    const width=turn%2?p.h:p.w,depth=turn%2?p.w:p.h;
    const rotated=(x,y)=>turn===0?[x,y]:turn===1?[p.h-1-y,x]:turn===2?[p.w-1-x,p.h-1-y]:[y,p.w-1-x];
@@ -3030,15 +3228,22 @@ function bindAreaVolume(){
      const [rx,ry]=rotated(x,y);cubes.push({rx,ry,z});
    }
    cubes.sort((a,b)=>a.z-b.z||a.ry-b.ry||a.rx-b.rx);
-   view.innerHTML=`<div class="cube-perspective-label">Set fra ${['forfra','højre','bagfra','venstre'][turn]}</div><div class="cube-stack" style="--cw:${width};--cd:${depth};--ch:${p.d}">${cubes.map(({rx,ry,z})=>`<span class="cube-block" style="--cx:${rx};--cy:${ry};--cz:${z}"></span>`).join('')}</div>`;
-   document.getElementById('cubeCount').textContent=`${filled.size} klodser placeret`;
+   view.innerHTML=`<div class="cube-perspective-label">${z.view} ${z.views[turn]}</div><div class="cube-stack" style="--cw:${width};--cd:${depth};--ch:${p.d}">${cubes.map(({rx,ry,z})=>`<span class="cube-block" style="--cx:${rx};--cy:${ry};--cz:${z}"></span>`).join('')}</div>`;
+   document.getElementById('cubeCount').textContent=`${filled.size} ${z.count}`;
    document.getElementById('cubePrev').disabled=layer===0;
    document.getElementById('cubeNext').disabled=layer===p.d-1;
   };
-  document.getElementById('cubePrev').onclick=()=>{layer=Math.max(0,layer-1);render()};
-  document.getElementById('cubeNext').onclick=()=>{layer=Math.min(p.d-1,layer+1);render()};
-  document.getElementById('cubeRotate').onclick=()=>{turn=(turn+1)%4;render()};
-  document.getElementById('cubeClear').onclick=()=>{filled.clear();layer=0;render()};
+  cells.forEach(btn=>btn.onclick=()=>{
+   if(answeringFeedback)return;
+   const k=key(Number(btn.dataset.cubeX),Number(btn.dataset.cubeY),m.layer);
+   if(filled.has(k))filled.delete(k);else filled.add(k);
+   render();
+  });
+  const switchLayer=delta=>{if(answeringFeedback)return;m.layer=Math.max(0,Math.min(p.d-1,m.layer+delta));render();cells[0].focus()};
+  document.getElementById('cubePrev').onclick=()=>switchLayer(-1);
+  document.getElementById('cubeNext').onclick=()=>switchLayer(1);
+  document.getElementById('cubeRotate').onclick=()=>{if(!answeringFeedback){m.turn=(m.turn+1)%4;render()}};
+  document.getElementById('cubeClear').onclick=()=>{if(!answeringFeedback){filled.clear();m.layer=0;render()}};
   document.getElementById('cubeCheck').onclick=()=>{
    // Mål er en helt fyldt kasse, ikke blot samme antal klodser.
    const right=filled.size===p.w*p.h*p.d;
@@ -3048,10 +3253,11 @@ function bindAreaVolume(){
  }
 
  const cells=[...document.querySelectorAll('[data-area-cell]')];
- const count=()=>{const n=cells.filter(c=>c.classList.contains('active')).length;document.getElementById('geoAreaCount').textContent=n+' felter farvet';return n};
+ const count=()=>{const n=cells.filter(c=>c.classList.contains('active')).length;document.getElementById('geoAreaCount').textContent=n+' '+fenceText()[19];return n};
  cells.forEach(b=>b.onclick=()=>{if(answeringFeedback)return;b.classList.toggle('active');b.setAttribute('aria-pressed',String(b.classList.contains('active')));count()});
  document.getElementById('geoAreaCheck').onclick=()=>{
-  const correct=cells.every((b,i)=>{const x=i%8,y=Math.floor(i/8);return b.classList.contains('active')===(x<p.w&&y<p.h)});
+  const indices=cells.flatMap((b,i)=>b.classList.contains('active')?[i]:[]);
+  const correct=fenceAreaCorrect(p.id,indices,p.w,p.h);
   answer(correct?1:0)
  };
  document.getElementById('geoAreaReset').onclick=()=>{cells.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});count()};
@@ -3086,37 +3292,55 @@ function compositeGeometryProblem(id){
   const b=rq(2,6)*2,h=rq(2,5),correct=b*h/2;
   const options=[correct,correct*2,correct+h].filter((v,i,a)=>a.indexOf(v)===i);
   while(options.length<3)options.push(correct+options.length+2);
-  return {interaction:'geomarea',mode:'triangle',b,h,correct,choices:options.sort(()=>Math.random()-.5),
-   q:'Hvad er trekantens areal?',hint:'To ens trekanter kan danne et rektangel. Trekanten fylder halvdelen.'};
+  return geo585Text({interaction:'geomarea',mode:'triangle',b,h,offset:[0,.4,1.22][rq(0,2)],flip:rq(0,1)===1,correct,choices:options.sort(()=>Math.random()-.5)},'tri','triHelp');
  }
  // Sammensat L-figur. Eleven farver præcis de samme felter som modellen.
  const w=rq(2,4),h=rq(2,3),extra=rq(1,3);
  const target=[];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)target.push(y*7+x);
  for(let y=h;y<h+extra;y++)target.push(y*7);
- return {interaction:'geomarea',mode:'composite',target,correct:1,q:'Byg den samme sammensatte figur.',
-  hint:'En sammensat figur består af flere figurer. Farvelæg de samme felter som i modellen.'};
+ if(state.quiz?.id===id&&state.quiz.mode==='composite'){
+  const correct=w*h+extra;
+  const choices=[correct,w*(h+extra),correct+(w*(h+extra)===correct+1?2:1)].map(n=>[n,Math.random()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+  return geo585Text({interaction:'geomarea',mode:'compoundRead',id,w,h,extra,target,correct,choices},'compound','compoundHelp');
+ }
+ return geo585Text({interaction:'geomarea',mode:'composite',id,target,correct:1},'copy','copyHelp');
 }
 function geometryAreaHTML(p){
+ const z=gs585();
+ if(p.mode==='compoundRead'){
+  const target=new Set(p.target);
+  const cells=Array.from({length:p.w*(p.h+p.extra)},(_,i)=>{
+   const x=i%p.w,y=Math.floor(i/p.w),on=target.has(y*7+x);
+   return `<span aria-hidden="true" class="${on?'on':''}" data-parta="${y<p.h?'one':'two'}" data-partb="${x===0?'one':'two'}"></span>`;
+  }).join('');
+  return `<div class="gg-game g585-mission"><h3>${p.q}</h3><p class="hint">${z.compoundDo}</p>
+   <div class="g585-layer g585-compound" id="compound585" data-cut="none" style="--cells:${p.w}" role="img" aria-label="${z.width}: ${p.w} · ${z.tall}: ${p.h} + ${p.extra}. ${z.compoundDescription}">${cells}</div>
+   <div class="gm-btns"><button type="button" class="button alt" data-cut585="a" aria-pressed="false">${z.horizontal}</button><button type="button" class="button alt" data-cut585="b" aria-pressed="false">${z.vertical}</button></div>
+   <div class="gm-btns">${p.choices.map(n=>`<button type="button" class="button" data-geo-area-answer="${n}">${n} ${z.sq}</button>`).join('')}</div></div>`;
+ }
  if(p.mode==='triangle'){
-  return `<div class="gg-game"><h3>${p.q}</h3><svg viewBox="0 0 300 190" role="img" aria-label="Trekant med grundlinje ${p.b} og højde ${p.h}" style="display:block;width:100%;max-width:390px;margin:auto">
-   <polygon points="40,145 260,145 40,25" fill="#78bca5" stroke="#367d68" stroke-width="3"/>
-   <line x1="40" y1="25" x2="40" y2="145" stroke="#e98533" stroke-width="3" stroke-dasharray="5 3"/>
-   <text x="150" y="166" text-anchor="middle" font-size="18" fill="currentColor">${p.b} cm</text>
-   <text x="12" y="89" font-size="16" fill="currentColor">${p.h} cm</text></svg>
+  return `<div class="gg-game g585-mission"><h3>${p.q}</h3><p class="hint">${z.triDo}</p>${tri585(p)}
    <div class="gm-btns">${p.choices.map(v=>`<button type="button" class="button" data-geo-area-answer="${v}">${v} cm²</button>`).join('')}</div></div>`;
  }
  const target=new Set(p.target),cols=7,rows=6;
  const make=(editable)=>Array.from({length:cols*rows},(_,i)=>editable?
- `<button type="button" class="geo-build-cell" data-compose="${i}" aria-label="Felt ${i+1}" aria-pressed="false"></button>`:
+ `<button type="button" class="geo-build-cell" data-compose="${i}" aria-label="${fenceText()[22]} ${i+1}" aria-pressed="false"></button>`:
  `<div class="geo-build-cell ${target.has(i)?'active':''}" aria-hidden="true"></div>`).join('');
- return `<div class="gg-game"><h3>${p.q}</h3><p class="gm-status">Se på figuren</p><div class="geo-build" style="grid-template-columns:repeat(${cols},1fr)">${make(false)}</div><p class="gm-status">Byg den her</p>
+ return `<div class="gg-game g585-mission"><h3>${p.q}</h3><p class="hint">${z.copyDo}</p><p class="gm-status">${z.look}</p><div class="geo-build" style="grid-template-columns:repeat(${cols},1fr)">${make(false)}</div><p class="gm-status">${z.build}</p>
  <div class="geo-build" style="grid-template-columns:repeat(${cols},1fr)">${make(true)}</div>
- <div class="geo-build-actions"><button type="button" class="button" id="composeCheck">Tjek</button><button type="button" class="button alt" id="composeReset">Visk ud</button></div></div>`;
+ <div class="geo-build-actions"><button type="button" class="button" id="composeCheck">${z.check}</button><button type="button" class="button alt" id="composeReset">${z.erase}</button></div></div>`;
 }
 function bindGeometryArea(){
  const p=state.quiz;
- if(p.mode==='triangle'){
+ if(p.mode==='compoundRead'){
+  const grid=document.getElementById('compound585');
+  const cuts=[...document.querySelectorAll('[data-cut585]')];
+  const mark=cut=>{grid.dataset.cut=cut;cuts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cut585===cut)))};
+  mark(p.cut||'none');
+  cuts.forEach(btn=>btn.onclick=()=>{if(!answeringFeedback){p.cut=btn.dataset.cut585;mark(p.cut)}});
+ }
+ if(p.mode==='triangle'||p.mode==='compoundRead'){
   document.querySelectorAll('[data-geo-area-answer]').forEach(b=>b.onclick=()=>answer(Number(b.dataset.geoAreaAnswer)));
   return;
  }
@@ -3129,23 +3353,28 @@ function bindGeometryArea(){
 
 function geometryExploreProblem(id){
  const x=rq(2,5),y=rq(2,5);
- if(id==='G31')return {interaction:'geoexplore',mode:'rectangle',x,y,correct:1,q:'Byg et rektangel med det viste areal.',hint:'Areal = bredde × højde. Omkreds = 2 × (bredde + højde). To rektangler kan have samme areal, men forskellig omkreds.'};
+ if(id==='G31')return geo585Text({interaction:'geoexplore',mode:'rectangle',x,y,correct:1},'rect','rectHelp');
  if(id==='G37')return {interaction:'geoexplore',mode:'scale',factor:rq(2,4),target:rq(2,5),correct:1,q:'Brug målestoksforholdet til at finde den virkelige længde.',hint:'Målestok 1:n betyder, at én enhed på tegningen svarer til n enheder i virkeligheden.'};
  const r=rq(2,6);
  return {interaction:'geoexplore',mode:id==='G39'?'circle':'circlearea',radius:r,correct:1,q:id==='G39'?'Indstil cirklens radius.':'Undersøg hvordan cirklens areal vokser.',hint:'Diameter = 2 × radius. Omkreds = 2 × π × radius. Areal = π × radius².'};
 }
 function geometryExploreHTML(p){
- if(p.mode==='rectangle')return `<div class="gg-game"><h3>${p.q}</h3><p class="gm-status">Mål: ${p.x*p.y} kvadratfelter</p><div class="gm-btns"><button class="button alt" id="exWMinus">− bredde</button><button class="button alt" id="exWPlus">+ bredde</button><button class="button alt" id="exHMinus">− højde</button><button class="button alt" id="exHPlus">+ højde</button></div><p class="gm-status" id="exDims"></p><div id="exRect" class="explore-rectangle"></div><p id="exStats" class="gm-status" aria-live="polite"></p><button class="button" id="exCheck">Tjek rektangel</button></div>`;
+ if(p.mode==='rectangle'){
+  const z=gs585();
+  return `<div class="gg-game g585-mission"><h3>${p.q}</h3><p class="gm-status">${z.goal}: ${p.x*p.y} ${z.sq}</p><p class="hint">${z.rectDo}</p><div class="gm-btns"><button class="button alt" id="exWMinus">− ${z.width}</button><button class="button alt" id="exWPlus">+ ${z.width}</button><button class="button alt" id="exHMinus">− ${z.tall}</button><button class="button alt" id="exHPlus">+ ${z.tall}</button></div><p class="gm-status" id="exDims"></p><div id="exRect" class="explore-rectangle"></div><p id="exStats" class="gm-status" aria-live="polite"></p><button class="button" id="exCheck">${z.check}</button></div>`;
+ }
  if(p.mode==='scale')return `<div class="gg-game"><h3>${p.q}</h3><p class="gm-status">Målestok 1:${p.factor} · ${p.target} cm på tegningen</p><div class="explore-rule" id="exRule"></div><p class="gm-status" id="exLength" aria-live="polite"></p><div class="gm-btns"><button class="button alt" id="exMinus">− 1 cm</button><button class="button alt" id="exPlus">+ 1 cm</button><button class="button" id="exCheck">Tjek længde</button></div></div>`;
  return `<div class="gg-game"><h3>${p.q}</h3><p class="gm-status">Mål: radius ${p.radius} cm</p><div class="gm-btns"><button class="button alt" id="exMinus">− radius</button><button class="button alt" id="exPlus">+ radius</button></div><svg viewBox="0 0 300 240" style="width:100%;max-width:340px;display:block;margin:auto" aria-label="Cirkel med radius" role="img"><circle id="exCircle" cx="150" cy="114" r="32" fill="#b6ded2" stroke="#358d75" stroke-width="3"/><line x1="150" y1="114" x2="182" y2="114" id="exRadiusLine" stroke="#df8739" stroke-width="4"/><circle cx="150" cy="114" r="4" fill="#295b4d"/><text id="exRadiusLabel" x="150" y="214" text-anchor="middle" fill="currentColor" font-size="16"></text></svg><p class="gm-status" id="exStats" aria-live="polite"></p><button class="button" id="exCheck">Tjek cirkel</button></div>`;
 }
 function bindGeometryExplore(){
- const p=state.quiz;let a=p.mode==='rectangle'?2:p.mode==='scale'?1:1,b=2;
+ const p=state.quiz;let a=1,b=1;
  const byId=id=>document.getElementById(id);
  if(p.mode==='rectangle'){
-  const render=()=>{byId('exDims').textContent=`Bredde ${a} · højde ${b}`;byId('exStats').textContent=`Areal ${a*b} felter · omkreds ${2*(a+b)} enheder`;
+  const z=gs585(); [a,b]=p.shape||[1,1];
+  const render=()=>{byId('exDims').textContent=`${z.width}: ${a} · ${z.tall}: ${b}`;byId('exStats').textContent=`${z.area}: ${a*b} ${z.sq} · ${z.edge}: ${2*(a+b)} ${z.units}`;
+   byId('exCheck').disabled=!p.shape;
    const el=byId('exRect');el.style.gridTemplateColumns=`repeat(${a},1fr)`;el.innerHTML=Array.from({length:a*b},()=>'<span class="explore-square"></span>').join('')};
-  [['exWMinus',-1,0],['exWPlus',1,0],['exHMinus',0,-1],['exHPlus',0,1]].forEach(([id,dx,dy])=>byId(id).onclick=()=>{if(answeringFeedback)return;a=Math.max(1,Math.min(9,a+dx));b=Math.max(1,Math.min(9,b+dy));render()});
+  [['exWMinus',-1,0],['exWPlus',1,0],['exHMinus',0,-1],['exHPlus',0,1]].forEach(([id,dx,dy])=>byId(id).onclick=()=>{if(answeringFeedback)return;a=Math.max(1,Math.min(9,a+dx));b=Math.max(1,Math.min(9,b+dy));p.shape=[a,b];render()});
   byId('exCheck').onclick=()=>answer(a*b===p.x*p.y?1:0);render();return;
  }
  if(p.mode==='scale'){
@@ -3499,8 +3728,29 @@ function dataVisualizationProblem(id){
  const counts=Array.from({length:4},()=>rq(1,5));
  return {interaction:'dataviz',mode:'distribution',id,counts,correct:1,
    q:id==='P23'?'Byg et cirkeldiagram ved at registrere alle fire grupper.':id==='P22'?'Find hver gruppes frekvens ved at tælle og registrere.':'Lav en stregtælling over dyrene.',
-   hint:'Hyppighed er antallet. Frekvens er antallet divideret med det samlede antal.'};
+   get hint(){return id==='P09'?pilotText().tallyHint:'Hyppighed er antallet. Frekvens er antallet divideret med det samlede antal.'}};
 }
+const PILOT_TEXT={
+ da:{tally:'Sæt én streg for hvert dyr.',tallyHint:'Tryk én gang på + for hvert dyr. Den femte streg går på tværs.',register:'Tæl dyrene i hver række.',species:['Egern','Kaniner','Ræve','Bjørne'],total:'I alt',freq:'Frekvenser',check:'Tjek',reset:'Start forfra',add:'Tilføj én',remove:'Fjern én',move:'Tryk på en tom plads i billedet.',cave:'Hule',forest:'Dyr i skoven',share:'Tryk på en hule for at flytte ét dyr ind. Du kan også trække et dyr. Tryk på et dyr i hulen for at sende det tilbage.',animal:'Flyt dyr',shareHint:'Fordel alle dyrene, så hver hule har lige mange.',groupHint:'Brug alle dyrene, og byg lige store flokke.'},
+ en:{tally:'Make one tally mark for each animal.',tallyHint:'Tap + once for each animal. The fifth mark crosses the first four.',register:'Count the animals in each row.',species:['Squirrels','Rabbits','Foxes','Bears'],total:'Total',freq:'Relative frequencies',check:'Check',reset:'Start over',add:'Add one',remove:'Remove one',move:'Tap an empty spot in the picture.',cave:'Den',forest:'Animals in the forest',share:'Tap a den to move one animal into it. You can also drag an animal. Tap an animal in a den to send it back.',animal:'Move animal',shareHint:'Use all the animals and put the same number in each den.',groupHint:'Use all the animals to make groups of equal size.'},
+ es:{tally:'Haz una marca por cada animal.',tallyHint:'Toca + una vez por cada animal. La quinta marca cruza las cuatro primeras.',register:'Cuenta los animales de cada fila.',species:['Ardillas','Conejos','Zorros','Osos'],total:'Total',freq:'Frecuencias relativas',check:'Comprobar',reset:'Empezar de nuevo',add:'Añadir uno',remove:'Quitar uno',move:'Toca un lugar vacío en el dibujo.',cave:'Madriguera',forest:'Animales en el bosque',share:'Toca una madriguera para mover un animal. También puedes arrastrarlo. Toca un animal en la madriguera para devolverlo.',animal:'Mover animal',shareHint:'Reparte todos los animales para que haya la misma cantidad en cada madriguera.',groupHint:'Usa todos los animales para formar grupos del mismo tamaño.'}
+};
+const pilotText=()=>PILOT_TEXT[currentLang]||PILOT_TEXT.da;
+function pilotTally(n){
+ return Array.from({length:Math.ceil(n/5)},(_,i)=>{
+  const left=Math.min(5,n-i*5);
+  return '<svg viewBox="0 0 32 28" aria-hidden="true">'+Array.from({length:Math.min(4,left)},(_,j)=>'<path d="M'+(6+6*j)+' 5v18"/>').join('')+(left===5?'<path d="M2 23L29 5"/>':'')+'</svg>';
+ }).join('');
+}
+function pilotDistribution(p){
+ const t=pilotText(),icons=['🐿️','🐇','🦊','🐻'],isTally=p.id==='P09';
+ const items=p.counts.map((v,i)=>'<div class="dv-item pilot-dv"><strong>'+esc(t.species[i])+'</strong><div class="pilot-animals" aria-label="'+esc(t.species[i])+': '+v+'">'+Array.from({length:v},()=>'<span aria-hidden="true">'+icons[i]+'</span>').join('')+'</div><div class="gm-btns"><button type="button" class="button alt" data-dv-minus="'+i+'" aria-label="'+esc(t.remove+' · '+t.species[i])+'">−</button><strong id="dvVal'+i+'" aria-live="polite">0</strong><button type="button" class="button alt" data-dv-plus="'+i+'" aria-label="'+esc(t.add+' · '+t.species[i])+'">+</button></div>'+(isTally?'<div id="dvTally'+i+'" class="pilot-tally" aria-hidden="true"></div>':'<div class="dv-meter"><div id="dvFill'+i+'" class="dv-fill"></div></div>')+'</div>').join('');
+ return '<div class="dv-game"><h3>'+esc(isTally?t.tally:p.q)+'</h3>'+(isTally?'':'<p>'+esc(t.register)+'</p>')+items+'<div class="dv-progress" id="dvTotal" aria-live="polite"></div>'+(isTally?'':'<div id="dvPie" class="dv-pie" role="img"></div>')+'<div class="gm-btns"><button type="button" class="button" id="dvCheck">'+esc(t.check)+'</button><button type="button" class="button alt" id="dvReset">'+esc(t.reset)+'</button></div></div>';
+}
+function pilotShareGood(counts,total,expected,bank){
+ return counts.length>0&&bank===0&&counts.reduce((a,b)=>a+b,0)===total&&counts.every(n=>n===expected);
+}
+
 function dataVisualizationHTML(p){
  if(p.mode==='theory'){
   const options=[p.correct,...[1,2,3,4,5,6].map(n=>Number((n/6*100).toFixed(1))).filter(v=>v!==p.correct)].slice(0,3);
@@ -3511,9 +3761,7 @@ function dataVisualizationHTML(p){
   const chart=Array.from({length:5},(_,i)=>`<div class="dv-item"><div class="dv-label">Dag ${i+1}: ${p.series[i]}</div><div class="dv-meter"><div class="dv-fill" id="dvFill${i}"></div></div><div class="gm-btns"><button class="button alt" data-dv-minus="${i}">−</button><strong id="dvVal${i}">0</strong><button class="button alt" data-dv-plus="${i}">+</button></div></div>`).join('');
   return `<div class="dv-game"><h3>${p.q}</h3><p>Indstil punkternes højde fra dag 1 til 5.</p>${chart}<div class="gm-btns"><button class="button" id="dvCheck">Tjek punkterne</button><button class="button alt" id="dvReset">Nulstil</button></div></div>`;
  }
- const icons=['🐿️','🐇','🦊','🐻'];
- const items=p.counts.map((v,i)=>`<div class="dv-item"><strong>${icons[i]} ${icons[i].repeat(v)}</strong><div class="gm-btns"><button class="button alt" data-dv-minus="${i}">−</button><strong id="dvVal${i}">0</strong><button class="button alt" data-dv-plus="${i}">+</button></div><div class="dv-meter"><div id="dvFill${i}" class="dv-fill"></div></div></div>`).join('');
- return `<div class="dv-game"><h3>${p.q}</h3><p>Registrer antallet i hver gruppe. Diagrammet vokser, når du tæller.</p>${items}<div class="dv-progress" id="dvTotal"></div><div id="dvPie" class="dv-pie" role="img" aria-label="Cirkeldiagram over fordelingerne"></div><div class="gm-btns"><button class="button" id="dvCheck">Tjek data</button><button class="button alt" id="dvReset">Nulstil</button></div></div>`;
+ return pilotDistribution(p);
 }
 function bindDataVisualization(){
  const p=state.quiz;
@@ -3539,15 +3787,16 @@ function bindDataVisualization(){
  const render=()=>{
   vals.forEach((v,i)=>{
    document.getElementById('dvVal'+i).textContent=v;
-   document.getElementById('dvFill'+i).style.width=(v/8*100)+'%';
+   const fill=$('dvFill'+i),tally=$('dvTally'+i);if(fill)fill.style.width=(v/8*100)+'%';if(tally)tally.innerHTML=pilotTally(v);
    const item=document.getElementById('dvVal'+i).closest('.dv-item');
    if(item)item.classList.toggle('dv-needs-check',!!p.dvIncorrect&&v!==goal[i]);
   });
   if(p.mode==='distribution'){
    const sum=vals.reduce((a,b)=>a+b,0),c=['#55a47b','#dda75b','#7899d2','#bb82b4'];let end=0;
    const parts=vals.filter(v=>v>0).length?vals.map((v,i)=>{let start=end;end+=sum?100*v/sum:0;return `${c[i]} ${start}% ${end}%`}).join(','):'#e8eee9 0% 100%';
-   document.getElementById('dvPie').style.background=`conic-gradient(${parts})`;
-   document.getElementById('dvTotal').textContent=`I alt ${sum} · Frekvenser: ${sum?vals.map(v=>String((v/sum*100).toFixed(1)).replace('.',',')+' %').join(' / '):'–'}`;
+   const t=pilotText(),pie=$('dvPie'),fr=sum?vals.map((v,i)=>t.species[i]+': '+(v/sum).toLocaleString(currentLang==='da'?'da-DK':currentLang,{style:'percent',maximumFractionDigits:1})).join(' · '):'–';
+   if(pie){pie.style.background=sum?`conic-gradient(${parts})`:'#e8eee9';pie.setAttribute('aria-label',t.freq+': '+fr);}
+   $('dvTotal').textContent=t.total+': '+sum+(pie?' · '+t.freq+': '+fr:'');
   }
  };
  const update=(i,next)=>{
@@ -4835,7 +5084,7 @@ function clearingHTML(p){
   scene='<div class="clear-diagram" id="clearScene">'+clearingBridge(p)+'</div>';
   if(k==='placeAnimal'){
    check=true;
-   opts='<div class="clear-actions">'+[t.above,t.below].map((s,i)=>clearBtn('data-clear-spot="'+i+'"',esc(s),s,p.spot===i)).join('')+'</div>';
+   scene='<div class="pilot-bridge">'+scene+[t.above,t.below].map((label,i)=>'<button type="button" class="pilot-spot" data-clear-spot="'+i+'" aria-label="'+esc(label)+'" aria-pressed="'+(p.spot===i)+'"><span aria-hidden="true">+</span></button>').join('')+'</div>';opts='<p class="clear-key">'+esc(pilotText().move)+'</p>';
   }else opts='<div class="clear-actions">'+t.animals.map((s,i)=>direct(i,animal(i),s)).join('')+'</div>';
  }
  if(p.choices){const u=({meters:' cm',units:' m',perimeter:' m',area:' m²'})[k];opts='<div class="clear-actions">'+p.choices.map(n=>direct(n,esc(n+u))).join('')+'</div>'}
@@ -4859,7 +5108,7 @@ function bindClearing(){
   if(k==='fence')$('clearScene').innerHTML=clearingPen(p);
   if(k==='placeAnimal')$('clearScene').innerHTML=clearingBridge(p);
   const n=k==='sticks'?p.count:k==='placeAnimal'?(p.spot===null?0:1):sel.size;
-  $('clearStatus').textContent=t.chosen+': '+n;ctrl.disabled=!n;
+  $('clearStatus').textContent=k==='placeAnimal'?(p.spot===null?'':t.chosen+': '+[t.above,t.below][p.spot]):t.chosen+': '+n;ctrl.disabled=!n;
  }
  root.querySelectorAll('[data-clear-answer]').forEach(b=>b.onclick=()=>answer(+b.dataset.clearAnswer));
  root.querySelectorAll('[data-clear-select]').forEach(b=>b.onclick=()=>{if(answeringFeedback)return;const i=+b.dataset.clearSelect;if(sel.has(i))sel.delete(i);else sel.add(i);refresh()});
@@ -5371,9 +5620,275 @@ function bindMap(){
  refresh();
 }
 
+const FENCE_ROUTES={G24:['sides','angles','old'],G25:['countEdge','old'],G26:['fenceLength','sameFence','old'],G27:['sameBed','old'],G28:['countBed','old']};
+const FENCE_TEXT={
+ da:['Skovhaven','Hvilken trekant har præcis to lige lange sider?','Hvilken firkant har fire rette vinkler?','Hvor mange enhedskanter skal pindsvinet bruge til hegnet?','Hvor langt skal hegnet være?','To bede har samme omkreds. Hvilket tal passer til begge?','Hvilket bed dækker lige så mange felter som forbilledet?','Hvor mange fliser dækker hele bedet?','Tæl mærkerne på siderne, eller kig efter de små vinkeltegn.','Følg den tykke kant hele vejen rundt.','Læg de fire sidelængder sammen.','Tæl felterne eller gang bredde med højde.','Forbillede','felter','enhedskanter','lige lange sider','rette vinkler','Tjek','Ryd','felter farvet','Se figuren','Vælg felter','Felt','Rækker fra toppen'],
+ en:['Woodland garden','Which triangle has exactly two equal sides?','Which quadrilateral has four right angles?','How many unit edges does the hedgehog need for the fence?','How long must the fence be?','Two beds have the same perimeter. Which number fits both?','Which bed covers the same number of squares as the model?','How many tiles cover the whole bed?','Count matching side marks, or look for the small right-angle marks.','Follow the thick edge all the way around.','Add the lengths of all four sides.','Count the squares or multiply width by height.','Model','squares','unit edges','equal sides','right angles','Check','Clear','squares coloured','Look at the shape','Choose squares','Square','Rows from the top'],
+ es:['Huerto del bosque','¿Qué triángulo tiene exactamente dos lados iguales?','¿Qué cuadrilátero tiene cuatro ángulos rectos?','¿Cuántos bordes de una unidad necesita el erizo para la cerca?','¿Cuánto debe medir la cerca?','Dos parterres tienen el mismo perímetro. ¿Qué número corresponde a ambos?','¿Qué parterre cubre tantas casillas como el modelo?','¿Cuántas baldosas cubren todo el parterre?','Cuenta las marcas iguales o busca las marcas de ángulo recto.','Sigue el borde grueso de la figura.','Suma las longitudes de los cuatro lados.','Cuenta las casillas o multiplica el ancho por el alto.','Modelo','casillas','bordes de una unidad','lados iguales','ángulos rectos','Comprobar','Borrar','casillas coloreadas','Mira la figura','Elige casillas','Casilla','Filas desde arriba']
+};
+const fenceText=()=>FENCE_TEXT[currentLang]||FENCE_TEXT.da;
+const fenceShapes={
+ equal:[[[15,65],[85,65],[50,65-35*Math.sqrt(3)]],[1,1,1],[]],
+ pair:[[[14,61],[86,61],[50,10]],[2,1,1],[]],
+ mixed:[[[12,64],[83,64],[23,14]],[1,2,3],[]],
+ rect:[[[14,16],[86,16],[86,56],[14,56]],[],[0,1,2,3]],
+ slope:[[[30,13],[89,13],[71,57],[12,57]],[],[]],
+ trap:[[[18,12],[72,12],[90,58],[18,58]],[],[0,3]]
+};
+const fenceRect=(w,h)=>Array.from({length:w*h},(_,i)=>[i%w,Math.floor(i/w)]);
+function fenceEdges(cells){
+ const occupied=new Set(cells.map(String)),out=[];
+ for(const [x,y] of cells){
+  if(!occupied.has([x,y-1].join()))out.push([x,y,x+1,y]);
+  if(!occupied.has([x+1,y].join()))out.push([x+1,y,x+1,y+1]);
+  if(!occupied.has([x,y+1].join()))out.push([x,y+1,x+1,y+1]);
+  if(!occupied.has([x-1,y].join()))out.push([x,y,x,y+1]);
+ }
+ return out;
+}
+function fenceNew(id){
+ let b=state.fenceBag;
+ if(!b||b.id!==id||!b.left.length){const left=shuffled535(FENCE_ROUTES[id]);if(b?.id===id&&left[0]===b.last)left.push(left.shift());state.fenceBag=b={id,left};}
+ const kind=b.last=b.left.shift();
+ if(kind==='old'){const old=id==='G27'||id==='G28'?areaVolumeProblem(id):geometryFinishProblem(id);old.kind=kind;return old;}
+ const p={id,kind,interaction:'fencemission'}, choose=(goal,a)=>{p.correct=goal;p.choices=shuffled535([...new Set([goal,...a])].filter(n=>n>0));};
+ if(kind==='sides'||kind==='angles'){
+  p.turn=pickFrom([-28,-12,16,30]);p.choices=shuffled535(kind==='sides'?['equal','pair','mixed']:['rect','slope','trap']);p.correct=p.choices.indexOf(kind==='sides'?'pair':'rect');
+ }else if(kind==='sameBed'){
+  const k=rq(0,1),baseW=k?2:3,baseH=k?6:4;
+  p.model=[baseW,baseH];p.beds=shuffled535(k?[[3,4],[3,5],[2,5]]:[[2,6],[3,5],[2,5]]);
+  p.correct=p.beds.findIndex(([w,h])=>w*h===baseW*baseH);
+ }else if(kind==='sameFence'){
+  const k=rq(0,1);p.beds=k?[[2,6],[3,5]]:[[2,5],[3,4]];const [w,h]=p.beds[0];
+  choose(2*(w+h),[w*h,p.beds[1][0]*p.beds[1][1],w+h,2*(w+h)+2]);
+ }else{
+  p.w=rq(3,6);p.h=rq(2,5);const {w,h}=p;
+  if(kind==='countEdge'){
+   p.cells=fenceRect(w,h).filter(([x,y])=>!(x>=w-1&&y>=1));
+   const n=fenceEdges(p.cells).length;choose(n,[p.cells.length,n-2,n+2,w+h]);
+  }else if(kind==='fenceLength')choose(2*(w+h),[w*h,w+h,2*(w+h)+2]);
+  else choose(w*h,[2*(w+h),w+h,w*h+1]);
+ }
+ const i={sides:1,angles:2,countEdge:3,fenceLength:4,sameFence:5,sameBed:6,countBed:7}[kind];
+ Object.defineProperties(p,{q:{get:()=>fenceText()[i]},hint:{get:()=>fenceText()[i<=2?8:i===3?9:i<=5?10:11]}});
+ return p;
+}
+function fenceShape(key,turn){
+ const [pts,ticks,rights]=fenceShapes[key],t=fenceText(),norm=([x,y])=>Math.hypot(x,y),dir=(a,b)=>{const d=[b[0]-a[0],b[1]-a[1]],l=norm(d);return d.map(x=>x/l);};
+ const marks=ticks.map((n,i)=>{
+  const a=pts[i],b=pts[(i+1)%pts.length],u=dir(a,b),v=[-u[1],u[0]];
+  return Array.from({length:n},(_,j)=>{
+   const m=a.map((x,k)=>(x+b[k])/2+(j-(n-1)/2)*4*u[k]);
+   return '<path d="M'+(m[0]-4*v[0])+' '+(m[1]-4*v[1])+'l'+8*v[0]+' '+8*v[1]+'"/>';
+  }).join('');
+ }).join('');
+ const corner=rights.map(i=>{
+  const a=pts[i],u=dir(a,pts[(i+1)%pts.length]),v=dir(a,pts[(i+pts.length-1)%pts.length]);
+  return '<polyline points="'+[[1,0],[1,1],[0,1]].map(([k,j])=>a.map((x,n)=>x+8*(u[n]*k+v[n]*j)).join(',')).join(' ')+'"/>';
+ }).join('');
+ const alt=(ticks.length?({equal:3,pair:2,mixed:0}[key]+' '+t[15]):rights.length+' '+t[16]);
+ return [alt,'<svg viewBox="-10 -20 120 115" aria-hidden="true"><g transform="rotate('+turn+' 50 38)"><polygon points="'+pts.map(String).join(' ')+'"/>'+marks+corner+'</g></svg>'];
+}
+function fenceBoard(cells,mode,w,h){
+ const edges=mode==='edge'?fenceEdges(cells):[],label=mode==='cm';
+ const tiles=cells.map(([x,y])=>'<rect class="fence-tile" x="'+x+'" y="'+y+'" width="1" height="1"/>').join('');
+ const lines=edges.map(([x,y,a,b])=>'<path class="fence-edge" d="M'+x+' '+y+'L'+a+' '+b+'"/>').join('');
+ const dots=mode==='edge'?[...new Set(edges.flatMap(([x,y,a,b])=>[x+','+y,a+','+b]))].map(pt=>{const [x,y]=pt.split(',');return '<circle cx="'+x+'" cy="'+y+'" r=".09"/>';}).join(''):'';
+ return '<svg class="fence-board" viewBox="-.65 -.7 '+(w+1.3)+' '+(h+1.35)+'" aria-hidden="true">'+(label?'<rect class="fence-outline" width="'+w+'" height="'+h+'"/><text x="'+w/2+'" y="-.17">'+w+' cm</text><text x="'+w/2+'" y="'+(h+.48)+'">'+w+' cm</text><text x=".58" y="'+h/2+'">'+h+' cm</text><text x="'+(w-.58)+'" y="'+h/2+'">'+h+' cm</text>':tiles+lines+dots)+'</svg>';
+}
+function fenceHTML(p){
+ const t=fenceText(),k=p.kind,btn=(v,label,html)=>'<button type="button" class="fence-choice" data-fence-answer="'+v+'" aria-label="'+esc(label)+'">'+html+'</button>';
+ let scene='',opts='';
+ const label=(w,h)=>w+' × '+h;
+ if(k==='sides'||k==='angles'){
+  opts=p.choices.map((key,i)=>{const [alt,svg]=fenceShape(key,p.turn*(i%2?1:-1));return btn(i,alt,svg);}).join('');
+ }else if(k==='sameBed'){
+  scene='<div class="fence-model" role="img" aria-label="'+esc(t[12]+': '+label(...p.model))+'">'+fenceBoard(fenceRect(...p.model),'tiles',...p.model)+'</div>';
+  opts=p.beds.map(([w,h],i)=>btn(i,label(w,h),fenceBoard(fenceRect(w,h),'tiles',w,h))).join('');
+ }else{
+  const a=p.beds||[[p.w,p.h]],mode=k==='countEdge'?'edge':k==='fenceLength'?'cm':'tiles';
+  scene='<div class="fence-model'+(p.beds?' fence-pair':'')+'">'+a.map(([w,h])=>'<div role="img" aria-label="'+esc(label(w,h)+(mode==='cm'?' cm':'')+(mode==='edge'?' · '+t[23]+': '+Array.from({length:h},(_,i)=>p.cells.filter(([,y])=>y===i).length).join(', '):''))+'">'+fenceBoard(p.cells||fenceRect(w,h),mode,w,h)+'</div>').join('')+'</div>';
+  const unit=k==='countEdge'?t[14]:k==='fenceLength'?'cm':k==='sameFence'?t[14]:t[13];
+  opts=p.choices.map(n=>btn(n,n+' '+unit,n+' '+esc(unit))).join('');
+ }
+ return '<section class="wood-mission fence-mission"><div class="wood-card">'+woodLandscape('field')+'<div class="wood-kicker">🦔 '+esc(t[0])+'</div><h3>'+esc(p.q)+'</h3>'+scene+'</div><div class="fence-choices">'+opts+'</div></section>';
+}
+function bindFence(){
+ for(const b of $('side').querySelectorAll('[data-fence-answer]'))b.onclick=()=>answer(+b.dataset.fenceAnswer);
+}
+function fenceAreaCorrect(id,indices,w,h){
+ if(indices.length!==w*h)return false;
+ if(id==='G27')return true;
+ const x=indices.map(i=>i%8),y=indices.map(i=>Math.floor(i/8));
+ return Math.max(...x)-Math.min(...x)+1===w&&Math.max(...y)-Math.min(...y)+1===h;
+}
+
+const EARLY586 = new Set(['T01','T06','A01','A02','A03','A04']);
+const START586={
+ da:{drag:'Tryk på et dyr for at flytte det ind i hulen. Tryk på Tjek, når antallet passer.',count:'Se på dyrene. Vælg tallet, der passer til antallet.',gather:'Tryk på dyrene i begge grupper. Når alle er i lysningen, trykker du på Tjek.',sum:'Se på begge grupper. Vælg, hvor mange dyr der er i alt.',equal:'Vælg tallet, der gør begge sider af lighedstegnet lige store.',line:'Tryk på Hop +1 for hvert hop. Skriv tallet, hvor kaninen lander, og tryk på Tjek.',cave:n=>`Læg ${n} dyr i hulen.`,how:'Hvor mange dyr?',join:'Saml dyrene i lysningen.',total:'Hvor mange i alt?',before:'før',added:'kommer til',group:'Gruppe',meadow:'Lysningen',forest:'Dyr i skoven',check:'Tjek',reset:'Start forfra',undo:'Fortryd',hop:'Hop',hops:'hop',end:'Skriv svaret',number:'Tal',track:'Tallinje',move:'Flyt dyr',caveName:'Hule',inCave:'Dyr i hulen',allFirst:'Flyt alle dyrene først.',step:(start,n)=>`Start på ${start}. Hop ${n} frem.`,eqHint:'Læg de to tal sammen. Lighedstegnet viser, at begge sider har samme værdi.',countHint:'Peg på ét dyr ad gangen, mens du tæller.',dragHint:n=>`Tæl ${n} dyr i hulen.`,sumHint:'Tæl først dyrene i den ene gruppe og derefter dem i den anden.',lineHint:(start,n)=>`Start ved ${start} og tæl ${n} hop frem.`},
+ en:{drag:'Select an animal to move it into the den. Choose Check when the number matches.',count:'Look at the animals. Choose how many you see.',gather:'Select the animals in both groups. When all are in the clearing, choose Check.',sum:'Look at both groups. Choose how many animals there are in total.',equal:'Choose the number that makes both sides of the equals sign the same.',line:'Choose Hop +1 for each hop. Enter where the rabbit lands, then choose Check.',cave:n=>`Put ${n} animals in the den.`,how:'How many animals?',join:'Bring the animals into the clearing.',total:'How many in total?',before:'before',added:'joining',group:'Group',meadow:'Clearing',forest:'Animals in the forest',check:'Check',reset:'Start over',undo:'Undo',hop:'Hop',hops:'hops',end:'Enter your answer',number:'Number',track:'Number line',move:'Move animal',caveName:'Den',inCave:'Animals in the den',allFirst:'Move all the animals first.',step:(start,n)=>`Start at ${start}. Hop forward ${n}.`,eqHint:'Add the two numbers. The equals sign means both sides have the same value.',countHint:'Point to one animal at a time as you count.',dragHint:n=>`Count ${n} animals in the den.`,sumHint:'Count the animals in one group, then keep counting the animals in the other.',lineHint:(start,n)=>`Start at ${start} and count ${n} hops forward.`},
+ es:{drag:'Pulsa un animal para moverlo a la cueva. Pulsa Comprobar cuando coincida la cantidad.',count:'Mira los animales. Elige cuántos hay.',gather:'Pulsa los animales de los dos grupos. Cuando todos estén en el claro, pulsa Comprobar.',sum:'Mira los dos grupos. Elige cuántos animales hay en total.',equal:'Elige el número que hace que ambos lados del signo igual valgan lo mismo.',line:'Pulsa Salta +1 para cada salto. Escribe el número al que llega el conejo y pulsa Comprobar.',cave:n=>`Pon ${n} animales en la cueva.`,how:'¿Cuántos animales hay?',join:'Reúne a los animales en el claro.',total:'¿Cuántos hay en total?',before:'antes',added:'se suman',group:'Grupo',meadow:'Claro',forest:'Animales en el bosque',check:'Comprobar',reset:'Empezar de nuevo',undo:'Deshacer',hop:'Salta',hops:'saltos',end:'Escribe la respuesta',number:'Número',track:'Recta numérica',move:'Mueve un animal',caveName:'Cueva',inCave:'Animales en la cueva',allFirst:'Mueve primero todos los animales.',step:(start,n)=>`Empieza en ${start}. Salta ${n} hacia delante.`,eqHint:'Suma los dos números. El signo igual indica que ambos lados valen lo mismo.',countHint:'Señala un animal a la vez mientras cuentas.',dragHint:n=>`Cuenta ${n} animales en la cueva.`,sumHint:'Cuenta los animales de un grupo y sigue contando los del otro.',lineHint:(start,n)=>`Empieza en ${start} y cuenta ${n} saltos hacia delante.`}
+};
+const startWords586=()=>START586[currentLang]||START586.da;
+function early586Problem(id){
+ const prev=state.quiz?.early586===id?state.quiz:null;
+ const stage=Math.max(0,Math.min(4,state.streak||0));
+ const count=id[0]==='T', line=id==='A03'||id==='A04';
+ const kinds=count?['drag','symbol','visual']:id==='A01'?['gather','story','visual']:id==='A02'?['a','b']:['a','b'];
+ const kind=kinds[prev?(kinds.indexOf(prev.kind)+1)%kinds.length:0];
+ const pool=[];
+ const add=(a,b=0)=>{const correct=a+b;pool.push({a,b,correct,fact:count?String(a):[Math.min(a,b),Math.max(a,b)].join('+')})};
+ if(count){
+  const max=id==='T01'||stage<2?3:5;
+  for(let a=1;a<=max;a++)add(a);
+ }else{
+  const cap=({A01:[5,6,8,9,10],A02:[6,7,9,9,9],A03:[8,9,10,12,14],A04:[8,9,10,12,13]})[id][stage];
+  const bounds={A01:[1,5,1,5],A02:[1,7,1,8],A03:[2,9,1,5],A04:[5,9,1,4]}[id];
+  for(let a=bounds[0];a<=bounds[1];a++)for(let b=bounds[2];b<=bounds[3];b++)if(a+b<=cap)add(a,b);
+ }
+ const history=prev?.recent586||[];
+ const notPrevious=pool.filter(x=>x.correct!==prev?.correct);
+ const unused=notPrevious.filter(x=>!history.includes(x.fact));
+ const choices=unused.length?unused:notPrevious.length?notPrevious:pool;
+ const {a,b,fact}=choices[rq(0,choices.length-1)];
+ const p=line?strategyLineProblem(id,kind,[a,b]):id==='A02'?additionProblem(id,kind,[a,b]):variedProblem(id,kind,[a,b]);
+ if(id==='T01'&&p.choices){
+  const values=[1,2,3];
+  for(let i=values.length-1;i>0;i--){const j=rq(0,i);[values[i],values[j]]=[values[j],values[i]]}
+  p.choices=values;
+ }
+ if(id==='A02')p.formula=kind==='b'?'? = '+a+' + '+b:a+' + '+b+' = ?';
+ p.early586=id;p.recent586=[...history,fact].slice(-3);p.fact586=fact;
+ const lang=startWords586;
+ const getQ=()=>{
+  const z=lang();
+  if(p.interaction==='dragcount')return z.cave(a);
+  if(p.interaction==='gather')return z.join;
+  if(line)return p.formula;
+  if(id==='A02')return `<div class="numberwalk">${kind==='b'?'? = '+a+' + '+b:a+' + '+b+' = ?'}</div>`;
+  if(count)return z.how+(kind==='symbol'?`<div class="g586-dice" aria-hidden="true">${Array.from({length:9},(_,i)=>`<span>${({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8]})[a].includes(i)?p.picture586:''}</span>`).join('')}</div>`:`<div class="visual-count">${animalRow(a,p.picture586,'big')}</div>`);
+  const bird='🐦';
+  return z.total+(kind==='story'?`<div class="split-card"><div class="mini-card">${animalRow(a,bird,'small')}<small>${z.before}</small></div><div class="mini-card">${animalRow(b,bird,'small')}<small>${z.added}</small></div></div>`:`<div class="group-compare">${animalRow(a,bird,'small')} <b>+</b> ${animalRow(b,bird,'small')}</div>`);
+ };
+ const getHint=()=>{const z=lang();return p.interaction==='dragcount'?z.dragHint(a):count?z.countHint:line?z.lineHint(a,b):id==='A02'?z.eqHint:z.sumHint};
+ p.picture586=count?pickFrom(FOREST_ANIMALS):null;
+ p.guide586=p.interaction==='dragcount'?'drag':count?'count':p.interaction==='gather'?'gather':line?'line':id==='A02'?'equal':'sum';
+ Object.defineProperties(p,{q:{enumerable:true,get:getQ},hint:{enumerable:true,get:getHint}});
+ return p;
+}
+
+const BRIDGE587={
+ da:{title:{frame:'Egernets lager',trail:'Stien over 10',supply:'Tæl lager og rest',split:'Del den anden bunke'},frame:'Tryk på et agern i bunken for at flytte det. Fyld lagerets ti felter.',trail:'Vælg længden på hoppet hen til 10.',trail2:'Vælg længden på det sidste hop.',split:'Vælg den del, der fylder op til 10.',split2:'Vælg den del, der er tilbage.',sum:'Skriv, hvor mange der er i alt.',supply:'Tæl 10 i lageret. Læg agernene udenfor til.',store:'Lager',pile:'Bunke',outside:'Udenfor',move:'Flyt agern',number:'Tallinje',hop:'Hop',first:'10 er første stop',left:'Tilbage af bunken',check:'Tjek svar',undo:'Fortryd ét agern',answer:'Svar',help:'Fyld den første gruppe op til 10. Læg resten til.',retry:'Prøv samme opgave igen. Brug hjælpen nedenunder.'},
+ en:{title:{frame:'Squirrel’s store',trail:'The trail past 10',supply:'Count the store and the rest',split:'Split the second pile'},frame:'Tap an acorn in the pile to move it. Fill the ten spaces in the store.',trail:'Choose how far to jump to 10.',trail2:'Choose how far to jump next.',split:'Choose the part that makes 10.',split2:'Choose the part that is left.',sum:'Enter how many there are altogether.',supply:'Count 10 in the store. Add the acorns outside.',store:'Store',pile:'Pile',outside:'Outside',move:'Move acorn',number:'Number line',hop:'Jump',first:'10 is the first stop',left:'Left in the pile',check:'Check answer',undo:'Undo one acorn',answer:'Answer',help:'Fill the first group up to 10. Add what is left.',retry:'Try the same task again. Use the hint below.'},
+ es:{title:{frame:'La despensa de la ardilla',trail:'El sendero pasa por 10',supply:'Cuenta la despensa y el resto',split:'Divide el segundo montón'},frame:'Pulsa una bellota del montón para moverla. Llena los diez espacios de la despensa.',trail:'Elige cuánto saltar para llegar a 10.',trail2:'Elige cuánto saltar después.',split:'Elige la parte que completa 10.',split2:'Elige la parte que queda.',sum:'Escribe cuántas hay en total.',supply:'Cuenta 10 en la despensa. Añade las bellotas de fuera.',store:'Despensa',pile:'Montón',outside:'Fuera',move:'Mover bellota',number:'Recta numérica',hop:'Salto',first:'10 es la primera parada',left:'Quedan en el montón',check:'Comprobar',undo:'Devolver una bellota',answer:'Respuesta',help:'Completa el primer grupo hasta 10. Suma el resto.',retry:'Intenta la misma actividad otra vez. Usa la pista de abajo.'}
+};
+function bridgeWords587(){return BRIDGE587[currentLang]||BRIDGE587.da}
+function bridgeProblem587(id){
+ const modes=['frame','trail','supply','split'];
+ const prev=state.quiz?.interaction==='bridge587'&&state.quiz.skill===id?state.quiz:null;
+ const index=prev?(prev.index+1)%modes.length:0;
+ const stage=Math.min(4,state.streak);
+ const maxRest=id==='A06'?[2,3,4,5,6][stage]:[3,4,5,7,8][stage];
+ const choices=[];
+ for(let a=stage<2?7:5;a<=9;a++)for(let r=1;r<=maxRest;r++){
+  const need=10-a,b=need+r;
+  if(b>9||prev?.correct===a+b)continue;
+  const fact=[Math.min(a,b),Math.max(a,b)].join('+');
+  if(!prev?.recent.includes(fact))choices.push({a,b,need,r,fact});
+ }
+ const {a,b,need,r,fact}=pickFrom(choices);
+ return {interaction:'bridge587',skill:id,index,kind:modes[index],a,b,need,r,correct:a+b,moved:0,step:0,input:'',
+  recent:[fact,...(prev?.recent||[])].slice(0,3),
+  get q(){return bridgeWords587().title[this.kind]+': '+a+' + '+b+' = ?'},
+  get hint(){return bridgeWords587().help+' '+a+' + '+need+' = 10. 10 + '+r+' = '+(a+b)+'.'}
+ };
+}
+function bridgeInstruction587(p){
+ const z=bridgeWords587();
+ if(p.kind==='frame')return p.moved<p.need?z.frame:z.sum;
+ if(p.kind==='supply')return z.supply;
+ if(p.step===2)return z.sum;
+ return p.step===0?z[p.kind]:z[p.kind+'2'];
+}
+function bridgeHTML587(p){
+ const z=bridgeWords587();
+ const title=esc(z.title[p.kind]);
+ return '<section class="b587 wood-mission"><div class="wood-card b587-card">'+woodLandscape('supply')+'<h3><span aria-hidden="true">'+(p.kind==='trail'?'🐇':'🐿️')+'</span> '+title+'</h3><strong class="b587-formula">'+p.a+' + '+p.b+' = ?</strong><div id="b587Body">'+bridgeBody587(p)+'</div></div></section>';
+}
+function bridgeBody587(p){
+ const z=bridgeWords587(),{a,b,need,r,kind,moved,step}=p;
+ const instr='<p class="g586-guide">'+esc(bridgeInstruction587(p))+'</p>';
+ const bank=(n,count,interactive)=>Array.from({length:count},(_,i)=>{
+  if(interactive&&i<n)return '<button type="button" class="b587-nut" data-b587-nut="'+i+'" draggable="true" aria-label="'+esc(z.move+' '+(i+1))+'">🌰</button>';
+  return '<span class="b587-nut '+(i<n?'':'b587-empty')+'" aria-hidden="true">'+(i<n?'🌰':'')+'</span>';
+ }).join('');
+ const answer='<form class="bridge-inputrow" id="b587Form"><input class="bridge-input" id="b587Input" type="number" inputmode="numeric" min="0" max="20" required aria-label="'+esc(z.answer)+'" value="'+esc(p.input)+'"><button class="button" type="submit">'+esc(z.check)+'</button></form>';
+ const mid=(needShown,restShown)=>'<div class="b587-equations" aria-live="polite"><div>'+a+' + '+(needShown?need:'□')+' = 10</div><div>'+b+' = '+(needShown?need:'□')+' + '+(restShown?r:'□')+'</div>'+(restShown?'<div>10 + '+r+' = ?</div>':'')+'</div>';
+ if(kind==='frame'||kind==='supply'){
+  const study=kind==='frame',fill=study?a+moved:10,left=study?b-moved:r,done=fill===10;
+  return instr+'<div class="b587-groups"><div><b>'+esc(z.store)+' · '+fill+'/10</b><div class="b587-frame" id="b587Target" role="group" aria-label="'+esc(z.store)+': '+fill+'/10" data-accept="'+(study&&!done)+'">'+bank(fill,10,false)+'</div></div><div><b>'+esc(study?z.pile:z.outside)+' · '+left+'</b><div class="b587-frame" role="group" aria-label="'+esc(study?z.pile:z.outside)+': '+left+'">'+bank(left,study?b:r,study&&!done)+'</div></div></div>'+
+   (done?mid(true,true)+answer:'<p class="b587-progress" role="status">'+a+' + '+moved+' = '+fill+'</p>')+
+   (study&&moved?'<button class="button alt" id="b587Undo" type="button">↶ '+esc(z.undo)+'</button>':'');
+ }
+ let line='';
+ if(kind==='trail'){
+  const start=5,end=18,pos=n=>(n-start)*100/(end-start);
+  const marker=step===0?a:step===1?10:p.correct;
+  const points=Array.from({length:end-start+1},(_,i)=>i+start);
+  line='<div class="b587-track" role="img" aria-label="'+esc(z.number+': '+a+(step?' → 10':''))+'">'+points.map(n=>'<i class="'+(n===10?'b587-ten':'')+'" style="left:'+pos(n)+'%">'+([a,10].includes(n)?'<b>'+n+'</b>':'')+'</i>').join('')+
+   (step>0?'<span class="b587-leg" style="left:'+pos(a)+'%;width:'+(pos(10)-pos(a))+'%" aria-hidden="true">+'+need+'</span>':'')+
+   (step>1?'<span class="b587-leg b587-next" style="left:'+pos(10)+'%;width:'+(pos(p.correct)-pos(10))+'%" aria-hidden="true">+'+r+'</span>':'')+
+   '<span class="b587-rabbit" style="left:'+pos(marker)+'%" aria-hidden="true">🐇</span></div>';
+ }
+ const options=step<2?'<div class="b587-options">'+[...new Set([step===0?need:r,step===0?need+1:r+1,step===0?Math.max(1,need-1):Math.max(1,r-1),step===0?need+2:r+2])].sort((a,b)=>a-b).slice(0,3).map(n=>'<button type="button" class="button" data-b587-choice="'+n+'">'+(kind==='trail'?'+':'')+n+'</button>').join('')+'</div>':answer;
+ return instr+line+mid(step>0,step===2)+options;
+}
+function bindBridge587(){
+ const p=state.quiz, root=$('b587Body');
+ if(!root)return;
+ const setup=()=>{
+  root.querySelectorAll('[data-b587-nut]').forEach(btn=>{
+   btn.onclick=e=>move(e.detail===0?Number(btn.dataset.b587Nut):null);
+   btn.ondragstart=e=>e.dataTransfer.setData('text/plain','mt-bridge587-acorn');
+  });
+  const drop=$('b587Target');
+  if(drop?.dataset.accept==='true'){
+   drop.ondragover=e=>e.preventDefault();
+   drop.ondrop=e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='mt-bridge587-acorn')move(null)};
+  }
+  root.querySelectorAll('[data-b587-choice]').forEach(btn=>btn.onclick=e=>{
+   if(answeringFeedback)return;
+   const v=Number(btn.dataset.b587Choice);
+   if(v!==(p.step===0?p.need:p.r)){answer(null);return}
+   p.step++;drawBody(e.detail===0?(p.step===2?'input':'choice'):null);
+  });
+  if($('b587Undo'))$('b587Undo').onclick=e=>{if(answeringFeedback)return;p.moved--;p.input='';drawBody(e.detail===0?0:null)};
+  const input=$('b587Input');
+  if(input)input.oninput=()=>{p.input=input.value};
+  const form=$('b587Form');
+  if(form)form.onsubmit=e=>{e.preventDefault();if(input.value!=='')answer(Number(input.value))};
+ };
+ const drawBody=focus=>{
+  root.innerHTML=bridgeBody587(p);setup();
+  if(focus==='input')$('b587Input')?.focus();
+  else if(focus==='choice')root.querySelector('[data-b587-choice]')?.focus();
+  else if(Number.isInteger(focus)){
+   const all=root.querySelectorAll('[data-b587-nut]');all[Math.min(focus,all.length-1)]?.focus();
+  }
+ };
+ const move=focus=>{
+  if(answeringFeedback||p.moved>=p.need)return;
+  p.moved++;drawBody(focus===null?null:p.moved===p.need?'input':focus);
+ };
+ setup();
+}
+
 function newQuiz(){stopReading();state.helpUsed=false;
  let p,tries=0;
- if(Object.hasOwn(WOOD_ROUTES,state.skill)){p=woodProblem(state.skill);
+ if(['A06','A09'].includes(state.skill)){p=bridgeProblem587(state.skill);
+ }else if(EARLY586.has(state.skill)){p=early586Problem(state.skill);
+ }else if(Object.hasOwn(WOOD_ROUTES,state.skill)){p=woodProblem(state.skill);
+ }else if(Object.hasOwn(FENCE_ROUTES,state.skill)){p=fenceNew(state.skill);
  }else if(Object.hasOwn(MAP_ROUTES,state.skill)){p=mapNew(state.skill);
  }else if(Object.hasOwn(TRAIL_ROUTES,state.skill)){p=trailNew(state.skill);
  }else if(Object.hasOwn(WORKSHOP_ROUTES,state.skill)){p=workshopNew(state.skill);
@@ -5448,7 +5963,7 @@ function spokenQuestion(p){
  holder.querySelectorAll('.visual-count,.dot-group,.tenframe,.group-compare,.numberwalk,.placegrid,.blocks,.empty-group,.ff-dots,.ff-stage,.ff-badge,.ff-help').forEach(el=>el.remove());
  let t=holder.textContent.replace(/[★☆●■]/g,'').replace(/\s+/g,' ').trim();
  const known={T01:'Hvor mange?',T03:'Tæl figurerne. Hvor mange?',T04:'Hvor mange i alt?',T06:'Hvor mange?',T11:'Hvor mange i alt?'};
- return (t||known[state.skill]||'Find svaret').replaceAll('?', '? ');
+ return (t||(p.early586==='A02'?p.formula:'')||known[state.skill]||'Find svaret').replaceAll('?', '? ')+(p.guide586?' '+startWords586()[p.guide586]:p.interaction==='bridge587'?' '+bridgeInstruction587(p):'');
 }
 // Valg af dansk browserstemme og talehastighed gemmes lokalt.
 const speechStoreKey='matematiktrae_voice_settings_v1';
@@ -5500,7 +6015,8 @@ function initVoiceSettings(){
 }
 
 function dragTaskHTML(p){
- return `<div class="drag-wrap"><h3>${p.q}</h3><div class="drag-note">Læg dyr i hulen: <span class="counter-badge" id="dragCount">0</span></div><div><div class="drop-label">Hule</div><div class="dropzone cave-zone" id="dropZone" aria-label="Hule, slip dyrene her"><svg class="cave-illustration" viewBox="0 0 700 235" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ const z=startWords586(), tr=p.early586;
+ return `<div class="drag-wrap"><h3>${p.q}</h3><div class="drag-note">${tr?z.inCave:'Læg dyr i hulen'}: <span class="counter-badge" id="dragCount">0</span></div><div><div class="drop-label">${tr?z.caveName:'Hule'}</div><div class="dropzone cave-zone" id="dropZone" aria-label="${tr?z.caveName:'Hule, slip dyrene her'}"><svg class="cave-illustration" viewBox="0 0 700 235" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <linearGradient id="cave-rock" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#cba572"/><stop offset=".5" stop-color="#a67b51"/><stop offset="1" stop-color="#735238"/></linearGradient>
   <radialGradient id="cave-dark" cx=".52" cy=".86" r=".89"><stop offset="0" stop-color="#1c2221"/><stop offset=".46" stop-color="#29302c"/><stop offset=".85" stop-color="#4a382b"/><stop offset="1" stop-color="#61482e"/></radialGradient>
@@ -5536,7 +6052,7 @@ function dragTaskHTML(p){
   <path d="M411 54 l-8 -19 17 14 12 -17 -3 26z"/>
  </g>
  <g fill="#a8cd62"><ellipse cx="172" cy="104" rx="17" ry="5" transform="rotate(-20 172 104)"/><ellipse cx="519" cy="117" rx="20" ry="5" transform="rotate(22 519 117)"/></g>
-</svg></div></div><div><div class="drop-label">Dyr i skoven</div><div class="animal-bank" id="animalBank" aria-label="Dyr i skoven">${p.tray.map((a,i)=>`<button type="button" class="drag-animal" draggable="true" data-animal="${a}" data-home="bank" aria-label="${a}">${a}</button>`).join('')}</div></div><div class="drag-actions"><button type="button" class="button" id="checkDrag">Tjek</button><button type="button" class="button alt" id="resetDrag">Start forfra</button></div></div>`
+</svg></div></div><div><div class="drop-label">${tr?z.forest:'Dyr i skoven'}</div><div class="animal-bank" id="animalBank" aria-label="${tr?z.forest:'Dyr i skoven'}">${p.tray.map((a,i)=>`<button type="button" class="drag-animal" draggable="true" data-animal="${a}" data-home="bank" aria-label="${tr?z.move+' '+(i+1):a}">${a}</button>`).join('')}</div></div><div class="drag-actions"><button type="button" class="button" id="checkDrag">${tr?z.check:'Tjek'}</button><button type="button" class="button alt" id="resetDrag">${tr?z.reset:'Start forfra'}</button></div></div>`
 }
 function splitTaskHTML(p){
  return `<div class="drag-wrap partwhole-task"><h3>${p.q}</h3>
@@ -5617,8 +6133,9 @@ function bindRabbitLine(){
  paint();
 }
 function gatherTaskHTML(p){
- const animals=(n,icon,group)=>Array.from({length:n},(_,i)=>`<button type="button" draggable="true" class="drag-animal" data-gather="${group}" id="gather-${group}-${i}" aria-label="Flyt ${icon} til lysningen">${icon}</button>`).join('');
- return `<div class="drag-wrap"><h3>${p.q}</h3><div class="split-zones"><div><div class="drop-label">🐿️ Gruppe 1: ${p.groupA}</div><div class="animal-bank gather-origin" id="gatherA">${animals(p.groupA,p.animalA,'a')}</div></div><div><div class="drop-label">🐰 Gruppe 2: ${p.groupB}</div><div class="animal-bank gather-origin" id="gatherB">${animals(p.groupB,p.animalB,'b')}</div></div></div><div class="drop-label">🌳 Lysningen: <span class="counter-badge" id="gatherCount">0</span></div><div class="dropzone" id="gatherMeadow" aria-label="Lysningen, slip dyrene her"></div><div class="drag-note">Tryk på dyrene eller træk dem ind i lysningen.</div><div class="drag-actions"><button class="button" type="button" id="checkGather">Tjek</button><button class="button alt" type="button" id="resetGather">Start forfra</button></div></div>`;
+ const z=startWords586(), tr=p.early586;
+ const animals=(n,icon,group)=>Array.from({length:n},(_,i)=>`<button type="button" draggable="true" class="drag-animal" data-gather="${group}" id="gather-${group}-${i}" aria-label="${tr?z.move+' '+(group==='a'?i+1:i+1+p.groupA):'Flyt '+icon+' til lysningen'}">${icon}</button>`).join('');
+ return `<div class="drag-wrap"><h3>${p.q}</h3><div class="split-zones"><div><div class="drop-label">${tr?z.group:'Gruppe'} 1: ${p.groupA}</div><div class="animal-bank gather-origin" id="gatherA">${animals(p.groupA,p.animalA,'a')}</div></div><div><div class="drop-label">${tr?z.group:'Gruppe'} 2: ${p.groupB}</div><div class="animal-bank gather-origin" id="gatherB">${animals(p.groupB,p.animalB,'b')}</div></div></div><div class="drop-label">🌳 ${tr?z.meadow:'Lysningen'}: <span class="counter-badge" id="gatherCount">0</span></div><div class="dropzone" id="gatherMeadow" aria-label="${tr?z.meadow:'Lysningen, slip dyrene her'}"></div>${tr?'':'<div class="drag-note">Tryk på dyrene eller træk dem ind i lysningen.</div>'}<div class="drag-actions"><button class="button" type="button" id="checkGather">${tr?z.check:'Tjek'}</button><button class="button alt" type="button" id="resetGather">${tr?z.reset:'Start forfra'}</button></div></div>`;
 }
 function bindGatherTask(){
  const a=$('gatherA'),b=$('gatherB'),meadow=$('gatherMeadow');if(!a||!b||!meadow)return;
@@ -5636,7 +6153,7 @@ function bindGatherTask(){
  $('checkGather').onclick=()=>{
   if(answeringFeedback)return;
   const remaining=a.querySelectorAll('[data-gather]').length+b.querySelectorAll('[data-gather]').length;
-  if(remaining){const feedback=document.querySelector('.answer-feedback');if(feedback)feedback.textContent='Flyt alle dyrene først.';return;}
+  if(remaining){const feedback=document.querySelector('.answer-feedback');if(feedback)feedback.textContent=state.quiz?.early586?startWords586().allFirst:'Flyt alle dyrene først.';return;}
   answer(meadow.querySelectorAll('[data-gather]').length);
  };
  $('resetGather').onclick=()=>{document.querySelectorAll('[data-gather]').forEach(el=>move(el,el.dataset.gather==='a'?a:b));const feedback=document.querySelector('.answer-feedback');if(feedback)feedback.textContent='';};
@@ -5963,8 +6480,8 @@ function bindHundredGrid(){
 
 function quizHTML(){
  const p=state.quiz;
- const inner=p.interaction==='mapmission' ? mapHTML(p) : p.interaction==='trailmission' ? trailHTML(p) : p.interaction==='workshopmission' ? workshopHTML(p) : p.interaction==='creekmission' ? creekHTML(p) : p.interaction==='clearingmission' ? clearingHTML(p) : p.interaction==='grovemission' ? groveMissionHTML(p) : p.interaction==='opsmission' ? opsMissionHTML(p) : p.interaction==='fieldmission' ? fieldMissionHTML(p) : p.interaction==='woodmission' ? woodMissionHTML(p) : p.interaction==='problab' ? probabilityLabHTML(p) : p.interaction==='dataviz' ? dataVisualizationHTML(p) : p.interaction==='statmeasures' ? statisticsMeasuresHTML(p) : p.interaction==='statisticsgame' ? statisticsGameHTML(p) : p.interaction==='divideanimals' ? divisionAnimalsHTML(p) : p.interaction==='equalgroups' ? equalGroupsHTML(p) : p.interaction==='takeaway' ? takeawayTaskHTML(p) : p.interaction==='gather' ? gatherTaskHTML(p) : p.interaction==='rabbitline' ? rabbitLineHTML(p) : p.interaction==='strategyline' ? strategyLineHTML(p) : p.interaction==='tenbridge' ? tenBridgeHTML(p) : p.interaction==='tenframe' ? tenframeTaskHTML(p) : p.interaction==='splittwo' ? splitTaskHTML(p) : p.interaction==='partwhole' ? partWholeHTML(p) : p.interaction==='dragcount' ? dragTaskHTML(p) : p.interaction==='fractionfun' ? fractionFunHTML(p) : p.interaction==='equivalentbars' ? equivalentBarsHTML(p) : p.interaction==='fractionfactor' ? fractionFactorHTML(p) : p.interaction==='commondenominator' ? commonDenominatorHTML(p) : p.interaction==='fractionarithmetic' ? fractionArithmeticHTML(p) : p.interaction==='fractionoperation' ? fractionOperationsHTML(p) : p.interaction==='hundredgrid' ? hundredGridHTML(p) : p.interaction==='geonext' ? geometryNextHTML(p) : p.interaction==='advancedgeo' ? geometryAdvancedHTML(p) : p.interaction==='geoexplore' ? geometryExploreHTML(p) : p.interaction==='geomarea' ? geometryAreaHTML(p) : p.interaction==='areavolume' ? areaVolumeHTML(p) : p.interaction==='coordinates' ? coordinateHTML(p) : p.interaction==='geomotion' ? geometryMotionHTML(p) : p.interaction==='geogrid' ? geometryGridHTML(p) : `<h3>${p.q}</h3><div class="answers">${p.choices.map(x=>`<button class="choice" data-answer="${x}">${p.display?p.display(x):x}</button>`).join('')}</div>`;
- return `<div class="question" aria-label="Matematikopgave"><div class="dots" aria-label="${state.streak} af 5 rigtige">${'★ '.repeat(state.streak)}${'☆ '.repeat(5-state.streak)}</div><div class="listen-row"><button type="button" class="listen-button" id="listenQuestion" aria-label="Læs opgaven højt">🔊 <span>Hør opgaven</span></button></div>${inner}<p role="status" class="answer-feedback">${state.feedback||''}</p>${state.helpUsed?'<p class="hint">Dette forsøg er med hjælp og tæller ikke i de fem rigtige.</p>':'<button type="button" class="tip-button" id="showHint" aria-label="Få hjælp til opgaven">💡 Hjælp</button>'}<div id="extraHint" class="support" ${state.helpUsed?"":"hidden"}>${p.hint}</div><button type="button" class="listen-button small" id="readHint" ${state.helpUsed?"":"hidden"} aria-label="Læs hjælpen højt">🔊 Hør hjælp</button></div>`;
+ const inner=p.interaction==='bridge587' ? bridgeHTML587(p) : p.interaction==='flockfix' ? flockHTML(p) : p.interaction==='fencemission' ? fenceHTML(p) : p.interaction==='mapmission' ? mapHTML(p) : p.interaction==='trailmission' ? trailHTML(p) : p.interaction==='workshopmission' ? workshopHTML(p) : p.interaction==='creekmission' ? creekHTML(p) : p.interaction==='clearingmission' ? clearingHTML(p) : p.interaction==='grovemission' ? groveMissionHTML(p) : p.interaction==='opsmission' ? opsMissionHTML(p) : p.interaction==='fieldmission' ? fieldMissionHTML(p) : p.interaction==='woodmission' ? woodMissionHTML(p) : p.interaction==='problab' ? probabilityLabHTML(p) : p.interaction==='dataviz' ? dataVisualizationHTML(p) : p.interaction==='statmeasures' ? statisticsMeasuresHTML(p) : p.interaction==='statisticsgame' ? statisticsGameHTML(p) : p.interaction==='divideanimals' ? divisionAnimalsHTML(p) : p.interaction==='equalgroups' ? equalGroupsHTML(p) : p.interaction==='takeaway' ? takeawayTaskHTML(p) : p.interaction==='gather' ? gatherTaskHTML(p) : p.interaction==='rabbitline' ? rabbitLineHTML(p) : p.interaction==='strategyline' ? strategyLineHTML(p) : p.interaction==='tenbridge' ? tenBridgeHTML(p) : p.interaction==='tenframe' ? tenframeTaskHTML(p) : p.interaction==='splittwo' ? splitTaskHTML(p) : p.interaction==='partwhole' ? partWholeHTML(p) : p.interaction==='dragcount' ? dragTaskHTML(p) : p.interaction==='fractionfun' ? fractionFunHTML(p) : p.interaction==='equivalentbars' ? equivalentBarsHTML(p) : p.interaction==='fractionfactor' ? fractionFactorHTML(p) : p.interaction==='commondenominator' ? commonDenominatorHTML(p) : p.interaction==='fractionarithmetic' ? fractionArithmeticHTML(p) : p.interaction==='fractionoperation' ? fractionOperationsHTML(p) : p.interaction==='hundredgrid' ? hundredGridHTML(p) : p.interaction==='geonext' ? geometryNextHTML(p) : p.interaction==='advancedgeo' ? geometryAdvancedHTML(p) : p.interaction==='geoexplore' ? geometryExploreHTML(p) : p.interaction==='geomarea' ? geometryAreaHTML(p) : p.interaction==='areavolume' ? areaVolumeHTML(p) : p.interaction==='coordinates' ? coordinateHTML(p) : p.interaction==='geomotion' ? geometryMotionHTML(p) : p.interaction==='geogrid' ? geometryGridHTML(p) : `<h3>${p.q}</h3><div class="answers">${p.choices.map(x=>`<button class="choice" data-answer="${x}">${p.display?p.display(x):x}</button>`).join('')}</div>`;
+ return `<div class="question" aria-label="Matematikopgave"><div class="dots" aria-label="${state.streak} af 5 rigtige">${'★ '.repeat(state.streak)}${'☆ '.repeat(5-state.streak)}</div><div class="listen-row"><button type="button" class="listen-button" id="listenQuestion" aria-label="Læs opgaven højt">🔊 <span>Hør opgaven</span></button></div>${p.guide586?`<p class="g586-guide">${startWords586()[p.guide586]}</p>`:''}${inner}<p role="status" class="answer-feedback">${state.feedback||''}</p>${state.helpUsed?'<p class="hint">Dette forsøg er med hjælp og tæller ikke i de fem rigtige.</p>':'<button type="button" class="tip-button" id="showHint" aria-label="Få hjælp til opgaven">💡 Hjælp</button>'}<div id="extraHint" class="support" ${state.helpUsed?"":"hidden"}>${p.hint}</div><button type="button" class="listen-button small" id="readHint" ${state.helpUsed?"":"hidden"} aria-label="Læs hjælpen højt">🔊 Hør hjælp</button></div>`;
 }
 
 function updateDragCount(){
@@ -6049,7 +6566,7 @@ function showForestFeedback(isCorrect){
  effect.setAttribute('aria-label',isCorrect?'Rigtigt':'Prøv igen');
  effect.innerHTML=isCorrect?'<span class="forest-symbol">✓</span><div class="forest-burst">🍃 ✨ 🌿 ⭐ 🍃</div>':'<span class="forest-symbol">↻</span><div class="forest-prompt">Prøv igen</div>';
  holder.appendChild(effect);
- holder.querySelectorAll('[data-answer],#checkDrag,#resetDrag,#checkSplit,#resetSplit,#checkRabbit,#resetRabbit,.rabbit-stop,.drag-animal,.ff-btn,.ff-adjust,.ff-sprinkle,.ff-sector,.ff-counter,.eq-choice,.eq-piece,.eq-check,.eq-reset,.factor-choice,#ggCheck,#ggClear,[data-geo-cell],.wood-controls button,[data-wood-nest],[data-field-choice],#fieldDraw,#opsControls button,.grove-mission button,.clearing-mission button,.creek-mission button,.workshop-mission button,.trail-mission button,.map-mission button,.map-mission select').forEach(b=>b.disabled=true);
+ holder.querySelectorAll('[data-answer],#checkDrag,#resetDrag,#checkSplit,#resetSplit,#checkRabbit,#resetRabbit,.rabbit-stop,.drag-animal,.ff-btn,.ff-adjust,.ff-sprinkle,.ff-sector,.ff-counter,.eq-choice,.eq-piece,.eq-check,.eq-reset,.factor-choice,#ggCheck,#ggClear,[data-geo-cell],.wood-controls button,[data-wood-nest],[data-field-choice],#fieldDraw,#opsControls button,.grove-mission button,.clearing-mission button,.creek-mission button,.workshop-mission button,.trail-mission button,.map-mission button,.map-mission select,.fence-mission button,.flock-fix button,[data-dv-plus],[data-dv-minus],#dvCheck,#dvReset,#checkDiv,#resetDiv,.pilot-add-den,[data-area-cell],#geoAreaCheck,#geoAreaReset,.g585-mission button,.b587 button,.b587 input').forEach(b=>b.disabled=true);
 }
 function answer(v){stopReading();
  if(answeringFeedback)return;
@@ -6084,7 +6601,7 @@ function commitAnswer(v){
    state.helpUsed=true;
    state.feedback=(p.interaction==='dataviz'&&(p.mode==='distribution'||p.mode==='line'))
       ?'Tæl dyrene i de markerede grupper igen.'
-      :"Prøv samme opgave igen. Brug hjælpen nedenunder.";
+      :p.interaction==='bridge587'?bridgeWords587().retry:"Prøv samme opgave igen. Brug hjælpen nedenunder.";
  }
  draw();
 }
