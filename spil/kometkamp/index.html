@@ -58,12 +58,13 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 #bouncePad{pointer-events:none}
 #bouncePad.triggered .pad-ring{fill:#4a8d83;stroke:#e5fff2;stroke-width:4}
 @media(max-height:360px){#rules h2{font-size:18px}#rules p,#rules .hintlist{font-size:12px}#rules .hintlist{gap:3px}}
+#launchArt.at-edge .hint-gesture{display:none}
 </style></head>
 <body>
 <header><h1><span class="titlemark" aria-hidden="true">✦</span> Kometkamp</h1><div class="tools"><select id="length" aria-label="Kast pr. hold"><option value="5">5 kast</option><option value="8">8 kast</option><option value="12">12 kast</option></select><button id="info" type="button">Sådan spilles</button><button id="restart" type="button" aria-label="Start ny kamp" title="Start ny kamp">↺</button><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
 <div class="hud" aria-label="Pointtavle"><div class="team sun" id="team0"><span>☀ Sol</span><strong id="score0">0</strong><span id="boost0" class="boost" hidden>×2 på næste</span></div><div class="turnbox"><strong id="turn">Sol kaster</strong><small id="round">Runde 1 af 5</small></div><div class="team moon" id="team1"><span>☾ Måne</span><strong id="score1">0</strong><span id="boost1" class="boost" hidden>×2 på næste</span></div></div>
 <main class="arena">
-<svg id="board" viewBox="0 0 1000 520" preserveAspectRatio="none" tabindex="0" role="group" aria-label="Kastebane. Svirp kometen frem. Med tastatur: sigt med piletasterne, hold mellemrum og slip for at kaste.">
+<svg id="board" viewBox="0 0 1000 520" preserveAspectRatio="none" tabindex="0" role="group" aria-label="Kastebane. Tryk i startfeltet for at placere kometen, og svirp frem. Tastatur: Shift og piletaster flytter startpunktet; pil op og ned sigter; hold mellemrum og slip for at kaste.">
 <defs>
 <linearGradient id="space" x2="1" y2="1"><stop stop-color="#142443"/><stop offset=".58" stop-color="#1b2451"/><stop offset="1" stop-color="#392649"/></linearGradient>
 <radialGradient id="nebula"><stop stop-color="#9c70b7" stop-opacity=".5"/><stop offset="1" stop-color="#687cc4" stop-opacity="0"/></radialGradient>
@@ -75,14 +76,14 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 <ellipse cx="695" cy="234" rx="480" ry="296" fill="url(#nebula)" transform="rotate(-13 695 234)"/>
 <path d="M10 403Q258 375 427 254Q659 88 996 110M11 448Q294 382 459 278Q650 148 1000 140" fill="none" stroke="#9eb1ee" stroke-opacity=".09" stroke-width="21"/>
 <rect width="1000" height="520" fill="url(#grid)" rx="18"/><g id="scenery" aria-hidden="true"></g>
-<path d="M249 24v472" stroke="#96b1e6" stroke-dasharray="6 10" stroke-opacity=".48"/>
-<g aria-hidden="true"><text x="123" y="52" text-anchor="middle" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">FÆLLES START</text><text x="982" y="45" text-anchor="end" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">MÅLFELTER</text></g>
+<rect x="14" y="12" width="230" height="496" rx="18" fill="#63c7b420" stroke="#a3e6dc" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 7"/>
+<g aria-hidden="true"><text id="startLabel" x="123" y="52" text-anchor="middle" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">FÆLLES STARTFELT</text><text x="982" y="45" text-anchor="end" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">MÅLFELTER</text></g>
 <g id="launchArt" aria-hidden="true">
 <circle cx="142" cy="260" r="52" fill="#263c62" opacity=".8" stroke="#799fd3" stroke-width="2" stroke-dasharray="4 7"/>
 <ellipse cx="142" cy="287" rx="39" ry="13" fill="#101d37" opacity=".75"/>
-<path d="M88 312q-5-7 0-13l9-10-12-10q-4-4 0-8 3-4 8-1l16 11 15-15q5-4 8 0 3 3 0 7l-6 7 11 1q8 2 6 9l-3 15q-2 7-9 12l-9 6q-5 4-10 0z" fill="#e1efff" stroke="#7ea7db" stroke-width="3"/>
-<path d="M166 300h50m0 0-12-10m12 10-12 10" fill="none" stroke="#d4e4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="143" y="361" text-anchor="middle" font-size="20" font-weight="800" fill="#d9e7ff">Svirp frem</text>
+<path class="hint-gesture" d="M88 312q-5-7 0-13l9-10-12-10q-4-4 0-8 3-4 8-1l16 11 15-15q5-4 8 0 3 3 0 7l-6 7 11 1q8 2 6 9l-3 15q-2 7-9 12l-9 6q-5 4-10 0z" fill="#e1efff" stroke="#7ea7db" stroke-width="3"/>
+<path class="hint-gesture" d="M166 300h50m0 0-12-10m12 10-12 10" fill="none" stroke="#d4e4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
 </g>
 <g id="fields" aria-hidden="true"></g>
 <g id="bouncePad" aria-hidden="true" transform="translate(605 261)">
@@ -96,17 +97,17 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 <g id="aimDots"></g>
 <g id="walls" aria-hidden="true"></g><g id="trail"></g><g id="impact"></g>
 <g id="shot" transform="translate(142 260)"><circle r="31" fill="var(--play)" opacity=".21"/><circle r="20" fill="url(#ballLight)" stroke="#fff0b8" stroke-width="2"/><path d="M-9-5l4-6 7 4 5 7-5 8-7-4z" fill="#7d5571" opacity=".45"/><circle cx="-6" cy="-10" r="4" fill="#fffae7"/></g>
-<circle id="grab" cx="142" cy="260" r="63" fill="transparent" aria-hidden="true"/>
+<rect id="grab" x="14" y="0" width="230" height="520" fill="transparent" aria-hidden="true"/>
 </svg>
 </main>
-<footer><p id="status" role="status" aria-live="polite">Svirp kometen frem med fingeren. Brug også kanterne!</p></footer>
-<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Sol og Måne svirper kometen frem fra samme sted. Jo hurtigere svirp, jo hurtigere kast. Kometen springer tilbage fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Hopper væk og giver dobbelt ved landing. De to ×2-bonusser kan ikke stables.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
+<footer><p id="status" role="status" aria-live="polite">Tryk for at placere kometen. Svirp frem for at kaste.</p></footer>
+<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Tryk i startfeltet for at placere kometen, eller flyt den langsomt med fingeren. Svirp frem for at kaste. Kometen hopper fra kanterne. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Hopper væk og giver dobbelt ved landing. De to ×2-bonusser kan ikke stables.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
 <dialog id="resetDialog" class="dialog"><h2>Start en ny kamp?</h2><p>Pointene i den nuværende kamp nulstilles.</p><form method="dialog" class="actions"><button value="nej">Fortsæt spil</button><button value="ja">Ny kamp</button></form></dialog>
 <dialog id="finish" class="dialog"><h2 id="finalTitle">Kampen er slut</h2><p id="finalText"></p><form method="dialog" class="actions"><button value="vis">Se banen</button><button value="igen" id="again">Spil igen</button></form></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const O={x:142,y:260};
+const START={left:35,right:216,top:29,bottom:491}, HOME={x:142,y:260}, O={...HOME};
 const teams=[{name:'Sol',color:'#ffd381'},{name:'Måne',color:'#a3dcff'}];
 const fields=[
  {id:'lagune',x:384,y:261,r:72,base:20,kind:'points',name:'Lagune',a:'#55b4b1',b:'#1e596e',rim:'#9ee6d7'},
@@ -191,9 +192,9 @@ function resetBall(){
 }
 function resetGame(n=+$('length').value){
  cancelAnimationFrame(animationId);phase='ready';current=0;limit=n;pendingLength=n;bonus=false;normal=[0,0];score=[0,0];double=[false,false];drag=null;playCount=0;keyStart=null;keyAngle=0;
- fields.forEach((f,i)=>Object.assign(f,defaults[i],{step:0}));$('fields').innerHTML=fields.map(f=>fieldMarkup(f)).join('');
- $('bouncePad').classList.remove('triggered');document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Svirp kometen frem med fingeren. Brug også kanterne!');
- resetBall();updateHUD();
+ Object.assign(O,HOME); fields.forEach((f,i)=>Object.assign(f,defaults[i],{step:0}));$('fields').innerHTML=fields.map(f=>fieldMarkup(f)).join('');
+ $('bouncePad').classList.remove('triggered');document.body.classList.remove('drag');$('length').value=String(n);$('impact').replaceChildren();status('Tryk for at placere kometen. Svirp frem for at kaste.');
+ resetBall();placeStart(O.x,O.y);updateHUD();
 }
 function coords(e){
  const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(board.getScreenCTM().inverse());
@@ -205,7 +206,7 @@ function boundedVelocity(x,y){
  const speed=Math.hypot(x,y), factor=Math.min(1,MAX_SPEED/speed);
  return {vx:x*factor,vy:y*factor};
 }
-function velocityOf(samples){
+function velocityOf(samples,signed=false){
  const end=samples.at(-1),cut=end.t-95;
  let first=samples[0], k=samples.findIndex(p=>p.t>=cut);
  if(k>0){
@@ -213,7 +214,8 @@ function velocityOf(samples){
   first={x:before.x+(after.x-before.x)*f,y:before.y+(after.y-before.y)*f,t:cut};
  }
  const dt=Math.max(.017,(end.t-first.t)/1000);
- return boundedVelocity(1.16*(end.x-first.x)/dt,1.16*(end.y-first.y)/dt);
+ const vx=1.16*(end.x-first.x)/dt,vy=1.16*(end.y-first.y)/dt;
+ return signed?{vx,vy}:boundedVelocity(vx,vy);
 }
 function register(e){
  const p=coords(e),t=e.timeStamp;
@@ -249,15 +251,16 @@ function dimensions(){
  for(const f of fields){
   $('fields').querySelector('[data-field="'+f.id+'"]')?.setAttribute('transform','translate('+f.x+' '+f.y+') scale('+shapeX+' '+shapeY+')');
  }
- const transform='translate('+O.x+' '+O.y+') scale('+shapeX+' '+shapeY+') translate('+(-O.x)+' '+(-O.y)+')';
- $('launchArt').setAttribute('transform',transform);grab.setAttribute('transform',transform);
+ if(phase==='ready'||phase==='over'||phase==='drag')placeStart(O.x,O.y);
  $('bouncePad').setAttribute('transform','translate('+PAD.x+' '+PAD.y+') scale('+shapeX+' '+shapeY+')');
- if(phase==='ready'||phase==='over')place(O.x,O.y);
 }
-function gesture(dx,dy,ms){
- const length=Math.hypot(dx,dy);
- const factor=clamp(.9+(length/Math.max(.085,ms/1000))/5600,.92,1.22);
- return vector(dx*factor,dy*factor);
+function placeStart(x,y){
+ O.x=clamp(x,START.left,START.right);O.y=clamp(y,START.top,START.bottom);
+ const transform='translate('+O.x+' '+O.y+') scale('+shapeX+' '+shapeY+') translate('+(-HOME.x)+' '+(-HOME.y)+')';
+ $('launchArt').setAttribute('transform',transform);
+ $('launchArt').classList.toggle('at-edge',O.y<77||O.y>442||O.x<59);
+ $('startLabel').style.opacity=O.y<79?'.22':'1';
+ place(O.x,O.y);
 }
 const PAD={x:605,y:261,r:33};
 const EPS=1e-6;
@@ -315,7 +318,11 @@ function collisionMark(hit){
 
 function begin(e){
  if(phase!=='ready'||keyStart!==null||!e.isPrimary||e.button!==0)return;
- e.preventDefault();drag={id:e.pointerId,samples:[]};register(e);
+ e.preventDefault();
+ const p=coords(e),old={...O},near=Math.hypot((p.x-O.x)/shapeX,(p.y-O.y)/shapeY)<=49;
+ if(!near)placeStart(p.x,p.y);
+ drag={id:e.pointerId,samples:[],old,offsetX:near?O.x-p.x:0,offsetY:near?O.y-p.y:0,start:e.timeStamp};
+ register(e);
  phase='drag';board.setPointerCapture(e.pointerId);document.body.classList.add('drag');$('impact').replaceChildren();updateHUD();
 }
 function motion(e){
@@ -323,14 +330,22 @@ function motion(e){
  if(e.cancelable)e.preventDefault();
  for(const p of e.getCoalescedEvents?.()||[])register(p);
  register(e);
+ const speed=velocityOf(drag.samples,true);
+ if(e.timeStamp-drag.start>110 && Math.hypot(speed.vx,speed.vy)<205){
+  const p=coords(e);placeStart(p.x+drag.offsetX,p.y+drag.offsetY);
+ }
 }
 function release(e,cancel=false){
  if(phase!=='drag'||e.pointerId!==drag?.id)return;
  if(!cancel)register(e);
- const v=velocityOf(drag.samples),id=drag.id;
+ const v=velocityOf(drag.samples),d=drag;
  drag=null;phase='ready';document.body.classList.remove('drag');
- if(board.hasPointerCapture(id))board.releasePointerCapture(id);
- if(cancel||v.vx<80||Math.hypot(v.vx,v.vy)<MIN_SPEED){resetBall();updateHUD();if(!cancel)status('Svirp kometen frem og slip, mens hånden bevæger sig.');return}
+ if(board.hasPointerCapture(d.id))board.releasePointerCapture(d.id);
+ if(cancel||v.vx<80||Math.hypot(v.vx,v.vy)<MIN_SPEED){
+  if(cancel)placeStart(d.old.x,d.old.y);
+  else {const p=coords(e);placeStart(p.x+d.offsetX,p.y+d.offsetY);status('Kometen er placeret. Svirp frem for at kaste.')}
+  resetBall();updateHUD();return;
+ }
  throwBall(v.vx,v.vy);
 }
 grab.addEventListener('pointerdown',begin);
@@ -386,9 +401,14 @@ function settle(dest,banked=false){
  }
 }
 board.onkeydown=e=>{
- if(!['ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;
+ if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
  if(phase!=='ready')return;
  e.preventDefault();
+ if(e.shiftKey&&e.key.startsWith('Arrow')){
+  const shift=15;placeStart(O.x+(e.key==='ArrowLeft'?-shift:e.key==='ArrowRight'?shift:0),O.y+(e.key==='ArrowUp'?-shift:e.key==='ArrowDown'?shift:0));
+  status('Kometen er flyttet i startfeltet.');return;
+ }
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')return;
  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
   keyAngle=clamp(keyAngle+(e.key==='ArrowUp'?-3:3),-54,54);
   status('Sigte: '+(keyAngle===0?'lige frem':Math.abs(keyAngle)+'° '+(keyAngle<0?'op':'ned'))+'. Hold mellemrum, og slip.');
