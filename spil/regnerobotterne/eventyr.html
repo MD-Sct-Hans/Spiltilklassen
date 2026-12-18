@@ -220,7 +220,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
     </section>
     <section class="panel setup" id="setup" aria-labelledby="setupTitle">
       <p class="eyebrow">Matematik · 1 mod computeren</p><h2 id="setupTitle">Gør din robot klar</h2>
-      <p>Regn i ét minut. Brug energien på ét angreb.</p>
+      <p>Regn i 30 sekunder. Brug energien på ét angreb.</p>
       <div class="settings">
         <label>Regneart<select id="op"><option value="all">Alle fire</option><option value="+">Plus</option><option value="−">Minus</option><option value="×">Gange</option><option value="÷">Division</option></select></label>
         <label>Niveau<select id="level"><option value="easy">Let</option><option value="normal" selected>Mellem</option><option value="hard">Svær</option></select></label>
@@ -230,7 +230,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
       <button id="start" class="primary">Start kampen</button>
     </section>
     <section class="panel work" id="work" aria-label="Regnerunde" hidden>
-      <div class="work-head"><span class="time" id="timer" role="timer" aria-label="Tid tilbage">1:00</span><span class="energy"><span aria-hidden="true">⚡</span> <b id="energyNow">0</b> energi</span></div>
+      <div class="work-head"><span class="time" id="timer" role="timer" aria-label="Tid tilbage">0:30</span><span class="energy"><span aria-hidden="true">⚡</span> <b id="energyNow">0</b> energi</span></div>
       <div class="time-track" aria-hidden="true"><div id="timerBar"></div></div>
       <div class="math" id="math"><span id="expression" tabindex="-1"></span><span class="equals">=</span><output id="answer" aria-label="Dit svar">?</output></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
@@ -251,7 +251,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
 </main>
 <footer><span id="phaseHelp">Tal giver energi. Energi giver stærkere angreb.</span></footer>
 </div>
-<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">Sådan spiller du</h2><ol><li>Regn i 60 sekunder. Hvert rigtigt svar giver 1 energi.</li><li>Brug energien på højst ét angreb. Dyrere angreb giver mere skade.</li><li>Computeren svarer igen, hvis den har liv tilbage. Ubrugt energi gemmes til næste runde.</li></ol><p>Brug taltasterne på skærmen eller tastaturet. Enter svarer.</p><button id="closeHelp" class="primary">Luk</button></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">Sådan spiller du</h2><ol><li>Regn i 30 sekunder. Hvert rigtigt svar giver 1 energi.</li><li>Brug energien på højst ét angreb. Dyrere angreb giver mere skade.</li><li>Computeren svarer igen, hvis den har liv tilbage. Ubrugt energi gemmes til næste runde.</li></ol><p>Brug taltasterne på skærmen eller tastaturet. Enter svarer.</p><button id="closeHelp" class="primary">Luk</button></dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Begynd forfra?</h2><p id="confirmText">Den nuværende kamp bliver afsluttet.</p><div class="dialog-actions"><button id="keep" class="quiet" autofocus>Fortsæt kampen</button><button id="doRestart" class="primary">Ny kamp</button></div></dialog>
 <dialog id="gearDialog" aria-labelledby="gearTitle">
 <h2 id="gearTitle">Robotværkstedet</h2>
@@ -267,7 +267,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
 const $=id=>document.getElementById(id);
 const OPS=['+','−','×','÷'];
 const LEVELS=['easy','normal','hard'];
-const ROUND_MS=60000;
+const ROUND_MS=30000;
 const MOVES=[
  {name:'Gnistskub',symbol:'✧',cost:1,damage:6},
  {name:'Magnetbølge',symbol:'◒',cost:3,damage:14},
