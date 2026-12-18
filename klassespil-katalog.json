@@ -347,6 +347,22 @@
         5,
         6
       ]
+    },
+    {
+      "title": "Regnerobotterne",
+      "path": "spil/regnerobotterne/index.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "spil/regnerobotterne/regnerobotterne.webp",
+      "description": "Regn mod computeren, og brug dine rigtige svar som energi i en robotduel.",
+      "grades": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
     }
   ]
 }
