@@ -363,6 +363,22 @@
         5,
         6
       ]
+    },
+    {
+      "title": "Regnerobotterne: Eventyr",
+      "path": "spil/regnerobotterne/eventyr.html",
+      "subjects": [
+        "Matematik"
+      ],
+      "image": "spil/regnerobotterne/eventyr.webp",
+      "description": "Vælg en rute gennem Robotbyen, vind regnekampe, og saml udstyr på sværere afstikkere.",
+      "grades": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
     }
   ]
 }
