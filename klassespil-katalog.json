@@ -393,6 +393,22 @@
         1,
         2
       ]
+    },
+    {
+      "title": "Læseværkstedet",
+      "path": "spil/laesevaerkstedet/index.html",
+      "subjects": [
+        "Dansk"
+      ],
+      "image": "spil/laesevaerkstedet/laesevaerkstedet.webp",
+      "description": "Tag et billede af en tekst, og tryk på ordene for at høre dem.",
+      "grades": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "titel": "Læseværkstedet",
+  "fag": "Dansk",
+  "klassetrin": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "beskrivelse": "Tag et billede af en tekst, og tryk på ordene for at høre dem.",
+  "ikon": "📖",
+  "billede": "laesevaerkstedet.webp"
+}
