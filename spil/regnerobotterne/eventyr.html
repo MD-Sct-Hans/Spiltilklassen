@@ -144,6 +144,30 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
 @media(max-width:600px){#mapGrid{column-gap:4px}.node-title{display:none}.node-short{display:block}.site{align-items:flex-start}.site button{align-self:center;white-space:normal;max-width:40%}}
 @media(max-height:380px){.panel.map{gap:4px;padding-block:5px}.node{min-height:36px;border-radius:7px;gap:1px}.node .pin{font-size:.77rem}#mapGrid{gap:4px 16px}.map-tools button,.site button{min-height:26px}}
 @media(max-height:380px) and (orientation:landscape){.keys{grid-template-columns:repeat(6,1fr)}}
+/* Four branching practice lanes and three optional mixed-operation matches. */
+#mapGrid{display:grid;grid-template-columns:1fr;grid-template-rows:none;gap:clamp(4px,.9vmin,9px);padding:3px 0}
+#mapGrid .lane{display:grid;grid-template-columns:clamp(57px,12vw,124px) repeat(4,minmax(0,1fr));align-items:stretch;gap:clamp(4px,1vw,12px);position:relative}
+#mapGrid .lane:not(.extra)::before{content:'';position:absolute;left:13%;right:4%;top:50%;height:2px;background:#a4bcdd40;pointer-events:none}
+.lane-title{position:relative;display:grid;align-content:center;color:var(--tone,#dceaff);font-size:clamp(.65rem,1.8vmin,1rem);text-align:left;background:#192342;padding-left:4px}
+#mapGrid .node{min-height:clamp(39px,8.2vmin,61px);gap:1px}
+#mapGrid .node small{font-size:clamp(.52rem,1.45vmin,.78rem);color:#d6e5fe}
+#mapGrid .tile-number{color:var(--tone);font-size:clamp(.71rem,2.1vmin,1.13rem);font-weight:850;white-space:nowrap;line-height:1.04}
+#mapGrid .node:disabled .tile-number{color:#c1cde7}
+#mapGrid .node.side{background:linear-gradient(145deg,#4a365c,#234464 55%,#375c57);border-style:dashed}
+#mapGrid .node.side:disabled{background:#24283e}
+#mapGrid .node.finale{background:#3c324f}
+#mapGrid .extra{padding-top:2px}
+#mapGrid .extra .tile-number{font-size:clamp(.59rem,1.8vmin,.95rem);white-space:normal}
+#mapGrid .node[aria-pressed=true]{box-shadow:0 0 0 1px #b8ffdf55}
+@media(max-height:400px){#mapGrid{gap:3px}#mapGrid .node{min-height:30px;padding:2px}#mapGrid .lane{gap:4px}}
+@media(max-height:360px) and (orientation:landscape){
+ .map .map-heading .eyebrow{display:none}
+ .map-head{min-height:26px}
+ .panel.map{gap:3px;padding-block:4px}
+ #mapGrid .node{min-height:24px;padding:1px}
+ #mapGrid .node small{font-size:.52rem}
+ .site .site-text p{line-height:1.13}
+}
 </style></head>
 <body>
 <div id="app">
@@ -214,7 +238,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
       <div class="map-head"><div class="map-heading"><p class="eyebrow">Eventyrkort</p><h2 id="mapTitle">Robotbyen</h2></div><div class="map-tools"><button id="mapGear" class="quiet">Udstyr</button><button id="freeFight" class="quiet">Fri kamp</button></div></div>
       <p id="mapIntro"></p>
       <div id="mapGrid" aria-label="Ruter gennem robotbyen">
-        <svg id="mapEdges" aria-hidden="true"></svg>
+        
       </div>
       <div class="site"><div class="site-text" aria-live="polite"><strong id="siteTitle"></strong><p id="siteStory"></p></div><button id="siteFight" class="primary">Start kamp</button></div>
     </section>
@@ -385,90 +409,102 @@ function winGear(){
  return gifts.length?'Nyt udstyr: '+gifts.map(x=>(WEAPONS[x]||SHIELDS[x]).name).join(' og ')+'.':'';
 }
 
-const MAP_NODES={
- gate:{title:'Plusporten',short:'Plusport',op:'+',level:'easy',hp:42,name:'Bip',weapon:'base',shield:'basic',tone:'#98fff0',icon:'☷',grid:[1,2],need:[],story:'Robotbyen er gået i sort. Hjælp Bip med at genstarte porten.'},
- bridge:{title:'Minusbroen',short:'Minusbro',op:'−',level:'normal',hp:54,name:'Milo',weapon:'lynCoil',shield:'lynMesh',tone:'#9ec6ff',icon:'◇',grid:[2,1],need:['gate'],story:'På broen holder Milo strømmen til den øvre rute tilbage.'},
- works:{title:'Gangeværket',short:'Gangeværk',op:'×',level:'normal',hp:58,name:'Takt',weapon:'earthCore',shield:'earthWall',tone:'#ffcc8f',icon:'✣',grid:[2,3],need:['gate'],story:'Tag den nedre rute gennem Takts maskinhal.'},
- tower:{title:'Divisionstårnet',short:'Division',op:'÷',level:'normal',hp:68,name:'Kvot',weapon:'waterPump',shield:'waterShell',tone:'#a7efff',icon:'⌂',grid:[3,2],need:['bridge','works'],story:'Uanset ruten møder du Kvot. Han fordeler strømmen til tårnet.'},
- core:{title:'Byens kerne',short:'Kernen',op:'all',level:'hard',hp:88,name:'Nexus',weapon:'lynCoil',shield:'lynMesh',tone:'#ffb2da',icon:'✴',grid:[4,2],need:['tower'],story:'Nexus tester alle fire regnearter, før byen kan tændes igen.'},
- coil:{title:'Spoleværkstedet',short:'Spolen',op:'+',level:'hard',hp:56,name:'Spole',weapon:'lynCoil',shield:'lynMesh',tone:'#f9e89e',icon:'ϟ',grid:[1,3],need:['gate'],gift:['lynCoil','lynMesh'],story:'Ekstra svær pluskamp. Vind Lynspolen og Lynskjoldet.'},
- pump:{title:'Pumpehuset',short:'Pumpen',op:'×',level:'hard',hp:64,name:'Plask',weapon:'waterPump',shield:'waterShell',tone:'#9fddff',icon:'◉',grid:[3,3],need:['works'],gift:['waterPump','waterShell'],story:'Ekstra svær gangekamp. Vind Vandpumpen og Vandskjoldet.'},
- quarry:{title:'Krystalminen',short:'Minen',op:'÷',level:'hard',hp:70,name:'Klint',weapon:'earthCore',shield:'earthWall',tone:'#ffc994',icon:'◆',grid:[4,3],need:['tower'],gift:['earthCore','earthWall'],story:'Ekstra svær divisionskamp. Vind Jordkernen og Jordskjoldet.'},
-};
-const pathsKey='regnerobotterne-v3-eventyr';
-const mainRoute=['gate','bridge','works','tower','core'];
+const ROUTES=[
+ {id:'plus',name:'Plus',op:'+',tone:'#98fff0',icon:'+',places:['Plusporten','Lysgangen','Solkajen','Plustoppen'],rivals:['Bip','Glimt','Luma','Plus Nova'],weapon:'base',shield:'basic',hue:130},
+ {id:'minus',name:'Minus',op:'−',tone:'#a7c7ff',icon:'−',places:['Minusbroen','Skyggegaden','Månebroen','Modvægten'],rivals:['Milo','Nulnik','Måne','Minora'],weapon:'lynCoil',shield:'lynMesh',hue:185},
+ {id:'gange',name:'Gange',op:'×',tone:'#ffd18e',icon:'×',places:['Gangeværket','Tandhjulet','Rotorhallen','Mønsterstårnet'],rivals:['Takt','Rotor','Terning','Taktron'],weapon:'earthCore',shield:'earthWall',hue:12},
+ {id:'deling',name:'Division',op:'÷',tone:'#c6b3ff',icon:'÷',places:['Divisionstårnet','Fordeleren','Vandlåsen','Delekernen'],rivals:['Kvot','Vippe','Brøk','Kvotra'],weapon:'waterPump',shield:'waterShell',hue:220},
+];
 const opNames={'+':'Plus','−':'Minus','×':'Gange','÷':'Division',all:'Alle fire'};
+const MAP_NODES={};
+const TIERS=['Let','På vej','Øvet','Svær'];
+const startNeeds={plus:[],minus:['plus1'],gange:['plus1'],deling:['minus1','gange1']};
+for(const route of ROUTES)for(let band=1;band<=4;band++){
+ const id=route.id+band;
+ MAP_NODES[id]={
+  id,route:route.id,title:route.places[band-1],op:route.op,band,
+  level:band<=2?'easy':band===3?'normal':'hard',
+  hp:[36,48,60,74][band-1],name:route.rivals[band-1],tone:route.tone,icon:route.icon,
+  weapon:band===1?'base':route.weapon,shield:band<3?'basic':route.shield,hue:route.hue+(band-1)*15,
+  need:band===1?startNeeds[route.id]:[route.id+(band-1)],
+  story:band===1?'Giv bydelen strøm igen. Vind for at åbne næste kamp.':band===4?'Den sidste og sværeste kamp i denne bydel.':'Vind for at tænde næste stop på ruten.',
+ };
+}
+Object.assign(MAP_NODES,{
+ coil:{id:'coil',title:'Spoleværkstedet',short:'Spolen',op:'all',band:2,level:'normal',hp:50,name:'Spole',weapon:'lynCoil',shield:'lynMesh',tone:'#fae18d',icon:'ϟ',hue:25,need:['plus1'],gift:['lynCoil','lynMesh'],story:'Vind Lynspolen og Lynskjoldet.'},
+ pump:{id:'pump',title:'Pumpehuset',short:'Pumpen',op:'all',band:3,level:'normal',hp:64,name:'Plask',weapon:'waterPump',shield:'waterShell',tone:'#a6e2ff',icon:'◉',hue:155,need:['gange1'],gift:['waterPump','waterShell'],story:'Vind Vandpumpen og Vandskjoldet.'},
+ quarry:{id:'quarry',title:'Krystalminen',short:'Minen',op:'all',band:4,level:'hard',hp:70,name:'Klint',weapon:'earthCore',shield:'earthWall',tone:'#ffc994',icon:'◆',hue:332,need:['deling1'],gift:['earthCore','earthWall'],story:'Vind Jordkernen og Jordskjoldet.'},
+ core:{id:'core',title:'Byens kerne',short:'Finalen',op:'all',band:4,level:'hard',hp:88,name:'Nexus',weapon:'lynCoil',shield:'lynMesh',tone:'#ffb2da',icon:'✴',hue:292,need:ROUTES.map(r=>r.id+4),allNeeds:true,story:'Nexus tester alle fire regnearter, før byen kan tændes igen.'},
+});
+const pathsKey='regnerobotterne-v4-eventyr',legacyPath='regnerobotterne-v3-eventyr';
+const mainRoute=ROUTES.flatMap(r=>[1,2,3,4].map(n=>r.id+n));
 function unlocked(id,done){
- const needs=MAP_NODES[id].need;
- return !needs.length||needs.some(k=>done.includes(k));
+ const node=MAP_NODES[id];
+ if(done.includes(id))return true;
+ return !node.need.length||node.need[node.allNeeds?'every':'some'](k=>done.includes(k));
 }
 function restorePath(){
  const out=[];
  try{
-  const x=JSON.parse(localStorage.getItem(pathsKey));
-  for(const id of Array.isArray(x?.done)?x.done:[]){
-   if(Object.hasOwn(MAP_NODES,id)&&!out.includes(id)&&unlocked(id,out))out.push(id);
+  const fresh=localStorage.getItem(pathsKey);
+  const x=JSON.parse(fresh??localStorage.getItem(legacyPath));
+  const names={gate:'plus1',bridge:'minus1',works:'gange1',tower:'deling1',coil:'coil',pump:'pump',quarry:'quarry',core:'core'};
+  for(const old of Array.isArray(x?.done)?x.done:[]){
+   const id=fresh?old:names[old];
+   if(Object.hasOwn(MAP_NODES,id)&&!out.includes(id)&&(unlocked(id,out)||(!fresh&&id==='core')))out.push(id);
   }
+  if(!fresh&&out.length)localStorage.setItem(pathsKey,JSON.stringify({done:out}));
  }catch{}
  return {done:out};
 }
 const pathState=restorePath();
 function suggested(){
- if(!pathState.done.length)return 'gate';
- if(pathState.done.includes('core'))return 'core';
- if(pathState.done.includes('tower'))return 'core';
- if(unlocked('tower',pathState.done))return 'tower';
- return 'bridge';
+ const done=pathState.done;
+ if(!done.length)return 'plus1';
+ if(!done.includes('core')&&unlocked('core',done))return 'core';
+ return mainRoute.find(k=>!done.includes(k)&&unlocked(k,done))||'core';
 }
 let selectedNode=suggested();
-let mapObserver;
-function nodePosition(el,rect){
- const r=el.getBoundingClientRect();
- return {x:r.x-rect.x+r.width/2,y:r.y-rect.y+r.height/2};
-}
-function drawMapEdges(){
- if($('map').hidden)return;
- const grid=$('mapGrid'), rect=grid.getBoundingClientRect(), svg=$('mapEdges');if(!rect.width||!rect.height)return;
- svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
- for(const [to,site] of Object.entries(MAP_NODES)){
-  const end=nodePosition(grid.querySelector('[data-node="'+to+'"]'),rect);
-  for(const fr of site.need){
-   const start=nodePosition(grid.querySelector('[data-node="'+fr+'"]'),rect);
-   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
-   p.setAttribute('d','M'+start.x+' '+start.y+' L'+end.x+' '+end.y);
-   p.classList.toggle('open',pathState.done.includes(fr));p.classList.toggle('side',!!site.gift);svg.append(p);
-  }
- }
-}
 function selectNode(id,focus=false){
  if(!unlocked(id,pathState.done))return;
  selectedNode=id;
  const n=MAP_NODES[id], done=pathState.done.includes(id);
  for(const card of $('mapGrid').querySelectorAll('button[data-node]'))card.setAttribute('aria-pressed',String(card.dataset.node===id));
  $('siteTitle').textContent=n.title+' · '+n.name;
- $('siteStory').textContent=n.story;
- $('siteFight').textContent=done?'Spil kampen igen':'Start mod '+n.name;
+ const detail=n.gift?'Alle fire regnearter · '+TIERS[n.band-1]+'. ':n.route?opNames[n.op]+' '+n.band+'/4 · '+TIERS[n.band-1]+'. ':'';
+ $('siteStory').textContent=detail+n.story;
+ $('siteFight').textContent=done?'Spil igen':'Start mod '+n.name;
  rivalArt();
  if(focus)$('siteFight').focus();
 }
 function renderMap(){
- const grid=$('mapGrid');
- for(const b of grid.querySelectorAll('button'))b.remove();
- for(const [k,n] of Object.entries(MAP_NODES)){
-  const b=document.createElement('button');b.type='button';b.dataset.node=k;b.className='node';
-  b.style.gridColumn=n.grid[0];b.style.gridRow=n.grid[1];b.style.setProperty('--tone',n.tone);
-  b.classList.toggle('side',!!n.gift);const done=pathState.done.includes(k);
-  b.classList.toggle('completed',done);b.disabled=!unlocked(k,pathState.done);
-  b.setAttribute('aria-label',n.title+', '+opNames[n.op]+(n.gift?', udstyrskamp':'')+(done?', vundet':b.disabled?', låst':''));
-  for(const [cls,t] of [['pin',done?'✓':b.disabled?'○':n.icon],['node-title',n.title],['node-short',n.short],['node-detail',n.gift?'Udstyr · '+opNames[n.op]:opNames[n.op]]]){
-   const span=document.createElement('span');span.className=cls;span.textContent=t;span.setAttribute('aria-hidden','true');b.append(span);
-  }
-  b.onclick=()=>selectNode(k);grid.append(b);
+ const grid=$('mapGrid');grid.replaceChildren();
+ function node(id){
+  const n=MAP_NODES[id],done=pathState.done.includes(id);
+  const b=document.createElement('button');b.type='button';b.dataset.node=id;b.className='node';
+  b.style.setProperty('--tone',n.tone);
+  b.classList.toggle('side',!!n.gift);b.classList.toggle('finale',id==='core');
+  b.classList.toggle('completed',done);b.disabled=!unlocked(id,pathState.done);
+  b.setAttribute('aria-label',n.title+', '+opNames[n.op]+(n.gift?', regnbuekamp':n.route?', niveau '+n.band:'')+(done?', vundet':b.disabled?', låst':''));
+  b.title=b.getAttribute('aria-label');
+  const label=document.createElement('span');label.className='tile-number';label.setAttribute('aria-hidden','true');
+  label.textContent=n.route?(done?'✓ '+n.band:String(n.band)):(done?'✓ ':n.gift?'🌈 ':'✦ ')+(n.short||n.title);
+  b.append(label);
+  if(n.route){const sub=document.createElement('small');sub.textContent=TIERS[n.band-1];sub.setAttribute('aria-hidden','true');b.append(sub)}
+  b.onclick=()=>selectNode(id);return b;
  }
- $('mapIntro').textContent=pathState.done.includes('core')?'Robotbyen lyser igen. Vil du udforske flere veje?':'Giv robotbyen strøm igen. Vælg din vej gennem byen.';
+ for(const r of ROUTES){
+  const lane=document.createElement('div');lane.className='lane';lane.style.setProperty('--tone',r.tone);
+  const title=document.createElement('strong');title.className='lane-title';title.textContent=r.icon+' '+r.name;
+  lane.append(title,...[1,2,3,4].map(b=>node(r.id+b)));grid.append(lane);
+ }
+ const extra=document.createElement('div');extra.className='lane extra';
+ const label=document.createElement('strong');label.className='lane-title';label.textContent='Ekstra';
+ extra.append(label,...['coil','pump','quarry','core'].map(node));grid.append(extra);
+ const n=mainRoute.filter(k=>pathState.done.includes(k)).length;
+ $('mapIntro').textContent=pathState.done.includes('core')?'Robotbyen lyser igen · '+n+'/16 hovedkampe':n+'/16 hovedkampe · Vind alle fire ruter for at åbne finalen.';
  if(!unlocked(selectedNode,pathState.done))selectedNode=suggested();
- selectNode(selectedNode);drawMapEdges();
- if(!mapObserver){mapObserver=new ResizeObserver(drawMapEdges);mapObserver.observe(grid)}
+ selectNode(selectedNode);
 }
 function adventureLoadout(n){
  return {weapon:WEAPONS[gear.weapon],shield:SHIELDS[gear.shield],rival:n};
@@ -476,7 +512,7 @@ function adventureLoadout(n){
 function adventureStart(){
  if(s.phase!=='map'||!unlocked(selectedNode,pathState.done))return;
  const n=MAP_NODES[selectedNode]; s=fresh();
- s.node=selectedNode;s.level=n.level;s.op=n.op;s.loadout=adventureLoadout(n);
+ s.node=selectedNode;s.level=n.level;s.op=n.op;s.band=n.band;s.loadout=adventureLoadout(n);
  s.hpCpu=n.hp;s.maxCpu=n.hp;
  startRound();
 }
@@ -495,7 +531,7 @@ function adventureWin(){
 function nextMap(){
  const was=s.node;s=fresh();
  if(was&&!pathState.done.includes(was))selectedNode=was;
- else selectedNode=suggested();
+ else {const prior=MAP_NODES[was]; const next=prior?.route?prior.route+(prior.band+1):null; selectedNode=next&&Object.hasOwn(MAP_NODES,next)&&!pathState.done.includes(next)&&unlocked(next,pathState.done)?next:suggested();}
  stage('map');renderMap();
 }
 function rivalArt(){
@@ -513,7 +549,7 @@ function rivalArt(){
  if(n.gift){
   add('path',{d:n.op==='+'?'M82 28 68 13 77 9 88 23m24 0 11-14 9 4-14 15':n.op==='×'?'M45 55H25V39h20zm110 0h20V39h-20z':'M66 31 70 15 79 5 84 21 94 27m12 0 10-6 5-16 9 10 4 16',fill:n.tone,stroke:'#302950','stroke-width':3});
  }
- const hue={Bip:135,Milo:182,Takt:12,Kvot:170,Nexus:295,Spole:36,Plask:155,Klint:338}[n.name];
+ const hue=n.hue;
  $('rivalBody').style.filter='hue-rotate('+hue+'deg)';
  const t=add('text',{x:100,y:124,fill:n.tone,'font-size':20,'text-anchor':'middle','font-weight':900});t.textContent=n.icon;
  $('botCpu').style.filter='drop-shadow(0 0 8px '+n.tone+'66)';
@@ -522,10 +558,28 @@ $('siteFight').onclick=adventureStart;
 $('mapGear').onclick=openGear;
 $('freeFight').onclick=()=>{s=fresh();gearSetup();stage('setup');$('start').focus()};
 $('backMap').onclick=nextMap;
+function routeProblem(op,band){
+ let a,b,answer;
+ const i=band-1;
+ if(op==='+'){
+  a=rng(...[[0,9],[8,29],[19,69],[44,139]][i]);
+  b=rng(...[[1,9],[6,19],[12,48],[25,98]][i]);answer=a+b;
+ }else if(op==='−'){
+  a=rng(...[[6,18],[18,39],[35,85],[61,160]][i]);
+  b=rng([1,5,11,25][i],Math.min(a,[9,23,55,99][i]));answer=a-b;
+ }else{
+  const tab=i===0?[1,2,5,10][rng(0,3)]:rng(...[[1,5],[2,6],[6,10],[9,15]][i]);
+  const factor=rng(...[[1,5],[3,9],[5,11],[8,15]][i]);
+  if(op==='×'){a=tab;b=factor;answer=a*b}
+  else {b=tab;a=tab*factor;answer=factor}
+ }
+ const canon=(op==='+'||op==='×')?[Math.min(a,b),Math.max(a,b)]:[a,b];
+ return {op,a,b,answer,id:canon.join(op)};
+}
 
 const phases=['map','setup','work','choose','result'];
 const rng=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
-const fresh=()=>({phase:'setup',round:0,energy:0,correct:0,total:0,hpYou:100,hpCpu:100,deadline:0,current:null,deck:[],recent:[],digits:'',enemyEnergy:0,acting:false,loadout:null,node:null,maxCpu:100,level:'normal',op:'all'});
+const fresh=()=>({phase:'setup',round:0,energy:0,correct:0,total:0,hpYou:100,hpCpu:100,deadline:0,current:null,deck:[],recent:[],digits:'',enemyEnergy:0,acting:false,loadout:null,node:null,band:null,maxCpu:100,level:'normal',op:'all'});
 let s=fresh(), generation=0, clockId=0;
 function buildProblem(op,level){
  const i=LEVELS.indexOf(level);
@@ -557,7 +611,7 @@ function getProblem(){
  const op=s.deck.pop();
  let p;
  for(let attempt=0;attempt<35;attempt++){
-  p=buildProblem(op,s.level);
+  p=s.band?routeProblem(op,s.band):buildProblem(op,s.level);
   if(!s.recent.includes(p.id))break;
  }
  s.recent.push(p.id);if(s.recent.length>10)s.recent.shift();
@@ -588,7 +642,7 @@ function stage(phase){
  $('restart').textContent=s.node?'Kort':'Ny kamp';
  $('backMap').hidden=phase!=='setup';
 
- $('phaseHelp').textContent=phase==='map'?'Lyse linjer: åben rute · Stiplede linjer: udstyrskampe':phase==='work'?'1 rigtigt svar = 1 energi':phase==='choose'?'Du gemmer ubrugt energi til næste runde.':'Tal giver energi. Energi giver stærkere angreb.';
+ $('phaseHelp').textContent=phase==='map'?'🌈 Regnbuekampe: alle fire regnearter og udstyr':phase==='work'?'1 rigtigt svar = 1 energi':phase==='choose'?'Du gemmer ubrugt energi til næste runde.':'Tal giver energi. Energi giver stærkere angreb.';
  stat();
 }
 function feedback(msg='',wrong=false){
