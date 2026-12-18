@@ -1,0 +1,12 @@
+{
+  "titel": "Ordbyggeren",
+  "fag": "Dansk",
+  "klassetrin": [
+    0,
+    1,
+    2
+  ],
+  "beskrivelse": "Lyt til ord og bogstavlyde, og træk bogstaverne op på ordlinjen.",
+  "ikon": "🔤",
+  "billede": "ordbyggeren.webp"
+}

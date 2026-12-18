@@ -379,6 +379,20 @@
         5,
         6
       ]
+    },
+    {
+      "title": "Ordbyggeren",
+      "path": "spil/ordbyggeren/index.html",
+      "subjects": [
+        "Dansk"
+      ],
+      "image": "spil/ordbyggeren/ordbyggeren.webp",
+      "description": "Lyt til ord og bogstavlyde, og træk bogstaverne op på ordlinjen.",
+      "grades": [
+        0,
+        1,
+        2
+      ]
     }
   ]
 }
