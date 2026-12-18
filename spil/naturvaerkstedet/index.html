@@ -12,6 +12,21 @@ dialog{background:#fff9e7;color:#173c33;border:0;border-radius:17px;padding:clam
 .app{grid-template-rows:auto minmax(0,1fr) auto auto}.zones{display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 4px;background:#285648;min-width:0}.zones button{font-size:clamp(.65rem,1.9vmin,.95rem);padding:4px 8px;min-height:28px;background:#376654;color:#fff4db;min-width:0;white-space:nowrap}.zones button[aria-pressed=true]{background:#e8eecb;color:#1c4030}.zones small:not(:empty){display:inline-block;font-size:.73em;padding:1px 3px;margin-left:3px;background:#ffdc94;color:#203b30;border-radius:20px}.zone-art{display:none}.zone-art.on{display:inline}.quit{flex:none;padding:6px 9px;min-height:35px;background:#dce7bf;color:#183b31;font-size:clamp(.67rem,2vmin,.94rem)}.deck{gap:5px}.choices{width:min(780px,100%);min-width:0}.book-nav{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:3px 0}.book-nav button:disabled{opacity:.5}.book-nav span{font-size:.77rem;text-align:center}.source{font-size:.75rem}
 @media(max-width:480px){.zones button{padding:3px 5px}.zones button small:not(:empty){margin-left:2px}.mainBtn{padding:4px 9px}.compareBtn,.quit{padding:4px 5px}.choices button{overflow-wrap:anywhere;line-height:1}.deck{gap:4px}}
 @media(max-height:400px) and (min-width:501px){.zones{padding:2px}.zones button{min-height:22px;padding:2px 6px}.quit,.compareBtn{min-height:28px}.book-nav button{min-height:23px}}
+.app{grid-template-rows:auto minmax(0,1fr) auto}
+.deck{gap:clamp(4px,1vw,12px);flex-wrap:wrap}
+.choices{flex:1 1 36%;width:auto;max-width:760px}
+.choice{line-height:1.13!important;overflow-wrap:normal!important}
+.clock-time{font-size:clamp(1.28rem,4vmin,2.1rem)}
+.clock-panel{padding:7px 12px}
+#step:empty{display:none}
+@keyframes wander{0%,100%{transform:translate(0,0)}25%{transform:translate(13px,-6px)}55%{transform:translate(6px,5px)}78%{transform:translate(-12px,1px)}}
+.critter.walking .motion > .art{animation:wander 9s 2.8s ease-in-out infinite}
+.critter .motion{transform-origin:0 0}
+#gardenSound{padding:5px 10px;margin:0}
+.cue .fact{font-size:clamp(.65rem,1.63vmin,.91rem);max-width:48ch;color:#375942;margin:4px auto 0}
+.mic-option{display:flex;align-items:center;gap:6px;font-size:.81rem;padding:3px 0}
+@media(max-width:600px){.choices{flex-basis:100%}.deck{min-height:44px}.choice{min-height:48px}.choice svg{width:26px;height:24px}}
+@media(max-height:400px) and (min-width:501px){.choices{flex-basis:50%}.clock-panel{padding:3px 8px}.clock-time{font-size:1.18rem}}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="brand"><span aria-hidden="true">❧</span> Naturværkstedet</div><div class="tools"><button id="clockBtn" aria-pressed="false">Timer</button><button id="bookBtn">Naturbog</button><button id="resetBtn">Ny have</button><button id="fullBtn">Fuld skærm</button></div></header>
@@ -259,19 +274,32 @@ dialog{background:#fff9e7;color:#173c33;border:0;border-radius:17px;padding:clam
 <g id="animal-pond" class="critter" transform="translate(802 525)"><g class="art"><ellipse cy="16" rx="32" ry="8" fill="#2a6f65" opacity=".46"/><use href="#frog" transform="scale(1.32)"/></g></g>
 <g id="animal-flowers" class="critter" transform="translate(598 404)"><g class="art"><g class="beeFly"><use href="#bee" transform="scale(1.28)"/></g></g></g>
 <g id="area-1" class="zone-art" aria-hidden="true"><path d="M303 353q189-51 414 4" stroke="#b6b376" stroke-width="10" stroke-dasharray="4 11" fill="none" opacity=".55"/><ellipse cx="560" cy="432" rx="390" ry="71" fill="#c9cc86" opacity=".31"/></g><g id="position-nettles"><g id="place-nettles" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-nettles"/></g></g><g id="animal-nettles" class="critter" transform="translate(56 22)"><g class="art"><use href="#art-animal-nettles"/></g></g></g><g id="position-sand"><g id="place-sand" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-sand"/></g></g><g id="animal-sand" class="critter" transform="translate(56 22)"><g class="art"><use href="#art-animal-sand"/></g></g></g><g id="position-tall"><g id="place-tall" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-tall"/></g></g><g id="animal-tall" class="critter" transform="translate(75 22)"><g class="art"><use href="#art-animal-tall"/></g></g></g><g id="area-2" class="zone-art" aria-hidden="true"><path d="M96 373q132-49 290-16 135-57 277-21 182-46 357 25l23 33q-168 19-356 4-161 22-314 2-147 23-277-1z" fill="#527e56" opacity=".66"/><path d="M108 403q315 31 547-8 202 20 369-1" stroke="#8ca96b" stroke-width="8" fill="none"/></g><g id="position-berries"><g id="place-berries" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-berries"/></g></g><g id="animal-berries" class="critter" transform="translate(56 22)"><g class="art"><use href="#art-animal-berries"/></g></g></g><g id="position-nest"><g id="place-nest" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-nest"/></g></g><g id="animal-nest" class="critter" transform="translate(56 22)"><g class="art"><use href="#art-animal-nest"/></g></g></g><g id="position-leaves"><g id="place-leaves" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-leaves"/></g></g><g id="animal-leaves" class="critter" transform="translate(75 79)"><g class="art"><use href="#art-animal-leaves"/></g></g></g><g id="area-3" class="zone-art" aria-hidden="true"><path d="M20 563 225 389l324-32L696 410 495 602H20z" fill="#b7a982" opacity=".52"/><path d="M95 560 262 407m-59 163 134-162m-20 171 99-175m-235 81 416 17m-496 43 453 9" fill="none" stroke="#92876a" stroke-width="2.5" opacity=".47"/></g><g id="position-stones"><g id="place-stones" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-stones"/></g></g><g id="animal-stones" class="critter" transform="translate(56 79)"><g class="art"><use href="#art-animal-stones"/></g></g></g><g id="position-bath"><g id="place-bath" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-bath"/></g></g><g id="animal-bath" class="critter" transform="translate(56 79)"><g class="art"><use href="#art-animal-bath"/></g></g></g><g id="position-trunk"><g id="place-trunk" class="habitat"><g class="art"><ellipse cx="60" cy="83" rx="75" ry="17" fill="#3c6348" opacity=".27"/><use href="#art-trunk"/></g></g><g id="animal-trunk" class="critter" transform="translate(75 79)"><g class="art"><use href="#art-animal-trunk"/></g></g></g></svg>
-<div class="cue" role="status"><p class="step" id="step"></p><h1 id="title"></h1><p id="subtitle"></p></div>
-<p class="tip" id="tip" role="status" hidden></p>
-<div id="clockPanel" class="tip clock-panel" hidden><div class="clock-line"><span id="clockHint" role="status"></span><span id="clockCount" class="clock-time" aria-label="Resterende arbejdstid" hidden></span></div><progress id="clockProgress" max="100" value="0" aria-label="Optjent arbejdstid" hidden></progress></div>
+<div class="cue" role="status"><p class="step" id="step"></p><h1 id="title"></h1><p id="subtitle"></p><p id="tip" class="fact" hidden></p></div>
+
+<p class="tip" id="gardenSound" role="status" hidden></p><div id="clockPanel" class="tip clock-panel" hidden><div class="clock-line"><span id="clockHint" role="status"></span><span id="clockCount" class="clock-time" aria-label="Resterende arbejdstid" hidden></span></div><progress id="clockProgress" max="100" value="0" aria-label="Optjent arbejdstid" hidden></progress></div>
 <div id="sceneDescription" class="sr"></div>
 </main>
-<nav class="zones" aria-label="De fire dele af haven"><button id="zone0" aria-pressed="false">Baghaven<small aria-hidden="true"></small></button><button id="zone1" aria-pressed="false">Vilde hjørne<small aria-hidden="true"></small></button><button id="zone2" aria-pressed="false">Ved hækken<small aria-hidden="true"></small></button><button id="zone3" aria-pressed="false">Terrassen<small aria-hidden="true"></small></button></nav><footer class="deck"><button class="mainBtn" id="advance"></button><button class="compareBtn" id="compareBtn" aria-pressed="false" hidden>Vis før</button><div class="choices" id="choices" aria-label="Vælg, hvad haven skal have" hidden></div><button id="park" class="quit">Afslut</button><button id="resume" class="quit" hidden>Fortsæt</button></footer>
+<footer class="deck">
+<div class="choices" id="choices" aria-label="Vælg en forbedring"></div>
+<button id="more" class="quit" hidden>Flere valg</button>
+<button id="advance" class="mainBtn" hidden>Start timeren</button>
+<button id="micOff" class="quit" hidden>Sluk mikrofon</button>
+<button id="fallback" class="quit" hidden>Brug uden mikrofon</button>
+<button id="change" class="quit" hidden>Skift valg</button>
+<button id="park" class="quit">Afslut</button>
+<button id="compareBtn" class="compareBtn" aria-pressed="false" hidden>Vis haven før</button>
+<button id="resume" class="mainBtn" hidden>Fortsæt i haven</button>
+</footer>
 </div>
 <dialog id="book" aria-labelledby="bookTitle"><h2 id="bookTitle">Havens naturbog</h2><div class="book-nav"><button id="bookPrev" aria-label="Forrige del af haven">‹</button><span id="bookZone" aria-live="polite"></span><button id="bookNext" aria-label="Næste del af haven">›</button></div><ul id="sightings"></ul><p>I en virkelig have kan I beholde græs til leg og give et hjørne plads til natur. Dyrene kommer af sig selv, hvis stedet passer dem.</p><div class="controls"><button id="bookClose">Luk</button><a href="https://sgavmst.dk/natur-og-jagt/natur-og-biodiversitet/saerligt-for-borgere" target="_blank" rel="noopener noreferrer">Fakta om levesteder ↗</a> <a class="source" href="https://www.dof.dk/fakta-om-fugle/fugle-i-haven/fuglevenlig-have" target="_blank" rel="noopener noreferrer">Fugle i haven ↗</a></div></dialog>
 <dialog id="reset" aria-labelledby="resetTitle"><h2 id="resetTitle">Begynd på en ny have?</h2><p>Det fjerner de levesteder og dyr, I har fået på tavlen.</p><div class="controls"><button id="cancelReset" autofocus>Behold haven</button><button id="confirmReset" class="action">Start forfra</button></div></dialog>
-<dialog id="clockDialog" aria-labelledby="clockTitle"><h2 id="clockTitle">Tid til arbejde</h2><p>Vælg, hvor længe klassen skal arbejde, før næste havevalg åbner.</p><div class="clock-fields"><label>Minutter<input id="workMinutes" type="number" min="0" max="60" step="1" value="3" inputmode="numeric"></label><label>Sekunder<input id="workSeconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label><label>Lydniveau, hvis mikrofonen er tændt<select id="soundSetting"><option value="quiet">Stille arbejde</option><option value="normal" selected>Lav arbejdsstemme</option><option value="room">Makkersnak</option></select></label></div>
-<p>Med mikrofon: Brug de første 2 sekunder på den lyd, der passer til arbejdet. Ved vedvarende højere lyd pauser tiden. Lyd måles her på enheden; den bliver ikke optaget, gemt eller sendt.</p>
+<dialog id="clockDialog" aria-labelledby="clockTitle">
+<h2 id="clockTitle">Timerindstillinger</h2><p>Vælg arbejdstid. Ændringer i tiden gælder fra næste startede runde.</p>
+<div class="clock-fields"><label>Minutter<input id="workMinutes" type="number" min="0" max="60" step="1" value="3" inputmode="numeric"></label><label>Sekunder<input id="workSeconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label><label>Passende lydniveau<select id="soundSetting"><option value="quiet">Stille arbejde</option><option value="normal">Lav arbejdsstemme</option><option value="room">Makkersnak</option></select></label></div>
+<label class="mic-option"><input id="micSetting" type="checkbox" checked> Brug mikrofon til at måle arbejdsro</label>
+<p>Lad klassen arbejde roligt de første 2 sekunder, så mikrofonen kan finde arbejdslyden. Dyret kommer frem efter halv rundetid, dog højst 2 minutters arbejdsro. Ved støj gemmer det sig. Efter runden måler den videre, indtil du slukker den eller afslutter. Ingen lyd bliver optaget, gemt eller sendt.</p>
 <p id="clockError" class="clock-error" role="alert" hidden></p>
-<div class="controls"><button id="clockClose">Luk</button><button id="stopClock" hidden>Sæt på pause</button><button id="startPlain">Start uden mikrofon</button><button id="startMic" class="action">Start med mikrofon</button></div></dialog>
+<div class="controls"><button id="clockClose">Luk</button><button id="clockSave" class="action">Gem indstillinger</button></div></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -291,190 +319,272 @@ Object.assign(DATA,{
  bath:{name:'Sæt et lavt fuglebad',alt:'Brug en lukket tønde',icon:'tiles',need:'Drikkevand',question:'Hvor kan en spurv drikke?',clue:'Små fugle skal kunne komme hen til vandet.',why:'En lukket tønde samler regn til haven, men fuglene kan ikke drikke af den.',place:'Fuglebadet',animal:'Spurv',fact:'Et rent, lavt fuglebad med frisk vand giver fugle et sted at drikke.'},
  trunk:{name:'Lad en død stamme ligge',alt:'Fjern alt det døde træ',icon:'rake',need:'Dødt ved',question:'Hvad kan leve i en død stamme?',clue:'Nogle billelarver lever under barken eller inde i træet.',why:'Hvis alt det døde træ fjernes, mister de et levested.',place:'Den døde stamme',animal:'Billelarve',fact:'Nogle billelarver lever i dødt træ. Lad en stamme ligge uforstyrret.'}
 });
-const order=Object.keys(DATA),key='naturvaerkstedet-v1';
+const order=Object.keys(DATA), key='naturvaerkstedet-v5', priorKey='naturvaerkstedet-v4', legacyKey='naturvaerkstedet-v1';
 const zones=['Baghaven','Vilde hjørne','Ved hækken','Terrassen'];
 const zoneOf=k=>Math.max(0,Math.floor(order.indexOf(k)/3));
-const empty=()=>({rev:3,built:[],phase:'work',last:null,resume:null,earned:0});
+const empty=()=>({built:[],seen:[],selected:null,last:null,parked:false,elapsed:0,quietElapsed:0,duration:null});
 function restore(){
- try{const x=JSON.parse(localStorage.getItem(key));
- if(!x||!Array.isArray(x.built)||x.built.length>order.length||!x.built.every((k,i)=>k===order[i])||!['work','choose','observe','seen','done'].includes(x.phase))return empty();
- if(x.rev!==3&&x.phase==='done'&&x.built.length===3)return {...empty(),built:x.built,phase:'done',resume:'work'};
- const resume=x.phase==='done'&&['work','choose','observe','seen'].includes(x.resume)?x.resume:null;
- const at=resume||x.phase;
- if(['work','choose'].includes(at)&&x.built.length>=order.length)return empty();
- if(['observe','seen'].includes(at)&&(!x.last||x.last!==x.built.at(-1)))return empty();
- if(x.phase==='done'&&!resume&&x.built.length!==order.length)return empty();
- return {...empty(),built:x.built,phase:x.phase,last:['observe','seen'].includes(at)?x.last:null,resume,earned:resume==='work'&&Number.isFinite(x.earned)?Math.min(3600,Math.max(0,x.earned)):0};
+ try{
+  const fresh=localStorage.getItem(key), prior=localStorage.getItem(priorKey), x=JSON.parse(fresh??prior??localStorage.getItem(legacyKey));
+  if(!x||!Array.isArray(x.built))return empty();
+  const built=[...new Set(x.built.filter(k=>order.includes(k)))];
+  if(!fresh&&!prior){
+   const unseen=(x.resume||x.phase)==='observe'&&built.includes(x.last)?x.last:null;
+   return {...empty(),built:built.filter(k=>k!==unseen),seen:built.filter(k=>k!==unseen),selected:unseen,parked:x.phase==='done'&&built.length<order.length};
+  }
+  const selected=order.includes(x.selected)&&!built.includes(x.selected)?x.selected:null;
+  const duration=selected&&Number.isInteger(x.duration)&&x.duration>=5&&x.duration<=3600?x.duration:null;
+  const elapsed=duration&&Number.isFinite(x.elapsed)?Math.max(0,Math.min(duration-.01,x.elapsed)):0;
+  const seen=fresh?(Array.isArray(x.seen)?built.filter(k=>x.seen.includes(k)):[]):built.slice();
+  return {built,seen,selected,last:built.includes(x.last)?x.last:null,parked:x.parked===true,elapsed,quietElapsed:fresh&&Number.isFinite(x.quietElapsed)?Math.max(0,Math.min(elapsed,x.quietElapsed)):0,duration};
  }catch{return empty()}
 }
-let state=restore(),attempted=false,showBefore=false;
-let visibleZone=zoneOf(['observe','seen'].includes(state.resume||state.phase)?state.last:state.phase==='done'&&state.built.length?state.built.at(-1):order[state.built.length]);
-let bookZone=0;
+let state=restore(), showBefore=false, choicePage=0, bookZone=0, animalQuiet=false;
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
-function write(t,s,next){$('title').textContent=t;$('subtitle').textContent=s;$('advance').textContent=next||'';$('advance').hidden=!next}
-function alreadySeen(k){return state.built.includes(k)&&!(state.last===k&&(state.phase==='observe'||state.phase==='done'&&state.resume==='observe'))}
-function scene(effect){
- for(let i=0;i<zones.length;i++){
-  const n=state.built.filter(k=>zoneOf(k)===i).length;
-  $('zone'+i).setAttribute('aria-pressed',String(i===visibleZone));
-  $('zone'+i).setAttribute('aria-label',zones[i]+', '+n+' af 3 forbedringer');
-  $('zone'+i).querySelector('small').textContent=n?String(n):'';
-  if(i)$('area-'+i).classList.toggle('on',i===visibleZone)
- }
+function write(t,s){if($('title').textContent!==t)$('title').textContent=t;if($('subtitle').textContent!==s)$('subtitle').textContent=s;$('subtitle').hidden=!s}
+function animate(el){el.classList.remove('new');void el.getBoundingClientRect();el.classList.add('new')}
+function alreadySeen(k){return state.built.includes(k)}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function halfway(){return !!state.selected&&state.duration!==null&&state.quietElapsed>=Math.min(state.duration/2,120)}
+function updateAnimals(){
+ const visitors=[];
  for(const k of order){
-  const current=zoneOf(k)===visibleZone&&!showBefore;
-  const on=current&&state.built.includes(k),available=current&&alreadySeen(k);
-  $('place-'+k).classList.toggle('on',on);$('animal-'+k).classList.toggle('on',available);
-  if(effect===k+'-place')animate($('place-'+k));if(effect===k+'-animal')animate($('animal-'+k));
+  const node=$('animal-'+k), mover=node.querySelector('.motion');
+  const want=!state.parked&&!showBefore&&animalQuiet&&(state.seen.includes(k)||(state.selected===k&&halfway()));
+  if(want)visitors.push(k);
+  if((node.dataset.shown==='yes')===want)continue;
+  const wasThere=node.classList.contains('on'), style=getComputedStyle(mover);
+  const old=wasThere?{transform:style.transform,opacity:style.opacity}:null;
+  mover.getAnimations().forEach(a=>a.cancel());
+  node.dataset.shown=want?'yes':'no';
+  node.classList.toggle('walking',want);
+  if(want){
+   node.classList.add('on');
+   if(!reducedMotion.matches){
+    const from=old||{transform:'translateX('+node.dataset.entry+'px)',opacity:'0'};
+    mover.animate([from,{transform:'translate(0,0)',opacity:1}],{duration:2800,easing:'cubic-bezier(.15,.55,.3,1)'});
+   }
+  }else if(!reducedMotion.matches&&wasThere&&!state.parked&&!showBefore){
+   const retreat=mover.animate([old,{transform:'translate(0,15px) scale(.73)',opacity:0}],{duration:430,easing:'ease-in',fill:'forwards'});
+   retreat.onfinish=()=>{if(node.dataset.shown==='no'){node.classList.remove('on');retreat.cancel()}};
+  }else node.classList.remove('on');
  }
- const built=showBefore?[]:state.built.filter(k=>zoneOf(k)===visibleZone), seen=built.filter(alreadySeen);
- $('sceneDescription').textContent=zones[visibleZone]+'. '+(built.length?built.map(k=>DATA[k].place).join(', ')+'. ':'Ingen byggede levesteder i denne del endnu. ')+(seen.length?'Sete dyr: '+seen.map(k=>DATA[k].animal).join(', ')+'.':'Ingen nye dyr set endnu.');
+ const habitats=showBefore?[]:[...state.built,...(state.selected?[state.selected]:[])];
+ $('sceneDescription').textContent='Haven. '+(habitats.length?habitats.map(k=>DATA[k].place).join(', ')+'. ':'Ingen nye levesteder endnu. ')+(visitors.length?'Dyr fremme: '+visitors.map(k=>DATA[k].animal).join(', ')+'.':'Ingen dyr fremme.');
+ if(state.last&&!state.selected&&!showBefore&&!state.parked){
+  write(state.seen.includes(state.last)?(animalQuiet?DATA[state.last].animal+' på besøg!':'Dyrene venter i skjul'):DATA[state.last].place+' er klar',state.built.length===order.length?'I har lavet alle 12 forbedringer.':'Vælg en ny forbedring.');
+  $('tip').hidden=!animalQuiet||!state.seen.includes(state.last);
+ }else if(state.selected&&!state.parked&&!showBefore){
+  const k=state.selected;
+  write(halfway()&&animalQuiet?DATA[k].animal+' på besøg!':DATA[k].place,'');
+  $('tip').hidden=true;
+ }else $('tip').hidden=true;
+}
+function setQuiet(value){if(value!==animalQuiet){animalQuiet=value;updateAnimals()}}
+function scene(effect){
+ for(const k of order){
+  $('place-'+k).classList.toggle('on',!showBefore&&(alreadySeen(k)||state.selected===k));
+  if(effect===k+'-place')animate($('place-'+k));
+ }
+ updateAnimals();
+}
+function choices(){
+ const available=order.filter(k=>!alreadySeen(k));
+ const pages=Math.ceil(available.length/3);
+ choicePage=Math.max(0,Math.min(choicePage,pages-1));
+ $('more').hidden=pages<=1;
+ $('more').setAttribute('aria-label','Flere forbedringer, side '+(choicePage+1)+' af '+pages);
+ const container=$('choices');container.replaceChildren();
+ for(const k of available.slice(choicePage*3,choicePage*3+3)){
+  const b=document.createElement('button');b.className='choice';b.dataset.choice=k;b.type='button';
+  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');
+  s.setAttribute('viewBox','0 0 52 42');s.setAttribute('aria-hidden','true');u.setAttribute('href','#icon-'+k);s.append(u);
+  b.append(s,document.createTextNode(DATA[k].name));
+  b.onclick=()=>{
+   if(state.selected||state.parked||alreadySeen(k))return;
+   state.selected=k;state.last=null;state.elapsed=state.quietElapsed=0;state.duration=null;
+   save();render(k+'-place');$('advance').focus();
+  };
+  container.append(b);
+ }
 }
 function render(effect){
- const {phase,built,last}=state, n=Math.min(order.length-1,built.length), current=order[n];
- const round=Math.min(order.length,built.length+(['work','choose'].includes(phase)?1:0));
- $('step').textContent=phase==='done'?built.length+' af '+order.length+' forbedringer':'Runde '+round+(phase==='choose'?' · '+DATA[current].need:'');
+ const complete=state.built.length===order.length, choosing=!complete&&!state.selected&&!state.parked, work=!!state.selected&&!state.parked;
+ $('step').textContent=state.built.length?state.built.length+' af '+order.length+' forbedringer':'';
+ $('choices').hidden=!choosing;$('more').hidden=true;
+ $('park').hidden=state.parked||complete;$('resume').hidden=!state.parked;
+ $('compareBtn').hidden=!(state.parked||complete);$('compareBtn').textContent=showBefore?'Vis haven nu':'Vis haven før';$('compareBtn').setAttribute('aria-pressed',String(showBefore));
+ $('advance').hidden=!work;$('change').hidden=!work||!!state.duration;
+ if(state.parked)write(showBefore?'Haven før':'Haven er gemt','I kan fortsætte en anden dag.');
+ else if(work)write(DATA[state.selected].place,'');
+ else if(!state.last&&complete)write('Jeres vilde have','I har lavet alle 12 forbedringer.');
+ else if(!state.last)write('Vælg en forbedring','');
+ $('tip').hidden=!state.last||!!state.selected||showBefore;
+ $('tip').textContent=state.last?DATA[state.last].fact:'';
+ if(choosing)choices();
  scene(effect);roundClock.reflect();
- $('choices').hidden=phase!=='choose';
- $('park').hidden=phase==='done';$('resume').hidden=phase!=='done'||!state.resume;
- $('compareBtn').hidden=phase!=='done';$('compareBtn').textContent=showBefore?'Vis nu':'Vis før';$('compareBtn').setAttribute('aria-pressed',String(showBefore));
- $('tip').hidden=!['seen','done'].includes(phase)&&!(phase==='choose'&&attempted);
- $('tip').textContent=phase==='done'?(showBefore?'Før: Færre steder med mad, vand og skjul.':built.length?'Vælg en del af haven for at se jeres forbedringer.':'I har ikke ændret haven endnu.'):phase==='seen'?DATA[last].fact:phase==='choose'&&attempted?DATA[current].why:'';
- if(phase==='work')write(built.length?'Tid til næste arbejdsrunde':'Vores helt almindelige baghave',built.length?'Næste sted: '+zones[zoneOf(current)]+'.':'Masser af kort græs. Hvad mangler de vilde dyr?','Åbn næste havevalg');
- else if(phase==='choose'){
-  const d=DATA[current];write(d.question,d.clue);
-  const c=$('choices');c.replaceChildren();
-  for(const good of (n%2?[true,false]:[false,true])){
-   const b=document.createElement('button');b.className='choice';b.dataset.choice=good?current:'alt';b.type='button';
-   const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');
-   s.setAttribute('viewBox','0 0 52 42');s.setAttribute('aria-hidden','true');u.setAttribute('href','#icon-'+(good?current:d.icon));s.append(u);b.append(s,document.createTextNode(good?d.name:d.alt));
-   b.onclick=()=>{if(state.phase!=='choose')return;if(!good){attempted=true;$('tip').hidden=false;$('tip').textContent=d.why;return}
-   state.built.push(current);state.last=current;state.phase='observe';attempted=false;visibleZone=zoneOf(current);save();render(current+'-place');$('advance').focus()};c.append(b)
-  }
- }else if(phase==='observe')write(DATA[last].place+' er klar','Hvilken gæst kunne få glæde af stedet?','Se hvem der kommer');
- else if(phase==='seen')write(DATA[last].animal+' på besøg!','Se, hvor dyret er i haven.',built.length<order.length?'Start næste arbejdsrunde':'Se hele haven');
- else write(showBefore?'Sådan så haven ud før':'Se, hvad I har skabt',showBefore?'Hvad er anderledes nu?':state.resume?'Haven er gemt. I kan fortsætte en anden dag.':'I har lavet alle 12 forbedringer.','Åbn naturbogen');
 }
-function animate(el){el.classList.remove('new');void el.getBoundingClientRect();el.classList.add('new')}
-$('advance').onclick=()=>{
- const {phase,last,built}=state;let effect;
- if(phase==='work'){attempted=false;state.phase='choose';visibleZone=zoneOf(order[built.length])}
- else if(phase==='observe'){state.phase='seen';visibleZone=zoneOf(last);effect=last+'-animal'}
- else if(phase==='seen'){if(built.length===order.length){state.phase='done';state.resume=null}else{state.phase='work';state.last=null}}
- else if(phase==='done'){openBook();return}
- else return;
- save();render(effect);
- if(state.phase==='choose')$('choices').firstElementChild?.focus();else $('advance').focus();
+function completedRound(){
+ const k=state.selected;
+ if(!k||state.parked)return;
+ state.built.push(k);if(halfway())state.seen.push(k);state.selected=null;state.last=k;
+ state.duration=null;state.elapsed=state.quietElapsed=0;choicePage=0;save();
+ const refocus=document.activeElement===$('advance');
+ render(k+'-animal');
+ if(refocus)($('choices').firstElementChild||$('compareBtn')).focus();
+}
+$('more').onclick=()=>{choicePage=(choicePage+1)%Math.ceil((order.length-state.built.length)/3);choices()};
+$('change').onclick=()=>{
+ if(!state.selected||state.duration)return;
+ state.selected=null;save();render();$('choices').firstElementChild?.focus();
 };
 $('park').onclick=()=>{
- if(state.phase==='done')return;
- state.earned=state.phase==='work'?roundClock.value():0;
- state.resume=state.phase;state.phase='done';showBefore=false;save();render();$('advance').focus();
+ state.parked=true;roundClock.stop();showBefore=false;save();render();$('resume').focus();
 };
 $('resume').onclick=()=>{
- if(!state.resume)return;
- state.phase=state.resume;state.resume=null;showBefore=false;attempted=false;
- if(state.phase==='work'&&state.earned>0)roundClock.restoreProgress(state.earned);
- state.earned=0;
- visibleZone=zoneOf(state.last||order[state.built.length]);save();render();
- if(state.phase==='choose')$('choices').firstElementChild?.focus();else $('advance').focus();
+ if(!state.parked)return;
+ state.parked=false;showBefore=false;save();render();
+ (state.selected?$('advance'):$('choices').firstElementChild)?.focus();
 };
-for(let i=0;i<zones.length;i++)$('zone'+i).onclick=()=>{visibleZone=i;scene()};
 function paintBook(){
  const list=$('sightings');list.replaceChildren();$('bookZone').textContent=zones[bookZone]+' · '+(bookZone+1)+' / '+zones.length;
  for(const k of order.filter(k=>zoneOf(k)===bookZone)){
-  const row=document.createElement('li');row.textContent=alreadySeen(k)?DATA[k].animal+': '+DATA[k].fact:DATA[k].place+': Ikke set endnu.';list.append(row)
+  const row=document.createElement('li');row.textContent=state.seen.includes(k)?DATA[k].animal+': '+DATA[k].fact:DATA[k].place+': Ikke set endnu.';list.append(row);
  }
  $('bookPrev').disabled=bookZone===0;$('bookNext').disabled=bookZone===zones.length-1;
 }
-function openBook(){bookZone=visibleZone;paintBook();$('book').showModal()}
+function openBook(){bookZone=zoneOf(state.last||state.selected);paintBook();$('book').showModal()}
 $('bookPrev').onclick=()=>{bookZone=Math.max(0,bookZone-1);paintBook()};
 $('bookNext').onclick=()=>{bookZone=Math.min(zones.length-1,bookZone+1);paintBook()};
 $('compareBtn').onclick=()=>{showBefore=!showBefore;render()};
 $('bookBtn').onclick=openBook;$('bookClose').onclick=()=>$('book').close();
 $('resetBtn').onclick=()=>$('reset').showModal();$('cancelReset').onclick=()=>$('reset').close();
-$('confirmReset').onclick=()=>{roundClock.stop('',true);state=empty();attempted=showBefore=false;visibleZone=0;save();$('reset').close();render();$('advance').focus()};
+$('confirmReset').onclick=()=>{roundClock.stop();state=empty();showBefore=false;choicePage=0;save();$('reset').close();render();$('choices').firstElementChild?.focus()};
 $('fullBtn').hidden=!document.fullscreenEnabled;$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
 document.addEventListener('fullscreenchange',()=>{$('fullBtn').textContent=document.fullscreenElement?'Luk fuld skærm':'Fuld skærm'});
 function frame(){
  const narrow=$('mural').clientWidth < $('mural').clientHeight*.95;
- $('mural').setAttribute('viewBox',narrow?'337 -25 420 660':'0 0 1060 620');
- const layout=narrow?{house:[325,119],'place-sticks':[220,-46],'place-flowers':[24,-40],'place-pond':[-242,22],'animal-sticks':[512,442],'animal-flowers':[622,364],'animal-pond':[560,547]}:
- {house:[34,144],'place-sticks':[0,0],'place-flowers':[0,0],'place-pond':[0,0],'animal-sticks':[292,488],'animal-flowers':[598,404],'animal-pond':[802,525]};
- for(const [id,p] of Object.entries(layout))$(id).setAttribute('transform','translate('+p.join(' ')+')');
- const more={"nettles": [[245, 416], [378, 398]], "sand": [[540, 392], [535, 377]], "tall": [[794, 466], [470, 490]], "berries": [[245, 416], [378, 398]], "nest": [[540, 392], [535, 377]], "leaves": [[794, 466], [470, 490]], "stones": [[245, 416], [378, 398]], "bath": [[540, 392], [535, 377]], "trunk": [[794, 466], [470, 490]]}; for(const [id,p] of Object.entries(more))$('position-'+id).setAttribute('transform','translate('+p[narrow?1:0].join(' ')+')');
+ $('mural').setAttribute('viewBox',narrow?'315 -25 435 660':'0 0 1060 620');
+ $('house').setAttribute('transform',narrow?'translate(356 122) scale(.71)':'translate(34 144)');
+ const anchors={sticks:[241,487,292,488],flowers:[583,453,598,404],pond:[823,510,802,525]};
+ for(const [i,k] of order.entries()){
+  const x=narrow?390+i%3*133:135+i%4*250;
+  const y=narrow?350+Math.floor(i/3)*68:343+Math.floor(i/4)*112;
+  const z=narrow?.44:.64, point=(a,b)=>'translate('+a+' '+b+')';
+  if(k in anchors){
+   const [px,py,ax,ay]=anchors[k];
+   $('place-'+k).setAttribute('transform',point(x,y)+' scale('+z+') '+point(-px,-py));
+   $('animal-'+k).setAttribute('transform',point(x+(ax-px)*z,y+(ay-py)*z)+' scale('+Math.max(.76,z+.28)+')');
+  }else{
+   $('position-'+k).setAttribute('transform',point(x-60*z,y-65*z)+' scale('+z+')');
+   const animal=$('animal-'+k), t=animal.dataset.origin??animal.getAttribute('transform');
+   animal.dataset.origin=t;animal.setAttribute('transform',t+' scale(1.43)');
+  }
+  const node=$('animal-'+k), edge=x<(narrow?532:530)?(narrow?315:0):(narrow?750:1060);
+  node.dataset.entry=String((edge-x+Math.sign(edge-x)*60)/(k in anchors?Math.max(.76,z+.28):z*1.43));
+ }
 }
 const roundClock=(()=>{
- let active='', mic=null, audio=null, job=0, token=0, elapsed=0, target=180, lastT=0, reason='', level='normal';
- let opened=0, seen=0, samples=[], threshold=null, over=0, under=0, held=false;
- const bands={quiet:5,normal:9,room:14}, range={min:5,max:3600};
- const hint=$('clockHint'), panel=$('clockPanel'), display=$('clockCount'), bar=$('clockProgress');
- try{const p=JSON.parse(localStorage.getItem('naturv-clock-prefs-v2'));if(p&&Number.isInteger(p.target)&&p.target>=range.min&&p.target<=range.max&&Object.hasOwn(bands,p.level)){target=p.target;level=p.level}}catch{}
- function update(msg){
-  if(panel.hidden!==(state.phase!=='work'||!active&&!msg))panel.hidden=state.phase!=='work'||!active&&!msg;
-  if(reason!==msg||hint.textContent!==msg){reason=msg;hint.textContent=msg}
-  const left=Math.max(0,Math.ceil(target-elapsed));
-  const digits=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ let active='', running=false, mic=null, audio=null, job=0, token=0, lastT=0, hint='', fail=false, saved=0;
+ let opened=0, samples=[], threshold=null, over=0, under=0, held=false;
+ const bands={quiet:5,normal:9,room:14}, range={min:5,max:3600}, prefKey='naturv-clock-prefs-v2';
+ let prefs={target:180,level:'normal',useMic:true};
+ try{
+  const p=JSON.parse(localStorage.getItem(prefKey));
+  if(p&&Number.isInteger(p.target)&&p.target>=range.min&&p.target<=range.max&&Object.hasOwn(bands,p.level))prefs={target:p.target,level:p.level,useMic:p.useMic!==false};
+ }catch{}
+ const current=()=>!!state.selected&&!state.parked;
+ const duration=()=>state.duration??prefs.target;
+ function update(msg=hint,error=fail){
+  hint=msg;fail=error;
+  const panel=$('clockPanel'), display=$('clockCount'), bar=$('clockProgress'), start=$('advance'), work=current(), target=duration();
+  panel.hidden=!work;
+  const message=hint||(prefs.useMic?'Med mikrofon':'Uden mikrofon');
+  const live=active==='mic'||active==='connecting';
+  $('micOff').hidden=!live;
+  $('gardenSound').hidden=work||!live;
+  const notice=animalQuiet?'Mikrofon tændt · arbejdsro':threshold===null?'Finder klassens arbejdslyd …':'Mikrofon tændt · dyrene gemmer sig';
+  if($('gardenSound').textContent!==notice)$('gardenSound').textContent=notice;
+  if($('clockHint').textContent!==message)$('clockHint').textContent=message;
+  const left=Math.max(0,Math.ceil(target-state.elapsed)), digits=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
   if(display.textContent!==digits)display.textContent=digits;
-  const pct=Math.min(100,elapsed/target*100);
+  display.hidden=false;bar.hidden=!state.duration;
+  const pct=Math.min(100,state.elapsed/target*100);
   if(bar.value!==pct)bar.value=pct;
-  const waiting=active==='connecting';
-  display.hidden=!active||waiting;
-  bar.hidden=!active||waiting;
-  $('clockBtn').setAttribute('aria-pressed',String(!!active));
+  start.textContent=active==='connecting'?'Annullér':running?'Pause':state.duration?'Fortsæt timeren':'Start timeren';
+  $('fallback').hidden=!work||!fail||running;
+  $('change').hidden=!work||!!state.duration||running;
  }
  function tracks(stream){for(const tr of stream?.getTracks()??[])tr.stop()}
- function stop(msg='',clear=false){
+ function stop(msg='',error=false){
   token++;if(job)clearInterval(job);job=0;tracks(mic);mic=null;
   if(audio){const ac=audio;audio=null;try{ac.close().catch(()=>{})}catch{}}
-  active='';if(clear)elapsed=0;
-  update(msg);
+  active='';running=false;threshold=null;setQuiet(false);update(msg,error);
  }
+ function error(msg){if(state.elapsed===0)state.duration=null;stop(msg,true);save()}
  function finish(){
-  stop('',true);
-  if(state.phase==='work')$('advance').click();
+  if(active==='mic'){running=false;completedRound();update('Arbejdsro');}
+  else{stop();completedRound();}
+ }
+ function add(dt){
+  const wasHalf=halfway();
+  state.elapsed+=dt;
+  if(active==='mic'&&animalQuiet)state.quietElapsed+=dt;
+  if(!wasHalf&&halfway()){updateAnimals();save()}
+  if(state.elapsed>=duration()){finish();return}
+  if(state.elapsed-saved>=2){saved=state.elapsed;save()}
  }
  function tick(analyser, data, tr){
-  if(state.phase!=='work'||document.hidden){stop('Arbejdstiden er sat på pause.');return}
+  if(state.parked||document.hidden){stop('Timeren er sat på pause.');save();return}
   const now=performance.now(),dt=Math.max(0,Math.min(.25,(now-lastT)/1000));lastT=now;
-  if($('clockDialog').open)return;
-  if(active==='timer'){elapsed+=dt;update('Arbejdsrunde');if(elapsed>=target)finish();return}
-  if(!tr||tr.readyState!=='live'){stop('Mikrofonen blev afbrudt. Fortsæt uden, eller start den igen.');return}
-  if(audio?.state!=='running'||tr.muted||!tr.enabled){if(now-opened>4500)stop('Mikrofonen svarer ikke. Prøv den almindelige timer.');return}
-  try{analyser.getFloatTimeDomainData(data)}catch{stop('Lydniveauet kunne ikke måles. Prøv den almindelige timer.');return}
+  const inDialog=!!document.querySelector('dialog[open]');
+  if(active==='timer'){if(!inDialog)add(dt);if(active)update('Arbejdstid · uden mikrofon');return}
+  if(!tr||tr.readyState!=='live'){error('Mikrofonen blev afbrudt.');return}
+  if(audio?.state!=='running'||tr.muted||!tr.enabled){if(now-opened>4500)error('Mikrofonen svarer ikke.');return}
+  try{analyser.getFloatTimeDomainData(data)}catch{error('Lydniveauet kunne ikke måles.');return}
   let sum=0,sq=0;for(let i=0;i<data.length;i++){sum+=data[i];sq+=data[i]*data[i]}
   const db=10*Math.log10(Math.max(1e-10,sq/data.length-(sum/data.length)**2));
   if(threshold===null){
-   samples.push(db);seen+=dt;
-   if(seen>=2){samples.sort((a,b)=>a-b);threshold=Math.max(-65,Math.min(-16,samples[Math.floor(samples.length*.5)]+bands[level]));samples=[]}
-   else return
+   samples.push(db);
+   if(now-opened<2000)return;
+   samples.sort((a,b)=>a-b);threshold=Math.max(-65,Math.min(-16,samples[Math.floor(samples.length*.5)]+bands[prefs.level]));samples=[];
   }
   if(db>threshold){over+=dt;under=0}else if(db<=threshold-2){under+=dt;over=0}else{over=0;under=0}
-  if(over>=1.8)held=true;
-  if(under>=.9)held=false;
-  if(!held)elapsed+=dt;
-  update(held?'Arbejdstiden venter på arbejdsro':'Arbejdsro');
-  if(elapsed>=target)finish();
+  if(!held&&over>=.55){held=true;setQuiet(false)}
+  if(under>=.9){held=false;setQuiet(true)}
+  if(running&&!inDialog&&animalQuiet&&db<=threshold)add(dt);
+  if(active)update(held?'Timeren venter på arbejdsro':animalQuiet?'Arbejdsro':'Venter på arbejdsro');
  }
  function open(){
-  $('workMinutes').value=Math.floor(target/60);$('workSeconds').value=target%60;$('soundSetting').value=level;
-  $('clockError').hidden=true;$('stopClock').hidden=!active;$('clockDialog').showModal()
+  $('workMinutes').value=Math.floor(prefs.target/60);$('workSeconds').value=prefs.target%60;
+  $('soundSetting').value=prefs.level;$('micSetting').checked=prefs.useMic;
+  $('clockError').hidden=true;$('clockDialog').showModal();
+ }
+ function settings(){
+  const m=$('workMinutes'),s=$('workSeconds'),mins=Number(m.value),secs=Number(s.value),total=mins*60+secs;
+  if(!Number.isInteger(total)||!m.validity.valid||!s.validity.valid||!Number.isInteger(mins)||!Number.isInteger(secs)||total<range.min||total>range.max){
+   $('clockError').hidden=false;$('clockError').textContent='Vælg en arbejdstid mellem 5 sekunder og 60 minutter.';return;
+  }
+  const next={target:total,level:$('soundSetting').value,useMic:$('micSetting').checked};
+  const listeningChanged=prefs.level!==next.level||prefs.useMic!==next.useMic;
+  prefs=next;
+  try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}
+  $('clockDialog').close();
+  if(active&&listeningChanged){stop('Fortsæt med de nye lydindstillinger.');save()}
+  else update(active?hint:'',false);
  }
  async function start(useMic){
-  if(state.phase!=='work')return;
-  const mins=parseInt($('workMinutes').value||'0',10),secs=parseInt($('workSeconds').value||'0',10), total=mins*60+secs;
-  if(!Number.isInteger(total)||mins<0||secs<0||secs>59||total<range.min||total>range.max||!$('workMinutes').validity.valid||!$('workSeconds').validity.valid){
-    $('clockError').hidden=false;$('clockError').textContent='Vælg en arbejdstid mellem 5 sekunder og 60 minutter.';return
-  }
-  stop();target=total;level=$('soundSetting').value;
-  try{localStorage.setItem('naturv-clock-prefs-v2',JSON.stringify({target,level}))}catch{}
-  $('clockDialog').close();
+  if(!current()||running||active==='connecting')return;
+  state.duration=duration();saved=state.elapsed;save();
+  if(useMic&&active==='mic'){running=true;lastT=performance.now();update();return}
+  if(active)stop();
+  running=true;
   if(!useMic){
-    active='timer';lastT=performance.now();update('Arbejdsrunde');job=setInterval(()=>tick(),80);return
+    active='timer';lastT=performance.now();update('Arbejdstid · uden mikrofon',false);job=setInterval(()=>tick(),80);return;
   }
   const Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!navigator.mediaDevices?.getUserMedia||!Ctx){stop('Mikrofonen er ikke tilgængelig her. Prøv en almindelig browser eller timeren uden mikrofon.');return}
-  active='connecting';update('Tillad mikrofonen i browseren');const mine=++token;let stream;
+  if(!navigator.mediaDevices?.getUserMedia||!Ctx){error('Mikrofonen er ikke tilgængelig her.');return}
+  active='connecting';update('Tillad mikrofonen i browseren',false);const mine=++token;let stream;
   try{
    audio=new Ctx();const ac=audio;
    const resumed=ac.resume().then(()=>true,()=>false);
@@ -488,31 +598,31 @@ const roundClock=(()=>{
    const input=ac.createMediaStreamSource(stream), analyser=ac.createAnalyser();
    analyser.fftSize=2048;input.connect(analyser);
    const data=new Float32Array(analyser.fftSize);
-   tr.addEventListener('ended',()=>{if(mine===token)stop('Mikrofonen blev afbrudt. Fortsæt uden, eller start den igen.')},{once:true});
-   active='mic';opened=lastT=performance.now();seen=0;samples=[];threshold=null;over=under=0;held=false;
-   update('Find den lyd, der passer til arbejdet …');job=setInterval(()=>tick(analyser,data,tr),80);
+   tr.addEventListener('ended',()=>{if(mine===token)error('Mikrofonen blev afbrudt.')},{once:true});
+   active='mic';opened=lastT=performance.now();samples=[];threshold=null;over=under=0;held=false;setQuiet(false);
+   update('Finder klassens arbejdslyd …');job=setInterval(()=>tick(analyser,data,tr),80);
   }catch(e){
    if(mine!==token){tracks(stream);return}
-   const denied=e?.name==='NotAllowedError'||e?.name==='SecurityError';
-   stop(denied?'Mikrofonen blev ikke tilladt. Timeren kan startes uden mikrofon.':'Mikrofonen kunne ikke startes. Timeren virker også uden mikrofon.');
+   error(e?.name==='NotAllowedError'||e?.name==='SecurityError'?'Mikrofonen blev ikke tilladt.':'Mikrofonen kunne ikke startes.');
   }
  }
+ $('advance').onclick=()=>{if(running||active==='connecting'){stop('Timeren er sat på pause.');save()}else start(prefs.useMic)};
+ $('fallback').onclick=()=>{start(false);$('advance').focus()};
+ $('micOff').onclick=()=>{stop('Mikrofonen er slukket.');save();if(current())$('advance').focus();else $('clockBtn').focus()};
  $('clockBtn').onclick=open;
- $('startPlain').onclick=()=>start(false);$('startMic').onclick=()=>start(true);
+ $('clockSave').onclick=settings;
  $('clockClose').onclick=()=>$('clockDialog').close();
- $('stopClock').onclick=()=>{stop('Arbejdstiden er sat på pause.');$('clockDialog').close()};
  document.addEventListener('visibilitychange',()=>{
    if(!document.hidden||!active)return;
-   if(active==='timer'){stop('Arbejdstiden er sat på pause.');return}
-   stop('Mikrofonen er slukket. Start den igen, når I er klar.');
+   stop('Timeren er sat på pause.');save();
  });
- window.addEventListener('pagehide',()=>stop());
- return {stop,value:()=>elapsed,restoreProgress(v){elapsed=v;update('Arbejdstiden er sat på pause.');},reflect(){
-   $('clockBtn').hidden=state.phase!=='work';
-   if(state.phase!=='work'){if($('clockDialog').open)$('clockDialog').close();stop('',true)}
-   else update(reason);
- }};
+ window.addEventListener('pagehide',()=>{if(active){stop();save()}});
+ return {stop,reflect:()=>update()};
 })();
-
+for(const k of order){
+ const node=$('animal-'+k), art=node.querySelector('.art');
+ const wrap=document.createElementNS('http://www.w3.org/2000/svg','g');
+ wrap.classList.add('motion');node.insertBefore(wrap,art);wrap.append(art);
+}
 new ResizeObserver(frame).observe($('mural'));frame();render();
 </script></body></html>
