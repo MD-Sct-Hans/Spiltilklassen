@@ -168,6 +168,39 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
  #mapGrid .node small{font-size:.52rem}
  .site .site-text p{line-height:1.13}
 }
+
+/* Robotbyen: artwork and genuine junctions, never a table. */
+#stage[data-view=map] .console{place-items:stretch center}
+#stage[data-view=map] .robots{opacity:.26}
+.panel.map{width:min(100%,1080px);height:100%;min-height:0;align-content:stretch;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(3px,.95vmin,9px);background:#101d31ef}
+.map-key{display:flex;width:100%;align-items:center;gap:clamp(4px,1.6vmin,12px);text-align:left;color:#e8f0fc}
+.map-key>#mapIntro{flex:1;font-size:clamp(.65rem,1.75vmin,.9rem)}
+.map-key span{white-space:nowrap;font-size:clamp(.61rem,1.55vmin,.8rem)}
+.map-key i{font-style:normal;color:#ffdd91}.map-key .key-final i{color:#ffc4e9}
+#mapGrid{display:block;width:100%;height:100%;min-height:0;border:1px solid #6faeab75;border-radius:clamp(7px,2vmin,15px);padding:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#203f4d,#142b3c 72%)}
+#cityArt{position:absolute;inset:0;width:100%;height:100%}
+.city-river{stroke:#2d7590;stroke-width:51;fill:none;opacity:.5}
+.road-bed,.road-mark{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.road-bed{stroke:#10212c;stroke-width:8;opacity:.85}
+.road-mark{stroke-width:2;opacity:.39;stroke-dasharray:3 4}
+.road-mark.open{opacity:1;stroke-width:3;stroke-dasharray:none}
+.road-mark.detour{stroke-dasharray:4 4;stroke-width:3}
+.road-mark.core-road:not(.open){opacity:.25}
+#mapGrid .node{position:absolute;z-index:1;transform:translate(-50%,-50%);width:clamp(26px,8vmin,48px);height:clamp(26px,8vmin,48px);min-height:0;display:grid;place-items:center;align-content:center;gap:0;padding:0;border:2px solid var(--tone);border-radius:50%;background:#213644;box-shadow:0 3px 0 #09151f;color:var(--tone)}
+#mapGrid .node:disabled{background:#152634;border-color:color-mix(in srgb,var(--tone) 50%,#263849);opacity:1;box-shadow:0 3px 0 #09151f}
+#mapGrid .node .tile-number{color:inherit;line-height:1;font-size:clamp(.71rem,2.4vmin,1.2rem)}
+#mapGrid .node:disabled .tile-number{color:color-mix(in srgb,var(--tone) 72%,#bacbd6)}
+#mapGrid .node[aria-pressed=true]{z-index:2;background:#306269;outline:2px solid #f1ffe2;outline-offset:2px;box-shadow:0 0 11px #a0f4dc8c}
+#mapGrid .node:focus-visible{outline:2px dashed #fff3a7;outline-offset:4px;z-index:3}
+#mapGrid .node.side{border-style:dashed;background:#453855}#mapGrid .node.side:disabled{background:#282b46}
+#mapGrid .node.finale{border-radius:32%;background:#46304d}
+#mapGrid .node.finale:disabled{background:#28263e}
+.win-mark{position:absolute;bottom:0;right:0;display:grid;place-items:center;width:clamp(12px,3vmin,18px);aspect-ratio:1;border-radius:50%;background:#b4edaf;color:#123215;font-size:clamp(.58rem,1.66vmin,.86rem);font-weight:900}
+@media(max-height:400px) and (min-aspect-ratio:4/5){#mapGrid .node{width:24px;height:24px;border-width:1px}}
+@media(max-width:500px){.map-key .key-final{display:none}.map .eyebrow{display:none}.site p{font-size:.72rem}}
+@media(max-width:350px){.map-key .key-extra{font-size:.56rem}.site p{font-size:.65rem}}
+.district-sign{position:absolute;z-index:0;transform:translateY(-50%);padding:3px 7px;border-radius:4px;background:#111e2dd6;font-size:clamp(.65rem,1.65vmin,.89rem);font-weight:850;letter-spacing:.065em;text-transform:uppercase;pointer-events:none}
+@media(max-height:400px){.district-sign{display:none}}
 </style></head>
 <body>
 <div id="app">
@@ -236,7 +269,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
   <div class="console">
     <section class="panel map" id="map" aria-labelledby="mapTitle" hidden>
       <div class="map-head"><div class="map-heading"><p class="eyebrow">Eventyrkort</p><h2 id="mapTitle">Robotbyen</h2></div><div class="map-tools"><button id="mapGear" class="quiet">Udstyr</button><button id="freeFight" class="quiet">Fri kamp</button></div></div>
-      <p id="mapIntro"></p>
+      <div class="map-key"><p id="mapIntro"></p><span class="key-extra"><i>✦</i> Regnbuekamp</span><span class="key-final"><i>⚑</i> Finale</span></div>
       <div id="mapGrid" aria-label="Ruter gennem robotbyen">
         
       </div>
@@ -477,35 +510,84 @@ function selectNode(id,focus=false){
  rivalArt();
  if(focus)$('siteFight').focus();
 }
+const MARKS={
+ plus1:[102,177],plus2:[207,92],plus3:[332,58],plus4:[473,102],
+ minus1:[295,200],minus2:[429,199],minus3:[547,157],minus4:[689,83],
+ gange1:[213,340],gange2:[130,427],gange3:[294,477],gange4:[436,452],
+ deling1:[510,333],deling2:[621,409],deling3:[754,379],deling4:[845,286],
+ coil:[104,263],pump:[372,311],quarry:[651,270],core:[889,124]
+};
+const MAP_W=1000,MAP_H=540;
+const portraitMap=matchMedia('(max-aspect-ratio: 4/5)');
+function mapArt(grid){
+ const tall=portraitMap.matches, transform=([x,y])=>tall?[y,x]:[x,y];
+ const W=tall?MAP_H:MAP_W,H=tall?MAP_W:MAP_H;
+ const ns='http://www.w3.org/2000/svg';
+ function el(tag,attrs,parent){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n}
+ const svg=el('svg',{id:'cityArt',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none','aria-hidden':'true'},grid);
+ const terrain=el('g',tall?{transform:'matrix(0 1 1 0 0 0)'}:{},svg);
+ el('path',{d:'M-40 106C187 148 38 548 454 587M633-42C599 131 622 159 790 166S960 210 1030 337','class':'city-river'},terrain);
+ el('path',{d:'M8 49Q97 5 205 23L390 5 558 48 509 151 206 151 44 227Z',fill:'#143f47'},terrain);
+ el('path',{d:'M234 189Q405 151 508 156L588 57 754 16 826 51 768 109 721 182 511 220 304 243Z',fill:'#203854'},terrain);
+ el('path',{d:'M44 331Q156 312 278 356L477 396 493 501 363 534 156 517 43 471Z',fill:'#3c382f'},terrain);
+ el('path',{d:'M482 291Q633 307 698 317L848 226 917 260 883 370 772 444 616 473 478 413Z',fill:'#333558'},terrain);
+ const district=[['#34706b',[[68,86],[213,45],[306,110],[447,53],[439,136]]],['#426185',[[303,148],[401,248],[501,106],[580,204],[684,43]]],['#776242',[[75,371],[198,406],[300,419],[475,477],[387,385]]],['#665d8c',[[570,367],[687,444],[762,335],[826,399],[883,329]]]];
+ for(const [color,blocks] of district)for(const [x,y] of blocks){
+  el('rect',{x,y,width:45,height:28,rx:5,fill:'#0f2233',opacity:.8},terrain);
+  el('rect',{x:x+2,y:y-3,width:37,height:24,rx:4,fill:color,stroke:'#b1e6e04e'},terrain);
+  el('path',{d:`M${x+8} ${y+4}h24m-20 7h15m-18 6h21`,stroke:'#dbf1e7',opacity:.44,'stroke-width':2,fill:'none'},terrain);
+ }
+ for(const [x,y] of [[43,133],[73,190],[155,136],[250,111],[474,185],[532,250],[425,316],[484,369],[731,288],[938,206],[951,96],[811,109],[548,487],[517,504]]){
+  el('circle',{cx:x,cy:y,r:8,fill:'#50816d',opacity:.64},terrain);
+  el('circle',{cx:x+12,cy:y+7,r:4,fill:'#80ae7a',opacity:.64},terrain);
+ }
+ const roads=el('g',{},svg);
+ const edges=Object.values(MAP_NODES).flatMap(n=>n.need.map(from=>[from,n.id]));
+ // Paint closed roads first so available branch points stay easy to follow.
+ const status=([from,to])=>pathState.done.includes(from)&&unlocked(to,pathState.done);
+ edges.sort((a,b)=>Number(status(a))-Number(status(b)));
+ for(const edge of edges){
+  const [from,to]=edge,m=MAP_NODES[to], [x1,y1]=MARKS[from],[x2,y2]=MARKS[to];
+  const dx=x2-x1,dy=y2-y1;
+  const [x,y]=transform([x1,y1]),[u,v]=transform([x2,y2]);
+  const bend=from==='gange4'&&to==='core'?[[775,522],[965,298]]:from==='gange1'&&to==='deling1'?[[307,385],[440,356]]:null;
+  const [ax,ay]=transform(bend?.[0]??[x1+.55*dx,y1+.08*dy]),[bx,by]=transform(bend?.[1]??[x2-.45*dx,y2-.08*dy]);
+  const d=`M${x} ${y}C${ax} ${ay} ${bx} ${by} ${u} ${v}`;
+  el('path',{d,class:'road-bed'},roads);
+  el('path',{d,class:'road-mark'+(status(edge)?' open':'')+(m.gift?' detour':'')+(to==='core'?' core-road':''),stroke:m.tone},roads);
+ }
+}
 function renderMap(){
- const grid=$('mapGrid');grid.replaceChildren();
- function node(id){
+ const grid=$('mapGrid');grid.replaceChildren();mapArt(grid);
+ if(!portraitMap.matches)for(const [i,[x,y]] of [[58,41],[679,36],[41,510],[796,470]].entries()){
+  const sign=document.createElement('span');sign.className='district-sign';sign.setAttribute('aria-hidden','true');
+  sign.textContent=ROUTES[i].name;sign.style.cssText=`left:${x/10}%;top:${y/5.4}%;color:${ROUTES[i].tone}`;
+  grid.append(sign);
+ }
+ const order=[...mainRoute,'coil','pump','quarry','core'];
+ for(const id of order){
   const n=MAP_NODES[id],done=pathState.done.includes(id);
   const b=document.createElement('button');b.type='button';b.dataset.node=id;b.className='node';
+  const [x,y]=MARKS[id],tall=portraitMap.matches;
+  b.style.left=(100*(tall?y/MAP_H:x/MAP_W))+'%';
+  b.style.top=(100*(tall?x/MAP_W:y/MAP_H))+'%';
   b.style.setProperty('--tone',n.tone);
   b.classList.toggle('side',!!n.gift);b.classList.toggle('finale',id==='core');
   b.classList.toggle('completed',done);b.disabled=!unlocked(id,pathState.done);
   b.setAttribute('aria-label',n.title+', '+opNames[n.op]+(n.gift?', regnbuekamp':n.route?', niveau '+n.band:'')+(done?', vundet':b.disabled?', låst':''));
   b.title=b.getAttribute('aria-label');
   const label=document.createElement('span');label.className='tile-number';label.setAttribute('aria-hidden','true');
-  label.textContent=n.route?(done?'✓ '+n.band:String(n.band)):(done?'✓ ':n.gift?'🌈 ':'✦ ')+(n.short||n.title);
+  label.textContent=n.route?(n.icon+n.band):n.gift?'✦':'⚑';
   b.append(label);
-  if(n.route){const sub=document.createElement('small');sub.textContent=TIERS[n.band-1];sub.setAttribute('aria-hidden','true');b.append(sub)}
-  b.onclick=()=>selectNode(id);return b;
+  if(done){const mark=document.createElement('span');mark.className='win-mark';mark.setAttribute('aria-hidden','true');mark.textContent='✓';b.append(mark)}
+  b.onclick=()=>selectNode(id);grid.append(b);
  }
- for(const r of ROUTES){
-  const lane=document.createElement('div');lane.className='lane';lane.style.setProperty('--tone',r.tone);
-  const title=document.createElement('strong');title.className='lane-title';title.textContent=r.icon+' '+r.name;
-  lane.append(title,...[1,2,3,4].map(b=>node(r.id+b)));grid.append(lane);
- }
- const extra=document.createElement('div');extra.className='lane extra';
- const label=document.createElement('strong');label.className='lane-title';label.textContent='Ekstra';
- extra.append(label,...['coil','pump','quarry','core'].map(node));grid.append(extra);
  const n=mainRoute.filter(k=>pathState.done.includes(k)).length;
- $('mapIntro').textContent=pathState.done.includes('core')?'Robotbyen lyser igen · '+n+'/16 hovedkampe':n+'/16 hovedkampe · Vind alle fire ruter for at åbne finalen.';
+ $('mapIntro').textContent=pathState.done.includes('core')?'Robotbyen lyser igen · '+n+'/16 hovedkampe':n+'/16 hovedkampe · Åbn finalen ved at vinde alle fire ruter.';
  if(!unlocked(selectedNode,pathState.done))selectedNode=suggested();
  selectNode(selectedNode);
 }
+portraitMap.addEventListener('change',()=>{if(s.phase==='map')renderMap()});
 function adventureLoadout(n){
  return {weapon:WEAPONS[gear.weapon],shield:SHIELDS[gear.shield],rival:n};
 }
