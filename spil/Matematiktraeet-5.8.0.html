@@ -1,4 +1,4 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.15 Tree First</title>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matematiktræet · 5.8.17 Tree First</title>
 <style>
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#173b38;background:#e8f3e6}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f2ad46;outline-offset:2px}.top{background:#174b46;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 22px;flex-wrap:wrap}.top h1{font-size:1.35rem;margin:0}.top small{color:#bde3d5}.button{border:0;background:#176c57;color:#fff;border-radius:12px;padding:11px 15px;font-weight:700}.button:hover{background:#145443}.button.alt{color:#255950;background:#e8f6ee}.button.ghost{background:#ffffff22;color:#fff}.main{max-width:1450px;margin:auto;padding:16px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar p{margin:0;color:#4e7069;font-size:.9rem}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 385px;gap:14px}.treepanel{position:relative;min-height:750px;overflow:hidden;border:1px solid #cfe4d5;border-radius:25px;background:linear-gradient(#dff5f9 0%,#e8f8f4 60%,#d7eabc 61%,#c4dfaa 100%);box-shadow:0 9px 30px #22543d16}.treepanel:before{content:'';position:absolute;right:7%;top:6%;background:#ffe6a3;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 14px #ffe8ab55}.treepanel svg{display:block;width:100%;height:730px;max-width:100%;overflow:visible}.treepanel .branchline{stroke:#8b5c38;stroke-width:28;stroke-linecap:round;fill:none}.treepanel .branchline.active{stroke:#55853a}.treepanel .twig{stroke:#93633f;stroke-width:8;fill:none;stroke-linecap:round}.treepanel .twig.active{stroke:#5b9a4e}.branchlabel{font-size:13px;font-weight:750;fill:#214b35;paint-order:stroke;stroke:#e2f3d9;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.branch-click{cursor:pointer}.branch-click:focus-visible{outline:none;filter:drop-shadow(0 0 5px #d47d1a)}.branch-click:focus-visible .branch-disc{stroke:#e4a51a;stroke-width:6}.branch-disc{fill:#d5efba;stroke:#5da269;stroke-width:3}.branch-click.selected .branch-disc{fill:#fbedb7;stroke:#dfaa53;stroke-width:5}.branch-click:not(.ready) .branch-disc{fill:#e9e8dc;stroke:#a5aaa1}.branchtext{font-size:14px;font-weight:800;fill:#234837;text-anchor:middle;pointer-events:none}.branchsmall{font-size:11px;fill:#58776a;text-anchor:middle;pointer-events:none}.trunklabel{font-size:28px;fill:#fff8e6;text-anchor:middle;font-weight:900;paint-order:stroke;stroke:#754e32;stroke-width:4}.ground{fill:#a9cf91}.side{background:#fff;border:1px solid #d4e4d9;border-radius:25px;padding:20px;box-shadow:0 9px 30px #22543d12;min-height:400px;max-height:800px;overflow:auto}.side h2{margin:0 0 5px;font-size:1.28rem}.side .hint{color:#61776d;font-size:.88rem;line-height:1.45}.close{border:0;color:#547a6b;background:#f0f6f1;border-radius:50%;font-size:1.3rem;line-height:1;width:34px;height:34px;float:right}.close:hover{background:#e0eae2}.skills{display:flex;flex-direction:column;gap:8px;margin-top:16px}.skill{display:flex;text-align:left;align-items:center;gap:10px;border:1px solid #d7e4d9;border-radius:13px;padding:10px;background:#f8fbf8;color:#233d38}.skill:disabled{cursor:not-allowed}.skill:hover:not(:disabled){border-color:#4aab75}.skill .mark{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:50%;background:#e4efe8}.skill.done .mark{background:#c5edd4;color:#246949}.skill.teacher .mark{background:#d4e6fa;color:#295b84}.skill.locked{opacity:.65}.skill.current{border:2px solid #d9aa4f;background:#fffaf0}.skill .tiny{display:block;color:#627b6c;font-size:.75rem;font-weight:400;margin-top:2px}.notice{background:#fff2d5;border:1px solid #ebd09c;padding:10px 12px;border-radius:12px;color:#7e5a25;font-size:.88rem;margin-top:12px}.lesson{border-radius:16px;padding:17px;background:#edf8f6;margin-top:15px}.question{text-align:center;background:#fffaf0;border-radius:18px;padding:19px 12px;margin-top:12px}.question h3{font-size:1.55rem;margin:10px 0}.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.choice{min-width:59px;padding:12px 14px;border-radius:12px;border:2px solid #b8d6c2;background:white;font-size:1.2rem;font-weight:800}.choice:hover{background:#e8f8eb}.dots{font-size:1.3rem;letter-spacing:4px}.success{background:#def7df;border-radius:16px;padding:18px;text-align:center}.statline{color:#d7f2df;font-size:.88rem}.smalltext{font-size:.84rem;color:#6a7e73}.teacher-tools{border-top:1px solid #dfebdf;margin-top:16px;padding-top:14px}.teacher-tools label{display:block;margin-bottom:8px}.teacher-tools input[type=search]{width:100%;padding:10px;border:1px solid #cadbd0;border-radius:12px}.teacher-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #edf2ee;padding:10px 0}.teacher-row span{font-size:.82rem}.teacher-row button{font-size:.77rem;padding:7px}.legend{padding:10px;color:#507367;font-size:.83rem}.hidden{display:none!important}@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{max-height:unset}.treepanel,.treepanel svg{min-height:570px;height:570px}.main{padding:9px}.top{padding:12px}}
 
@@ -1031,8 +1031,49 @@ html,body{overflow:hidden!important;overscroll-behavior:none}
  #side.gamefit-quiz .cave-board .animal-bank{min-height:60px}
 }
 </style>
-</head><body>
-<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.15</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
+<style>.fence-mark-board{position:relative;isolation:isolate;width:min(100%,290px,calc(max(125px,100dvh - 182px)*var(--edge-ratio)));aspect-ratio:var(--edge-ratio);margin:3px auto 0}
+.fence-mark-board svg{width:100%;height:100%;display:block}
+.fence-mark-board .fence-tile{stroke-width:.025}
+.fence-segment{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:var(--sw);height:var(--sh);background:transparent;padding:0;border:0;border-radius:4px;cursor:pointer;touch-action:manipulation}
+.fence-segment span{display:block;width:100%;height:3px;border-radius:3px;background:#416848;pointer-events:none}
+.fence-segment.vertical span{height:100%;width:3px}
+.fence-segment[aria-pressed="true"] span{height:7px;background:#743716;border:1px solid #fff0b7}
+.fence-segment.vertical[aria-pressed="true"] span{height:100%;width:7px}
+.fence-segment:focus-visible{outline:2px solid #5b2d16;outline-offset:0;z-index:1}
+body:has(.fence-mark-board)>.main{padding-bottom:0}
+#side .fence-choices:has(#fenceMarkCheck){display:flex;justify-content:center;gap:8px;margin:4px auto 0}
+</style><style>.chart5817{max-width:510px;margin:auto;display:grid;justify-items:center;gap:clamp(3px,.85vmin,8px);padding:0 10px 4px;color:#16382d}
+.chart5817 h3{margin:0;text-align:center;line-height:1.12;font-size:clamp(1rem,3vmin,1.4rem)}
+.chart5817 button{min-height:32px;padding:4px 8px;font-size:clamp(.72rem,2vmin,.95rem);line-height:1.08;white-space:nowrap;margin:0}
+.chart-views,.chart-options{display:flex;justify-content:center;gap:4px;width:100%}
+.chart5817 button[aria-pressed=true]{background:#e8f4ca;border-color:#457a36;color:#1b3c21;outline:1px solid #457a36}
+.chart-board{width:calc(100% - 14px);border:1px solid #a2b9a2;border-radius:12px;padding:clamp(5px,1.6vmin,10px) 12px 4px 7px;background:#fcfff5}
+.chart-row,.chart-axis{display:grid;grid-template-columns:clamp(73px,24vw,123px) minmax(0,1fr);align-items:center;gap:5px}
+.chart-row>span{font-size:clamp(.72rem,2vmin,.95rem);text-align:left;font-weight:bold}
+.chart-data{height:clamp(24px,6.25vmin,36px);position:relative;background:repeating-linear-gradient(to right,#a7bcaa 0 1px,transparent 1px 20%);border-right:1px solid #a7bcaa}
+.chart-dots{display:grid;grid-template-columns:repeat(5,1fr);position:absolute;inset:0;align-items:center;justify-items:center}
+.chart-dot{width:clamp(10px,2.6vmin,17px);aspect-ratio:1;border-radius:50%;background:#28664b}
+.chart-bar{display:none;position:absolute;inset:22% auto 22% 0;width:calc(var(--units) * 20%);border-radius:0 4px 4px 0;background:#28664b}
+.chart-board[data-mode=bars] .chart-bar{display:block}
+.chart-board[data-mode=bars] .chart-dots{display:none}
+.chart-axis{height:13px;font-size:.68rem}
+.chart-axis>div{display:flex;justify-content:space-between;border-top:1px solid #839783;position:relative;margin-right:-3px;margin-left:-3px}
+.chart-key{font-size:.7rem;line-height:1;margin:0;min-height:.8rem}
+.chart-key[hidden]{display:block!important;visibility:hidden}
+@media(max-height:430px){.chart5817{gap:3px}.chart-data{height:20px}.chart5817 button{min-height:27px}.chart-board{padding-block:3px 1px}}
+body:has(.chart5817, [data-chart-build])>.main{padding-bottom:0}
+#side [data-chart-build]{gap:5px}
+#side [data-chart-build] h3,#side [data-chart-build] .hint{margin:0;text-align:center;line-height:1.15}
+#side [data-chart-build] .sg-category{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 6px;grid-template-areas:"name adjust" "animals adjust" "meter meter";gap:1px 5px;padding:4px 7px}
+#side [data-chart-build] .sg-label{grid-area:name;text-align:left;font-size:.81rem}
+#side [data-chart-build] .sg-animals{grid-area:animals;text-align:left;min-height:0;font-size:clamp(.85rem,2.7vmin,1.22rem);white-space:nowrap;letter-spacing:0}
+#side [data-chart-build] .sg-category .sg-controls{grid-area:adjust;gap:3px}
+#side [data-chart-build] .sg-meter{grid-area:meter;height:6px}
+#side [data-chart-build] .sg-number{font-size:.92rem;min-width:20px}
+#side [data-chart-build] .sg-controls button{min-width:29px;min-height:29px;padding:4px 7px;margin:0;font-size:.77rem}
+@media(max-height:410px){#side [data-chart-build]{gap:3px}#side [data-chart-build] .sg-category{padding-block:2px}}
+</style></head><body>
+<section class="beta-banner" aria-label="Information om betaversionen"><strong id="betaBadge">Beta 5.8.17</strong><p id="betaLead">Under udvikling · Opgaverne er endnu ikke fuldt kvalitetssikrede.</p><a href="#betaGuide" id="betaGuideLink">Om spillet</a></section>
 <header class="top"><div><h1><svg class="badge589" viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="#766139" stroke-width="2.7" stroke-linecap="round" d="M18 29V11m0 11q-5-7-10-8m10 11q6-8 12-10M12 30q6-3 12 0"/><path fill="#66a52d" stroke="#437918" stroke-width=".7" d="M18 16q-7-4 0-13 7 9 0 13M12 18Q4 19 3 10q8-2 9 8m12 0q1-10 9-8-1 9-9 8"/></svg>Matematiktræet</h1><small>Interaktiv matematik · udviklingsversion</small></div><div class="language-toolbar"><label for="appLanguage" class="language-label">🌐 <span>Sprog</span></label><select id="appLanguage" aria-label="Vælg sprog"><option value="da">Dansk</option><option value="en">English</option><option value="es">Español</option></select><span class="statline" id="stats"></span><details class="menu589" id="taskMenu589"><summary><span aria-hidden="true">☷</span> <span id="menuCaption589">Vælg opgaver</span></summary><div class="list589"></div></details> <button class="button ghost" id="voiceSettingsBtn" type="button" aria-haspopup="dialog">🔊 Vælg oplæser</button> <button class="button ghost" id="saveProgressBtn" type="button">💾 Gem fremgang</button> <button class="button ghost" id="teacherBtn">Lærerindstillinger</button></div></header>
 <main class="main"><p id="languageCoverage" class="translation-note" hidden></p>
 <p id="storageNotice" class="progress-tip progress-storage-notice" role="status" hidden></p><div class="toolbar"><div><strong id="heading">Matematiktræet</strong><p id="prompt589">Vælg en lysende knop på træet for at spille.</p></div><button class="button alt" id="homeBtn">Vis hele træet</button></div><div class="wrap"><section class="treepanel" id="scene" aria-label="Interaktivt matematiktræ"><svg id="treeSvg" viewBox="0 0 900 730" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Træ med otte matematiske grene"></svg><div id="woodlandProgress" class="woodland-progress" aria-live="polite"></div><div class="legend">Grønne blade er gennemført · Lysende knopper er næste eventyr</div></section><aside class="side hidden" id="side" aria-live="polite"></aside></div><p class="smalltext">Fremskridt gemmes automatisk på denne enhed. Brug “Gem fremgang” til at tage en kopi eller flytte fremgang til en anden enhed. Lærerpanelet er ikke adgangsbeskyttet. Opgaverne er endnu ikke kvalitetssikret til elevafprøvning. Træets vækst er en designprototype.</p></main>
@@ -1825,8 +1866,8 @@ function translateView(){
  }finally{translatingView=false}
 }
 const betaTranslation566={
- en:{betaBadge:'🧪 Math Tree · Beta 5.8.15',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
- es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.15',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
+ en:{betaBadge:'🧪 Math Tree · Beta 5.8.17',betaLead:'This game is still being developed. Some exercises and translations are not yet fully reviewed. Use with a teacher or adult.',betaGuideLink:'How to play',betaGuideTitle:'About Math Tree – beta guide',betaIntro:'Math Tree is a free prototype with 286 maths skills. Solve exercises and grow leaves on the tree. Five correct answers in a row unlock new branches. This is game progress, not proof of mathematical mastery.',betaStep1:'Choose a language at the top. Some questions and hints still need translation.',betaStep2:'Tap a glowing bud to begin. Try again after an incorrect answer, or use a hint.',betaStep3:'Progress is saved automatically in this browser at this website address. Choose Save progress → Download progress for a backup; use Import progress on another device.',betaStep4:'Progress saved in a local HTML file does not automatically transfer to GitHub Pages. Export and import it manually.',betaTeacherNote:'Teacher settings are an unprotected development tool. They can mark skills as mastered but are not suitable for pupil records.',betaPrivacyNote:'No pupil account is needed. Progress stays in your browser; the exported JSON contains completed and teacher-approved skill IDs, not pupil names. Never upload pupil data or progress files to a public GitHub repository.',betaLicenseNote:'No reuse licence has been selected for this beta. Confirm licences and third-party rights before sharing the source code for reuse.'},
+ es:{betaBadge:'🧪 Árbol Matemático · Beta 5.8.17',betaLead:'Este juego está en desarrollo. Algunos ejercicios y traducciones aún no están revisados. Úsalo con un docente o adulto.',betaGuideLink:'Cómo jugar',betaGuideTitle:'Sobre Árbol Matemático – guía beta',betaIntro:'Árbol Matemático es un prototipo gratuito con 286 habilidades matemáticas. Resuelve ejercicios y haz crecer hojas. Cinco respuestas correctas seguidas desbloquean nuevas ramas. El progreso del juego no demuestra dominio matemático.',betaStep1:'Elige un idioma arriba. Algunas preguntas y pistas todavía necesitan traducción.',betaStep2:'Pulsa un brote brillante para empezar. Vuelve a intentarlo si fallas o usa una pista.',betaStep3:'El progreso se guarda automáticamente en este navegador y dirección web. Usa Guardar progreso → Descargar progreso y después Importar progreso en otro dispositivo.',betaStep4:'El progreso de un archivo HTML local no se transfiere automáticamente a GitHub Pages. Expórtalo e impórtalo manualmente.',betaTeacherNote:'Los ajustes docentes son una herramienta de desarrollo sin acceso protegido. No deben utilizarse como registro oficial de alumnos.',betaPrivacyNote:'No hace falta una cuenta de alumno. El progreso se almacena en el navegador; el JSON exportado contiene identificadores de habilidades, no nombres. No subas datos de alumnos a un repositorio público de GitHub.',betaLicenseNote:'Esta beta aún no tiene licencia de reutilización. Revisa las licencias y los derechos de terceros antes de compartir el código para su reutilización.'}
 };
 const betaDanish566=Object.fromEntries(['betaBadge','betaLead','betaGuideLink','betaGuideTitle','betaIntro','betaStep1','betaStep2','betaStep3','betaStep4','betaTeacherNote','betaPrivacyNote','betaLicenseNote'].map(id=>[id,document.getElementById(id)?.textContent||'']));
 function renderBeta566(){const content=currentLang==='da'?betaDanish566:betaTranslation566[currentLang]||betaDanish566;for(const [id,value] of Object.entries(content)){const el=document.getElementById(id);if(el&&el.textContent!==value)el.textContent=value}}
@@ -3955,6 +3996,49 @@ function geometryFinishProblem(id){
 
 
 // Statistik og sandsynlighed: konkrete data fra eleven, ikke kun færdige quizzer.
+const CHART5817={
+ da:{animals:['Egern','Harer','Ræve'],one:'Én prik svarer til ét dyr.',dots:'Prikker',bars:'Søjler',most:'Hvilket dyr så vi flest af?',few:'Hvilket dyr så vi færrest af?',hint:'Sammenlign rækkerne fra nul: én prik svarer til ét trin på søjlen.',check:'Tjek',build:'Byg et søjlediagram over dyrene.',buildHint:'Tæl dyrene. Vælg + eller − ved hver søjle.',reset:'Ryd',add:'Tilføj én',remove:'Fjern én',retry:'Prøv igen. Sammenlign dyrenes antal.'},
+ en:{animals:['Squirrels','Hares','Foxes'],one:'One dot stands for one animal.',dots:'Dots',bars:'Bars',most:'Which animal did we see most often?',few:'Which animal did we see least often?',hint:'Compare from zero: one dot is one step on the bar.',check:'Check',build:'Make a bar chart for the animals.',buildHint:'Count the animals. Use + or − for each bar.',reset:'Clear',add:'Add one',remove:'Remove one',retry:'Try again. Compare the animal counts.'},
+ es:{animals:['Ardillas','Liebres','Zorros'],one:'Cada punto representa un animal.',dots:'Puntos',bars:'Barras',most:'¿Qué animal vimos más veces?',few:'¿Qué animal vimos menos veces?',hint:'Compara desde el cero: cada punto es un paso en la barra.',check:'Comprobar',build:'Haz un gráfico de barras con los animales.',buildHint:'Cuenta los animales. Usa + o − en cada barra.',reset:'Borrar',add:'Añadir uno',remove:'Quitar uno',retry:'Inténtalo de nuevo. Compara cuántos animales hay de cada tipo.'}
+};
+const chartWords5817=()=>CHART5817[currentLang]||CHART5817.da;
+function chartProblem5817(){
+ const pool=[0,1,2,3,4,5], vals=[];
+ for(let i=0;i<3;i++)vals.push(pool.splice(rq(0,pool.length-1),1)[0]);
+ const prev=state.quiz?.counts;
+ if(prev&&vals.every((n,i)=>n===prev[i]))vals.push(vals.shift());
+ const kind=rq(0,1)?'most':'few';
+ const correct=vals.indexOf((kind==='most'?Math.max:Math.min)(...vals));
+ return {interaction:'statisticsgame',mode:'compare5817',id:'P03',kind:'compare',counts:vals,displayMode:'dots',picked:null,
+  get q(){return chartWords5817()[kind]}, get hint(){return chartWords5817().hint},correct};
+}
+function chartHTML5817(p){
+ const t=chartWords5817(), icons=['🐿️','🐇','🦊'];
+ const toggles=['dots','bars'].map(k=>'<button type="button" class="button alt" data-chart-view="'+k+'" aria-pressed="'+(p.displayMode===k)+'">'+esc(t[k])+'</button>').join('');
+ const rows=p.counts.map((n,i)=>{
+  const dots=Array.from({length:5},(_,k)=>'<i'+(k<n?' class="chart-dot"':'')+'></i>').join('');
+  return '<div class="chart-row"><span><span aria-hidden="true">'+icons[i]+'</span> '+esc(t.animals[i])+'</span><div class="chart-data" role="img" aria-label="'+esc(t.animals[i]+': '+n)+'"><span class="chart-dots" aria-hidden="true">'+dots+'</span><span class="chart-bar" aria-hidden="true" style="--units:'+n+'"></span></div></div>';
+ }).join('');
+ const answers=t.animals.map((name,i)=>'<button type="button" class="button alt" data-chart-choice="'+i+'" aria-pressed="'+(p.picked===i)+'"><span aria-hidden="true">'+icons[i]+'</span> '+esc(name)+'</button>').join('');
+ return '<section class="chart5817" aria-label="'+esc(p.q)+'"><h3>'+esc(p.q)+'</h3><div class="chart-views">'+toggles+'</div><div class="chart-board" id="chartBoard5817" data-mode="'+p.displayMode+'">'+rows+'<div class="chart-axis" aria-hidden="true"><span></span><div>'+[0,1,2,3,4,5].map(x=>'<span>'+x+'</span>').join('')+'</div></div></div><p class="chart-key" id="chartKey5817" '+(p.displayMode==='dots'?'':'hidden')+'>'+esc(t.one)+'</p><div class="chart-options">'+answers+'</div><button type="button" class="button" id="chartCheck5817" '+(p.picked===null?'disabled':'')+'>'+esc(t.check)+'</button></section>';
+}
+function bindChart5817(p){
+ const root=$('side'), chart=$('chartBoard5817'), key=$('chartKey5817'), check=$('chartCheck5817');
+ const views=[...root.querySelectorAll('[data-chart-view]')], picks=[...root.querySelectorAll('[data-chart-choice]')];
+ views.forEach(b=>b.onclick=()=>{
+  if(answeringFeedback)return;
+  p.displayMode=b.dataset.chartView;
+  chart.dataset.mode=p.displayMode; key.hidden=p.displayMode!=='dots';
+  views.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+ });
+ picks.forEach(b=>b.onclick=()=>{
+  if(answeringFeedback)return;
+  p.picked=Number(b.dataset.chartChoice);check.disabled=false;
+  picks.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+ });
+ check.onclick=()=>{if(p.picked!==null)answer(p.picked)};
+}
+
 function statisticsGameProblem(id){
  const categories=['Egern','Harer','Ræve'],symbols=['🐿️','🐇','🦊'];
  if(id==='P31'||id==='P33'){
@@ -3962,20 +4046,31 @@ function statisticsGameProblem(id){
     correct:1,hint:'En almindelig terning har seks mulige udfald. I et forsøg kan resultaterne godt være forskellige fra gang til gang.'};
  }
  const counts=[rq(1,5),rq(1,5),rq(1,5)];
+ if(id==='P03'){
+  const last=state.lastKind;
+  state.lastKind=last==='compare'?'build':'compare';
+  if(state.lastKind==='compare')return chartProblem5817();
+  const prev=state.quiz?.counts;
+  if(prev&&counts.every((n,i)=>n===prev[i]))counts[0]=(counts[0]%5)+1;
+  return {interaction:'statisticsgame',mode:'chart',id,counts,symbols,kind:'build',correct:1,
+   get categories(){return chartWords5817().animals},get q(){return chartWords5817().build},get hint(){return chartWords5817().buildHint}};
+ }
  return {interaction:'statisticsgame',mode:'chart',id,counts,categories,symbols,correct:1,
  q:id==='P02'?'Tæl dyrene og registrér antallene.':id==='P03'?'Lav et søjlediagram, der viser antallet af dyr.':'Byg søjlediagrammet, så det passer til optællingen.',
  hint:'Tryk på + eller − for at ændre hver søjles højde. Tæl dyrene én ad gangen.'};
 }
 function statisticsGameHTML(p){
+ if(p.mode==='compare5817')return chartHTML5817(p);
  if(p.mode==='dice')return `<div class="sg-game"><h3>${p.q}</h3><div class="sg-die" id="sgDie" aria-live="polite" aria-label="Terningen er ikke kastet">?</div>
  <div class="sg-controls"><button class="button" id="sgRoll">🎲 Kast én gang</button><button class="button alt" id="sgReset">Start forfra</button></div>
  <p class="sg-label" id="sgTotal">0 kast ud af 10</p><div class="sg-bars" id="sgBars"></div>
  <button class="button" id="sgCheck" disabled>Tjek forsøget</button></div>`;
- const rows=p.categories.map((c,i)=>`<div class="sg-category"><div class="sg-label">${c}</div><div class="sg-animals" aria-label="${p.counts[i]} dyr">${p.symbols[i].repeat(p.counts[i])}</div><div class="sg-controls"><button class="button alt" data-sg-decrease="${i}" aria-label="Fjern en fra ${c}">−</button><div id="sgCount${i}" class="sg-number">0</div><button class="button alt" data-sg-increase="${i}" aria-label="Læg en til ${c}">+</button></div><div class="sg-meter"><div id="sgBar${i}" class="sg-meter-fill" style="width:0%"></div></div></div>`).join('');
- return `<div class="sg-game"><h3>${p.q}</h3><p class="hint">Tæl dyrene og byg hver søjle.</p>${rows}<div class="sg-controls"><button class="button" id="sgCheck">Tjek diagrammet</button><button class="button alt" id="sgReset">Nulstil</button></div></div>`;
+ const rows=p.categories.map((c,i)=>`<div class="sg-category"><div class="sg-label">${c}</div><div class="sg-animals" aria-label="${p.counts[i]} ${p.id==='P03'?c.toLocaleLowerCase():'dyr'}">${p.symbols[i].repeat(p.counts[i])}</div><div class="sg-controls"><button class="button alt" data-sg-decrease="${i}" aria-label="${p.id==='P03'?chartWords5817().remove:'Fjern en fra'}: ${c}">−</button><div id="sgCount${i}" class="sg-number">0</div><button class="button alt" data-sg-increase="${i}" aria-label="${p.id==='P03'?chartWords5817().add:'Læg en til'}: ${c}">+</button></div><div class="sg-meter"><div id="sgBar${i}" class="sg-meter-fill" style="width:0%"></div></div></div>`).join('');
+ return `<div class="sg-game" ${p.id==='P03'?'data-chart-build':''}><h3>${p.q}</h3><p class="hint">${p.id==='P03'?chartWords5817().buildHint:'Tæl dyrene og byg hver søjle.'}</p>${rows}<div class="sg-controls"><button class="button" id="sgCheck">${p.id==='P03'?chartWords5817().check:'Tjek diagrammet'}</button><button class="button alt" id="sgReset">${p.id==='P03'?chartWords5817().reset:'Nulstil'}</button></div></div>`;
 }
 function bindStatisticsGame(){
  const p=state.quiz;
+ if(p.mode==='compare5817'){bindChart5817(p);return}
  if(p.mode==='dice'){
   let rolls=[];
   const paint=()=>{
@@ -5970,6 +6065,12 @@ const FENCE_TEXT={
  es:['Huerto del bosque','¿Qué triángulo tiene exactamente dos lados iguales?','¿Qué cuadrilátero tiene cuatro ángulos rectos?','¿Cuántos bordes de una unidad necesita el erizo para la cerca?','¿Cuánto debe medir la cerca?','Dos parterres tienen el mismo perímetro. ¿Qué número corresponde a ambos?','¿Qué parterre cubre tantas casillas como el modelo?','¿Cuántas baldosas cubren todo el parterre?','Cuenta las marcas iguales o busca las marcas de ángulo recto.','Sigue el borde grueso de la figura.','Suma las longitudes de los cuatro lados.','Cuenta las casillas o multiplica el ancho por el alto.','Modelo','casillas','bordes de una unidad','lados iguales','ángulos rectos','Comprobar','Borrar','casillas coloreadas','Mira la figura','Elige casillas','Casilla','Filas desde arriba']
 };
 const fenceText=()=>FENCE_TEXT[currentLang]||FENCE_TEXT.da;
+const FENCE_MARK_TEXT={
+ da:['Sæt ét hegnsstykke på hver yderkant.','Markér kanterne, ikke felterne. Følg kanten hele vejen rundt.','Hegnsstykke','række','kolonne','vandret','lodret'],
+ en:['Put one fence piece on each outside edge.','Mark edges, not squares. Follow the edge all the way around.','Fence piece','row','column','horizontal','vertical'],
+ es:['Pon un tramo de cerca en cada borde exterior.','Marca los bordes, no las casillas. Sigue el contorno completo.','Tramo de cerca','fila','columna','horizontal','vertical']
+};
+const fenceMarkText=()=>FENCE_MARK_TEXT[currentLang]||FENCE_MARK_TEXT.da;
 const fenceShapes={
  equal:[[[15,65],[85,65],[50,65-35*Math.sqrt(3)]],[1,1,1],[]],
  pair:[[[14,61],[86,61],[50,10]],[2,1,1],[]],
@@ -6007,13 +6108,22 @@ function fenceNew(id){
  }else{
   p.w=rq(3,6);p.h=rq(2,5);const {w,h}=p;
   if(kind==='countEdge'){
-   p.cells=fenceRect(w,h).filter(([x,y])=>!(x>=w-1&&y>=1));
-   const n=fenceEdges(p.cells).length;choose(n,[p.cells.length,n-2,n+2,w+h]);
+   p.w=Math.min(w,5);p.h=Math.min(h,4);
+   const shapes=[0,1,2].filter(v=>v!==b.lastMarkShape);
+   const shape=b.lastMarkShape=pickFrom(shapes);
+   p.cells=fenceRect(p.w,p.h).filter(([x,y])=>shape===0||!(x===p.w-1&&(shape===1?y>=1:y<p.h-1)));
+   p.outer=new Set(fenceEdges(p.cells).map(String));
+   p.targets=[...new Set(p.cells.flatMap(([x,y])=>[[x,y,x+1,y],[x,y+1,x+1,y+1],[x,y,x,y+1],[x+1,y,x+1,y+1]].map(String)))].sort((a,b)=>{
+    const [x,y,u]=a.split(',').map(Number),[xx,yy,uu]=b.split(',').map(Number);
+    return y-yy||x-xx||(u-x)-(uu-xx);
+   });
+   p.marked=new Set();
+   p.correct=1;
   }else if(kind==='fenceLength')choose(2*(w+h),[w*h,w+h,2*(w+h)+2]);
   else choose(w*h,[2*(w+h),w+h,w*h+1]);
  }
  const i={sides:1,angles:2,countEdge:3,fenceLength:4,sameFence:5,sameBed:6,countBed:7}[kind];
- Object.defineProperties(p,{q:{get:()=>fenceText()[i]},hint:{get:()=>fenceText()[i<=2?8:i===3?9:i<=5?10:11]}});
+ Object.defineProperties(p,{q:{get:()=>i===3?fenceMarkText()[0]:fenceText()[i]},hint:{get:()=>i===3?fenceMarkText()[1]:fenceText()[i<=2?8:i<=5?10:11]}});
  return p;
 }
 function fenceShape(key,turn){
@@ -6039,12 +6149,25 @@ function fenceBoard(cells,mode,w,h){
  const dots=mode==='edge'?[...new Set(edges.flatMap(([x,y,a,b])=>[x+','+y,a+','+b]))].map(pt=>{const [x,y]=pt.split(',');return '<circle cx="'+x+'" cy="'+y+'" r=".09"/>';}).join(''):'';
  return '<svg class="fence-board" viewBox="-.65 -.7 '+(w+1.3)+' '+(h+1.35)+'" aria-hidden="true">'+(label?'<rect class="fence-outline" width="'+w+'" height="'+h+'"/><text x="'+w/2+'" y="-.17">'+w+' cm</text><text x="'+w/2+'" y="'+(h+.48)+'">'+w+' cm</text><text x=".58" y="'+h/2+'">'+h+' cm</text><text x="'+(w-.58)+'" y="'+h/2+'">'+h+' cm</text>':tiles+lines+dots)+'</svg>';
 }
+function fenceMarkBoard(p){
+ const t=fenceMarkText(),w=p.w+.8,h=p.h+.8;
+ const tiles=p.cells.map(([x,y])=>'<rect class="fence-tile" x="'+x+'" y="'+y+'" width="1" height="1"/>').join('');
+ const buttons=p.targets.map((key,i)=>{
+  const [x,y,a,b]=key.split(',').map(Number),hor=y===b;
+  const label=t[2]+': '+t[hor?5:6]+', '+t[3]+' '+(y+1)+', '+t[4]+' '+(x+1);
+  return '<button type="button" class="fence-segment '+(hor?'horizontal':'vertical')+'" data-fence-segment="'+i+'" style="left:'+((x+a+.8)*50/w)+'%;top:'+((y+b+.8)*50/h)+'%;--sw:'+((hor?.77:.52)*100/w)+'%;--sh:'+((hor?.52:.77)*100/h)+'%" aria-label="'+esc(label)+'" aria-pressed="'+p.marked.has(key)+'"><span></span></button>';
+ }).join('');
+ return '<div class="fence-mark-board" style="--edge-ratio:'+(w/h)+'" role="group" aria-label="'+esc(p.q)+'"><svg aria-hidden="true" viewBox="-.4 -.4 '+w+' '+h+'">'+tiles+'</svg>'+buttons+'</div>';
+}
 function fenceHTML(p){
  const t=fenceText(),k=p.kind,btn=(v,label,html)=>'<button type="button" class="fence-choice" data-fence-answer="'+v+'" aria-label="'+esc(label)+'">'+html+'</button>';
  let scene='',opts='';
  const label=(w,h)=>w+' × '+h;
  if(k==='sides'||k==='angles'){
   opts=p.choices.map((key,i)=>{const [alt,svg]=fenceShape(key,p.turn*(i%2?1:-1));return btn(i,alt,svg);}).join('');
+ }else if(k==='countEdge'){
+  scene=fenceMarkBoard(p);
+  opts='<button type="button" class="button" id="fenceMarkCheck">'+esc(t[17])+'</button><button type="button" class="button alt" id="fenceMarkClear">'+esc(t[18])+'</button>';
  }else if(k==='sameBed'){
   scene='<div class="fence-model" role="img" aria-label="'+esc(t[12]+': '+label(...p.model))+'">'+fenceBoard(fenceRect(...p.model),'tiles',...p.model)+'</div>';
   opts=p.beds.map(([w,h],i)=>btn(i,label(w,h),fenceBoard(fenceRect(w,h),'tiles',w,h))).join('');
@@ -6057,7 +6180,22 @@ function fenceHTML(p){
  return '<section class="wood-mission fence-mission"><div class="wood-card">'+woodLandscape('field')+'<div class="wood-kicker">🦔 '+esc(t[0])+'</div><h3>'+esc(p.q)+'</h3>'+scene+'</div><div class="fence-choices">'+opts+'</div></section>';
 }
 function bindFence(){
- for(const b of $('side').querySelectorAll('[data-fence-answer]'))b.onclick=()=>answer(+b.dataset.fenceAnswer);
+ const p=state.quiz, root=$('side');
+ for(const b of root.querySelectorAll('[data-fence-answer]'))b.onclick=()=>answer(+b.dataset.fenceAnswer);
+ if(p.kind!=='countEdge')return;
+ const markButtons=[...root.querySelectorAll('[data-fence-segment]')];
+ const refresh=()=>{
+  markButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(p.marked.has(p.targets[i]))));
+  $('fenceMarkCheck').disabled=!p.marked.size;
+  $('fenceMarkClear').disabled=!p.marked.size;
+ };
+ markButtons.forEach((b,i)=>b.onclick=()=>{if(!answeringFeedback){
+  const key=p.targets[i];if(p.marked.has(key))p.marked.delete(key);else p.marked.add(key);
+  refresh();
+ }});
+ $('fenceMarkClear').onclick=()=>{if(!answeringFeedback){p.marked.clear();refresh();markButtons[0].focus();}};
+ $('fenceMarkCheck').onclick=()=>answer(+(p.marked.size===p.outer.size&&[...p.marked].every(k=>p.outer.has(k))));
+ refresh();
 }
 function fenceAreaCorrect(id,indices,w,h){
  if(indices.length!==w*h)return false;
@@ -7129,7 +7267,7 @@ function commitAnswer(v){
    state.helpUsed=true;
    state.feedback=(p.interaction==='dataviz'&&(p.mode==='distribution'||p.mode==='line'))
       ?'Tæl dyrene i de markerede grupper igen.'
-      :p.interaction==='pos5814'?posWords5814().retry:p.interaction==='plate5813'?plateWords5813().retry:p.interaction==='place5812'?placeWords5812().retry:p.interaction==='bridge587'?bridgeWords587().retry:"Prøv samme opgave igen. Brug hjælpen nedenunder.";
+      :p.mode==='compare5817'?chartWords5817().retry:p.interaction==='pos5814'?posWords5814().retry:p.interaction==='plate5813'?plateWords5813().retry:p.interaction==='place5812'?placeWords5812().retry:p.interaction==='bridge587'?bridgeWords587().retry:"Prøv samme opgave igen. Brug hjælpen nedenunder.";
  }
  draw();
 }
