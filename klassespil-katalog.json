@@ -75,10 +75,11 @@
       "path": "spil/gaet-ordet/index.html",
       "subjects": [
         "Dansk",
-        "Engelsk"
+        "Engelsk",
+        "Tysk"
       ],
       "image": "assets/Gaet ordet.png",
-      "description": "Brug billeder til at gætte danske og engelske ord.",
+      "description": "Gæt ord på dansk, engelsk og tysk med 360 billedkort i 10 kategorier.",
       "grades": [
         0,
         1,

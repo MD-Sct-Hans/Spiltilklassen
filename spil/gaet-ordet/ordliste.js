@@ -1,1897 +1,360 @@
-// 300 konkrete billedord. Billeder: billeder/<kategori>/<dansk ord>.jpg (eller .png/.webp/.svg)
-// Samme danske filnavn bruges til da, en og de.
-window.ORDLISTE = [
-  {
-    "da": "Æble",
-    "en": "Apple",
-    "cat": "Frugt og grønt",
-    "de": "Apfel"
-  },
-  {
-    "da": "Pære",
-    "en": "Pear",
-    "cat": "Frugt og grønt",
-    "de": "Birne"
-  },
-  {
-    "da": "Banan",
-    "en": "Banana",
-    "cat": "Frugt og grønt",
-    "de": "Banane"
-  },
-  {
-    "da": "Appelsin",
-    "en": "Orange",
-    "cat": "Frugt og grønt",
-    "de": "Orange"
-  },
-  {
-    "da": "Citron",
-    "en": "Lemon",
-    "cat": "Frugt og grønt",
-    "de": "Zitrone"
-  },
-  {
-    "da": "Jordbær",
-    "en": "Strawberry",
-    "cat": "Frugt og grønt",
-    "de": "Erdbeere"
-  },
-  {
-    "da": "Vandmelon",
-    "en": "Watermelon",
-    "cat": "Frugt og grønt",
-    "de": "Wassermelone"
-  },
-  {
-    "da": "Gulerod",
-    "en": "Carrot",
-    "cat": "Frugt og grønt",
-    "de": "Karotte"
-  },
-  {
-    "da": "Tomat",
-    "en": "Tomato",
-    "cat": "Frugt og grønt",
-    "de": "Tomate"
-  },
-  {
-    "da": "Broccoli",
-    "en": "Broccoli",
-    "cat": "Frugt og grønt",
-    "de": "Brokkoli"
-  },
-  {
-    "da": "Vindruer",
-    "en": "Grapes",
-    "cat": "Frugt og grønt",
-    "de": "Trauben"
-  },
-  {
-    "da": "Kartoffel",
-    "en": "Potato",
-    "cat": "Frugt og grønt",
-    "de": "Kartoffel"
-  },
-  {
-    "da": "Bog",
-    "en": "Book",
-    "cat": "Skole",
-    "de": "Buch"
-  },
-  {
-    "da": "Blyant",
-    "en": "Pencil",
-    "cat": "Skole",
-    "de": "Bleistift"
-  },
-  {
-    "da": "Saks",
-    "en": "Scissors",
-    "cat": "Skole",
-    "de": "Schere"
-  },
-  {
-    "da": "Lineal",
-    "en": "Ruler",
-    "cat": "Skole",
-    "de": "Lineal"
-  },
-  {
-    "da": "Skoletaske",
-    "en": "School bag",
-    "cat": "Skole",
-    "de": "Schulranzen"
-  },
-  {
-    "da": "Notesbog",
-    "en": "Notebook",
-    "cat": "Skole",
-    "de": "Notizbuch"
-  },
-  {
-    "da": "Computer",
-    "en": "Computer",
-    "cat": "Skole",
-    "de": "Computer"
-  },
-  {
-    "da": "Tavle",
-    "en": "Blackboard",
-    "cat": "Skole",
-    "de": "Tafel"
-  },
-  {
-    "da": "Drikkedunk",
-    "en": "Water bottle",
-    "cat": "Skole",
-    "de": "Trinkflasche"
-  },
-  {
-    "da": "Lim",
-    "en": "Glue",
-    "cat": "Skole",
-    "de": "Kleber"
-  },
-  {
-    "da": "Stol",
-    "en": "Chair",
-    "cat": "Hjemmet",
-    "de": "Stuhl"
-  },
-  {
-    "da": "Bord",
-    "en": "Table",
-    "cat": "Hjemmet",
-    "de": "Tisch"
-  },
-  {
-    "da": "Seng",
-    "en": "Bed",
-    "cat": "Hjemmet",
-    "de": "Bett"
-  },
-  {
-    "da": "Dør",
-    "en": "Door",
-    "cat": "Hjemmet",
-    "de": "Tür"
-  },
-  {
-    "da": "Vindue",
-    "en": "Window",
-    "cat": "Hjemmet",
-    "de": "Fenster"
-  },
-  {
-    "da": "Lampe",
-    "en": "Lamp",
-    "cat": "Hjemmet",
-    "de": "Lampe"
-  },
-  {
-    "da": "Sofa",
-    "en": "Sofa",
-    "cat": "Hjemmet",
-    "de": "Sofa"
-  },
-  {
-    "da": "Tandbørste",
-    "en": "Toothbrush",
-    "cat": "Hjemmet",
-    "de": "Zahnbürste"
-  },
-  {
-    "da": "Plante",
-    "en": "Plant",
-    "cat": "Hjemmet",
-    "de": "Pflanze"
-  },
-  {
-    "da": "Fjernsyn",
-    "en": "Television",
-    "cat": "Hjemmet",
-    "de": "Fernseher"
-  },
-  {
-    "da": "Nøgle",
-    "en": "Key",
-    "cat": "Hjemmet",
-    "de": "Schlüssel"
-  },
-  {
-    "da": "Ur",
-    "en": "Clock",
-    "cat": "Hjemmet",
-    "de": "Uhr"
-  },
-  {
-    "da": "Bil",
-    "en": "Car",
-    "cat": "Transport",
-    "de": "Auto"
-  },
-  {
-    "da": "Bus",
-    "en": "Bus",
-    "cat": "Transport",
-    "de": "Bus"
-  },
-  {
-    "da": "Cykel",
-    "en": "Bicycle",
-    "cat": "Transport",
-    "de": "Fahrrad"
-  },
-  {
-    "da": "Tog",
-    "en": "Train",
-    "cat": "Transport",
-    "de": "Zug"
-  },
-  {
-    "da": "Fly",
-    "en": "Airplane",
-    "cat": "Transport",
-    "de": "Flugzeug"
-  },
-  {
-    "da": "Sejlbåd",
-    "en": "Sailboat",
-    "cat": "Transport",
-    "de": "Segelboot"
-  },
-  {
-    "da": "Traktor",
-    "en": "Tractor",
-    "cat": "Transport",
-    "de": "Traktor"
-  },
-  {
-    "da": "Lastbil",
-    "en": "Truck",
-    "cat": "Transport",
-    "de": "Lastwagen"
-  },
-  {
-    "da": "Sol",
-    "en": "Sun",
-    "cat": "Vejr",
-    "de": "Sonne"
-  },
-  {
-    "da": "Regn",
-    "en": "Rain",
-    "cat": "Vejr",
-    "de": "Regen"
-  },
-  {
-    "da": "Sky",
-    "en": "Cloud",
-    "cat": "Vejr",
-    "de": "Wolke"
-  },
-  {
-    "da": "Sne",
-    "en": "Snow",
-    "cat": "Vejr",
-    "de": "Schnee"
-  },
-  {
-    "da": "Regnbue",
-    "en": "Rainbow",
-    "cat": "Vejr",
-    "de": "Regenbogen"
-  },
-  {
-    "da": "Hund",
-    "en": "Dog",
-    "cat": "Dyr",
-    "de": "Hund"
-  },
-  {
-    "da": "Kat",
-    "en": "Cat",
-    "cat": "Dyr",
-    "de": "Katze"
-  },
-  {
-    "da": "Fisk",
-    "en": "Fish",
-    "cat": "Dyr",
-    "de": "Fisch"
-  },
-  {
-    "da": "Fugl",
-    "en": "Bird",
-    "cat": "Dyr",
-    "de": "Vogel"
-  },
-  {
-    "da": "Sommerfugl",
-    "en": "Butterfly",
-    "cat": "Dyr",
-    "de": "Schmetterling"
-  },
-  {
-    "da": "Kanin",
-    "en": "Rabbit",
-    "cat": "Dyr",
-    "de": "Kaninchen"
-  },
-  {
-    "da": "T-shirt",
-    "en": "T-shirt",
-    "cat": "Tøj",
-    "de": "T-Shirt"
-  },
-  {
-    "da": "Bukser",
-    "en": "Trousers",
-    "cat": "Tøj",
-    "de": "Hose"
-  },
-  {
-    "da": "Kjole",
-    "en": "Dress",
-    "cat": "Tøj",
-    "de": "Kleid"
-  },
-  {
-    "da": "Sko",
-    "en": "Shoe",
-    "cat": "Tøj",
-    "de": "Schuh"
-  },
-  {
-    "da": "Hat",
-    "en": "Hat",
-    "cat": "Tøj",
-    "de": "Hut"
-  },
-  {
-    "da": "Sokker",
-    "en": "Socks",
-    "cat": "Tøj",
-    "de": "Socken"
-  },
-  {
-    "da": "Øje",
-    "en": "Eye",
-    "cat": "Kroppen",
-    "de": "Auge"
-  },
-  {
-    "da": "Hånd",
-    "en": "Hand",
-    "cat": "Kroppen",
-    "de": "Hand"
-  },
-  {
-    "da": "Fod",
-    "en": "Foot",
-    "cat": "Kroppen",
-    "de": "Fuß"
-  },
-  {
-    "da": "Øre",
-    "en": "Ear",
-    "cat": "Kroppen",
-    "de": "Ohr"
-  },
-  {
-    "da": "Næse",
-    "en": "Nose",
-    "cat": "Kroppen",
-    "de": "Nase"
-  },
-  {
-    "da": "Pizza",
-    "en": "Pizza",
-    "cat": "Mad og drikke",
-    "de": "Pizza"
-  },
-  {
-    "da": "Brød",
-    "en": "Bread",
-    "cat": "Mad og drikke",
-    "de": "Brot"
-  },
-  {
-    "da": "Æg",
-    "en": "Egg",
-    "cat": "Mad og drikke",
-    "de": "Ei"
-  },
-  {
-    "da": "Ost",
-    "en": "Cheese",
-    "cat": "Mad og drikke",
-    "de": "Käse"
-  },
-  {
-    "da": "Is",
-    "en": "Ice cream",
-    "cat": "Mad og drikke",
-    "de": "Eis"
-  },
-  {
-    "da": "Kop",
-    "en": "Cup",
-    "cat": "Mad og drikke",
-    "de": "Tasse"
-  },
-  {
-    "da": "Ananas",
-    "en": "Pineapple",
-    "cat": "Frugt og grønt",
-    "de": "Ananas"
-  },
-  {
-    "da": "Viskelæder",
-    "en": "Eraser",
-    "cat": "Skole",
-    "de": "Radiergummi"
-  },
-  {
-    "da": "Køleskab",
-    "en": "Refrigerator",
-    "cat": "Hjemmet",
-    "de": "Kühlschrank"
-  },
-  {
-    "da": "Motorcykel",
-    "en": "Motorcycle",
-    "cat": "Transport",
-    "de": "Motorrad"
-  },
-  {
-    "da": "Blæst",
-    "en": "Wind",
-    "cat": "Vejr",
-    "de": "Wind"
-  },
-  {
-    "da": "Hest",
-    "en": "Horse",
-    "cat": "Dyr",
-    "de": "Pferd"
-  },
-  {
-    "da": "Jakke",
-    "en": "Jacket",
-    "cat": "Tøj",
-    "de": "Jacke"
-  },
-  {
-    "da": "Mund",
-    "en": "Mouth",
-    "cat": "Kroppen",
-    "de": "Mund"
-  },
-  {
-    "da": "Burger",
-    "en": "Burger",
-    "cat": "Mad og drikke",
-    "de": "Burger"
-  },
-  {
-    "da": "Mango",
-    "en": "Mango",
-    "cat": "Frugt og grønt",
-    "de": "Mango"
-  },
-  {
-    "da": "Kuglepen",
-    "en": "Ballpoint pen",
-    "cat": "Skole",
-    "de": "Kugelschreiber"
-  },
-  {
-    "da": "Fryser",
-    "en": "Freezer",
-    "cat": "Hjemmet",
-    "de": "Gefrierschrank"
-  },
-  {
-    "da": "Knallert",
-    "en": "Moped",
-    "cat": "Transport",
-    "de": "Moped"
-  },
-  {
-    "da": "Storm",
-    "en": "Storm",
-    "cat": "Vejr",
-    "de": "Sturm"
-  },
-  {
-    "da": "Ko",
-    "en": "Cow",
-    "cat": "Dyr",
-    "de": "Kuh"
-  },
-  {
-    "da": "Vinterjakke",
-    "en": "Winter coat",
-    "cat": "Tøj",
-    "de": "Winterjacke"
-  },
-  {
-    "da": "Tunge",
-    "en": "Tongue",
-    "cat": "Kroppen",
-    "de": "Zunge"
-  },
-  {
-    "da": "Hotdog",
-    "en": "Hot dog",
-    "cat": "Mad og drikke",
-    "de": "Hotdog"
-  },
-  {
-    "da": "Kiwi",
-    "en": "Kiwi",
-    "cat": "Frugt og grønt",
-    "de": "Kiwi"
-  },
-  {
-    "da": "Farveblyant",
-    "en": "Coloured pencil",
-    "cat": "Skole",
-    "de": "Buntstift"
-  },
-  {
-    "da": "Ovn",
-    "en": "Oven",
-    "cat": "Hjemmet",
-    "de": "Backofen"
-  },
-  {
-    "da": "Løbehjul",
-    "en": "Scooter",
-    "cat": "Transport",
-    "de": "Tretroller"
-  },
-  {
-    "da": "Torden",
-    "en": "Thunder",
-    "cat": "Vejr",
-    "de": "Donner"
-  },
-  {
-    "da": "Gris",
-    "en": "Pig",
-    "cat": "Dyr",
-    "de": "Schwein"
-  },
-  {
-    "da": "Regntøj",
-    "en": "Rainwear",
-    "cat": "Tøj",
-    "de": "Regenkleidung"
-  },
-  {
-    "da": "Tand",
-    "en": "Tooth",
-    "cat": "Kroppen",
-    "de": "Zahn"
-  },
-  {
-    "da": "Sandwich",
-    "en": "Sandwich",
-    "cat": "Mad og drikke",
-    "de": "Sandwich"
-  },
-  {
-    "da": "Fersken",
-    "en": "Peach",
-    "cat": "Frugt og grønt",
-    "de": "Pfirsich"
-  },
-  {
-    "da": "Tuscher",
-    "en": "Markers",
-    "cat": "Skole",
-    "de": "Filzstifte"
-  },
-  {
-    "da": "Komfur",
-    "en": "Stove",
-    "cat": "Hjemmet",
-    "de": "Herd"
-  },
-  {
-    "da": "Skateboard",
-    "en": "Skateboard",
-    "cat": "Transport",
-    "de": "Skateboard"
-  },
-  {
-    "da": "Lyn",
-    "en": "Lightning",
-    "cat": "Vejr",
-    "de": "Blitz"
-  },
-  {
-    "da": "Får",
-    "en": "Sheep",
-    "cat": "Dyr",
-    "de": "Schaf"
-  },
-  {
-    "da": "Hue",
-    "en": "Beanie",
-    "cat": "Tøj",
-    "de": "Mütze"
-  },
-  {
-    "da": "Læber",
-    "en": "Lips",
-    "cat": "Kroppen",
-    "de": "Lippen"
-  },
-  {
-    "da": "Ris",
-    "en": "Rice",
-    "cat": "Mad og drikke",
-    "de": "Reis"
-  },
-  {
-    "da": "Kirsebær",
-    "en": "Cherry",
-    "cat": "Frugt og grønt",
-    "de": "Kirsche"
-  },
-  {
-    "da": "Papir",
-    "en": "Paper",
-    "cat": "Skole",
-    "de": "Papier"
-  },
-  {
-    "da": "Vask",
-    "en": "Sink",
-    "cat": "Hjemmet",
-    "de": "Spülbecken"
-  },
-  {
-    "da": "Taxa",
-    "en": "Taxi",
-    "cat": "Transport",
-    "de": "Taxi"
-  },
-  {
-    "da": "Tåge",
-    "en": "Fog",
-    "cat": "Vejr",
-    "de": "Nebel"
-  },
-  {
-    "da": "Ged",
-    "en": "Goat",
-    "cat": "Dyr",
-    "de": "Ziege"
-  },
-  {
-    "da": "Kasket",
-    "en": "Cap",
-    "cat": "Tøj",
-    "de": "Kappe"
-  },
-  {
-    "da": "Hår",
-    "en": "Hair",
-    "cat": "Kroppen",
-    "de": "Haare"
-  },
-  {
-    "da": "Pasta",
-    "en": "Pasta",
-    "cat": "Mad og drikke",
-    "de": "Nudeln"
-  },
-  {
-    "da": "Blåbær",
-    "en": "Blueberry",
-    "cat": "Frugt og grønt",
-    "de": "Blaubeere"
-  },
-  {
-    "da": "Hæfte",
-    "en": "Exercise book",
-    "cat": "Skole",
-    "de": "Heft"
-  },
-  {
-    "da": "Vandhane",
-    "en": "Tap",
-    "cat": "Hjemmet",
-    "de": "Wasserhahn"
-  },
-  {
-    "da": "Ambulance",
-    "en": "Ambulance",
-    "cat": "Transport",
-    "de": "Krankenwagen"
-  },
-  {
-    "da": "Hagl",
-    "en": "Hail",
-    "cat": "Vejr",
-    "de": "Hagel"
-  },
-  {
-    "da": "Høne",
-    "en": "Hen",
-    "cat": "Dyr",
-    "de": "Henne"
-  },
-  {
-    "da": "Handsker",
-    "en": "Gloves",
-    "cat": "Tøj",
-    "de": "Handschuhe"
-  },
-  {
-    "da": "Hoved",
-    "en": "Head",
-    "cat": "Kroppen",
-    "de": "Kopf"
-  },
-  {
-    "da": "Spaghetti",
-    "en": "Spaghetti",
-    "cat": "Mad og drikke",
-    "de": "Spaghetti"
-  },
-  {
-    "da": "Hindbær",
-    "en": "Raspberry",
-    "cat": "Frugt og grønt",
-    "de": "Himbeere"
-  },
-  {
-    "da": "Mappe",
-    "en": "Folder",
-    "cat": "Skole",
-    "de": "Mappe"
-  },
-  {
-    "da": "Toilet",
-    "en": "Toilet",
-    "cat": "Hjemmet",
-    "de": "Toilette"
-  },
-  {
-    "da": "Brandbil",
-    "en": "Fire engine",
-    "cat": "Transport",
-    "de": "Feuerwehrauto"
-  },
-  {
-    "da": "Slud",
-    "en": "Sleet",
-    "cat": "Vejr",
-    "de": "Schneeregen"
-  },
-  {
-    "da": "Hane",
-    "en": "Rooster",
-    "cat": "Dyr",
-    "de": "Hahn"
-  },
-  {
-    "da": "Halstørklæde",
-    "en": "Scarf",
-    "cat": "Tøj",
-    "de": "Schal"
-  },
-  {
-    "da": "Ansigt",
-    "en": "Face",
-    "cat": "Kroppen",
-    "de": "Gesicht"
-  },
-  {
-    "da": "Suppe",
-    "en": "Soup",
-    "cat": "Mad og drikke",
-    "de": "Suppe"
-  },
-  {
-    "da": "Melon",
-    "en": "Melon",
-    "cat": "Frugt og grønt",
-    "de": "Melone"
-  },
-  {
-    "da": "Skolebord",
-    "en": "School desk",
-    "cat": "Skole",
-    "de": "Schultisch"
-  },
-  {
-    "da": "Badekar",
-    "en": "Bathtub",
-    "cat": "Hjemmet",
-    "de": "Badewanne"
-  },
-  {
-    "da": "Politibil",
-    "en": "Police car",
-    "cat": "Transport",
-    "de": "Polizeiauto"
-  },
-  {
-    "da": "Frost",
-    "en": "Frost",
-    "cat": "Vejr",
-    "de": "Frost"
-  },
-  {
-    "da": "And",
-    "en": "Duck",
-    "cat": "Dyr",
-    "de": "Ente"
-  },
-  {
-    "da": "Støvler",
-    "en": "Boots",
-    "cat": "Tøj",
-    "de": "Stiefel"
-  },
-  {
-    "da": "Arm",
-    "en": "Arm",
-    "cat": "Kroppen",
-    "de": "Arm"
-  },
-  {
-    "da": "Salat",
-    "en": "Salad",
-    "cat": "Mad og drikke",
-    "de": "Salat"
-  },
-  {
-    "da": "Kokosnød",
-    "en": "Coconut",
-    "cat": "Frugt og grønt",
-    "de": "Kokosnuss"
-  },
-  {
-    "da": "Skolestol",
-    "en": "Classroom chair",
-    "cat": "Skole",
-    "de": "Schulstuhl"
-  },
-  {
-    "da": "Bruser",
-    "en": "Shower",
-    "cat": "Hjemmet",
-    "de": "Dusche"
-  },
-  {
-    "da": "Skolebus",
-    "en": "School bus",
-    "cat": "Transport",
-    "de": "Schulbus"
-  },
-  {
-    "da": "Is",
-    "en": "Ice",
-    "cat": "Vejr",
-    "de": "Eis"
-  },
-  {
-    "da": "Gås",
-    "en": "Goose",
-    "cat": "Dyr",
-    "de": "Gans"
-  },
-  {
-    "da": "Sandaler",
-    "en": "Sandals",
-    "cat": "Tøj",
-    "de": "Sandalen"
-  },
-  {
-    "da": "Ben",
-    "en": "Leg",
-    "cat": "Kroppen",
-    "de": "Bein"
-  },
-  {
-    "da": "Smør",
-    "en": "Butter",
-    "cat": "Mad og drikke",
-    "de": "Butter"
-  },
-  {
-    "da": "Lime",
-    "en": "Lime",
-    "cat": "Frugt og grønt",
-    "de": "Limette"
-  },
-  {
-    "da": "Lærer",
-    "en": "Teacher",
-    "cat": "Skole",
-    "de": "Lehrkraft"
-  },
-  {
-    "da": "Spejl",
-    "en": "Mirror",
-    "cat": "Hjemmet",
-    "de": "Spiegel"
-  },
-  {
-    "da": "Campingvogn",
-    "en": "Caravan",
-    "cat": "Transport",
-    "de": "Wohnwagen"
-  },
-  {
-    "da": "Snefnug",
-    "en": "Snowflake",
-    "cat": "Vejr",
-    "de": "Schneeflocke"
-  },
-  {
-    "da": "Mus",
-    "en": "Mouse",
-    "cat": "Dyr",
-    "de": "Maus"
-  },
-  {
-    "da": "Shorts",
-    "en": "Shorts",
-    "cat": "Tøj",
-    "de": "Shorts"
-  },
-  {
-    "da": "Finger",
-    "en": "Finger",
-    "cat": "Kroppen",
-    "de": "Finger"
-  },
-  {
-    "da": "Mælk",
-    "en": "Milk",
-    "cat": "Mad og drikke",
-    "de": "Milch"
-  },
-  {
-    "da": "Avocado",
-    "en": "Avocado",
-    "cat": "Frugt og grønt",
-    "de": "Avocado"
-  },
-  {
-    "da": "Elev",
-    "en": "Pupil",
-    "cat": "Skole",
-    "de": "Schulkind"
-  },
-  {
-    "da": "Håndklæde",
-    "en": "Towel",
-    "cat": "Hjemmet",
-    "de": "Handtuch"
-  },
-  {
-    "da": "Autocamper",
-    "en": "Camper van",
-    "cat": "Transport",
-    "de": "Wohnmobil"
-  },
-  {
-    "da": "Snemand",
-    "en": "Snowman",
-    "cat": "Vejr",
-    "de": "Schneemann"
-  },
-  {
-    "da": "Rotte",
-    "en": "Rat",
-    "cat": "Dyr",
-    "de": "Ratte"
-  },
-  {
-    "da": "Nederdel",
-    "en": "Skirt",
-    "cat": "Tøj",
-    "de": "Rock"
-  },
-  {
-    "da": "Tommelfinger",
-    "en": "Thumb",
-    "cat": "Kroppen",
-    "de": "Daumen"
-  },
-  {
-    "da": "Yoghurt",
-    "en": "Yoghurt",
-    "cat": "Mad og drikke",
-    "de": "Joghurt"
-  },
-  {
-    "da": "Agurk",
-    "en": "Cucumber",
-    "cat": "Frugt og grønt",
-    "de": "Gurke"
-  },
-  {
-    "da": "Rygsæk",
-    "en": "Backpack",
-    "cat": "Skole",
-    "de": "Rucksack"
-  },
-  {
-    "da": "Sæbe",
-    "en": "Soap",
-    "cat": "Hjemmet",
-    "de": "Seife"
-  },
-  {
-    "da": "Helikopter",
-    "en": "Helicopter",
-    "cat": "Transport",
-    "de": "Hubschrauber"
-  },
-  {
-    "da": "Skyer",
-    "en": "Clouds",
-    "cat": "Vejr",
-    "de": "Wolken"
-  },
-  {
-    "da": "Egern",
-    "en": "Squirrel",
-    "cat": "Dyr",
-    "de": "Eichhörnchen"
-  },
-  {
-    "da": "Sweater",
-    "en": "Jumper",
-    "cat": "Tøj",
-    "de": "Pullover"
-  },
-  {
-    "da": "Knæ",
-    "en": "Knee",
-    "cat": "Kroppen",
-    "de": "Knie"
-  },
-  {
-    "da": "Honning",
-    "en": "Honey",
-    "cat": "Mad og drikke",
-    "de": "Honig"
-  },
-  {
-    "da": "Løg",
-    "en": "Onion",
-    "cat": "Frugt og grønt",
-    "de": "Zwiebel"
-  },
-  {
-    "da": "Madkasse",
-    "en": "Lunchbox",
-    "cat": "Skole",
-    "de": "Brotdose"
-  },
-  {
-    "da": "Vaskemaskine",
-    "en": "Washing machine",
-    "cat": "Hjemmet",
-    "de": "Waschmaschine"
-  },
-  {
-    "da": "Raket",
-    "en": "Rocket",
-    "cat": "Transport",
-    "de": "Rakete"
-  },
-  {
-    "da": "Solopgang",
-    "en": "Sunrise",
-    "cat": "Vejr",
-    "de": "Sonnenaufgang"
-  },
-  {
-    "da": "Ræv",
-    "en": "Fox",
-    "cat": "Dyr",
-    "de": "Fuchs"
-  },
-  {
-    "da": "Hættetrøje",
-    "en": "Hoodie",
-    "cat": "Tøj",
-    "de": "Kapuzenpullover"
-  },
-  {
-    "da": "Albue",
-    "en": "Elbow",
-    "cat": "Kroppen",
-    "de": "Ellenbogen"
-  },
-  {
-    "da": "Marmelade",
-    "en": "Jam",
-    "cat": "Mad og drikke",
-    "de": "Marmelade"
-  },
-  {
-    "da": "Hvidløg",
-    "en": "Garlic",
-    "cat": "Frugt og grønt",
-    "de": "Knoblauch"
-  },
-  {
-    "da": "Vandflaske",
-    "en": "Water bottle",
-    "cat": "Skole",
-    "de": "Wasserflasche"
-  },
-  {
-    "da": "Støvsuger",
-    "en": "Vacuum cleaner",
-    "cat": "Hjemmet",
-    "de": "Staubsauger"
-  },
-  {
-    "da": "Luftballon",
-    "en": "Hot-air balloon",
-    "cat": "Transport",
-    "de": "Heißluftballon"
-  },
-  {
-    "da": "Solnedgang",
-    "en": "Sunset",
-    "cat": "Vejr",
-    "de": "Sonnenuntergang"
-  },
-  {
-    "da": "Ulv",
-    "en": "Wolf",
-    "cat": "Dyr",
-    "de": "Wolf"
-  },
-  {
-    "da": "Strømpebukser",
-    "en": "Tights",
-    "cat": "Tøj",
-    "de": "Strumpfhose"
-  },
-  {
-    "da": "Mave",
-    "en": "Belly",
-    "cat": "Kroppen",
-    "de": "Bauch"
-  },
-  {
-    "da": "Kage",
-    "en": "Cake",
-    "cat": "Mad og drikke",
-    "de": "Kuchen"
-  },
-  {
-    "da": "Peberfrugt",
-    "en": "Bell pepper",
-    "cat": "Frugt og grønt",
-    "de": "Paprika"
-  },
-  {
-    "da": "Globussen",
-    "en": "Globe",
-    "cat": "Skole",
-    "de": "Globus"
-  },
-  {
-    "da": "Kost",
-    "en": "Broom",
-    "cat": "Hjemmet",
-    "de": "Besen"
-  },
-  {
-    "da": "Skib",
-    "en": "Ship",
-    "cat": "Transport",
-    "de": "Schiff"
-  },
-  {
-    "da": "Vandpyt",
-    "en": "Puddle",
-    "cat": "Vejr",
-    "de": "Pfütze"
-  },
-  {
-    "da": "Bjørn",
-    "en": "Bear",
-    "cat": "Dyr",
-    "de": "Bär"
-  },
-  {
-    "da": "Underbukser",
-    "en": "Underpants",
-    "cat": "Tøj",
-    "de": "Unterhose"
-  },
-  {
-    "da": "Ryg",
-    "en": "Back",
-    "cat": "Kroppen",
-    "de": "Rücken"
-  },
-  {
-    "da": "Pandekage",
-    "en": "Pancake",
-    "cat": "Mad og drikke",
-    "de": "Pfannkuchen"
-  },
-  {
-    "da": "Chili",
-    "en": "Chili pepper",
-    "cat": "Frugt og grønt",
-    "de": "Chilischote"
-  },
-  {
-    "da": "Landkort",
-    "en": "Map",
-    "cat": "Skole",
-    "de": "Landkarte"
-  },
-  {
-    "da": "Spand",
-    "en": "Bucket",
-    "cat": "Hjemmet",
-    "de": "Eimer"
-  },
-  {
-    "da": "Færge",
-    "en": "Ferry",
-    "cat": "Transport",
-    "de": "Fähre"
-  },
-  {
-    "da": "Termometer",
-    "en": "Thermometer",
-    "cat": "Vejr",
-    "de": "Thermometer"
-  },
-  {
-    "da": "Elefant",
-    "en": "Elephant",
-    "cat": "Dyr",
-    "de": "Elefant"
-  },
-  {
-    "da": "Badedragt",
-    "en": "Swimsuit",
-    "cat": "Tøj",
-    "de": "Badeanzug"
-  },
-  {
-    "da": "Skulder",
-    "en": "Shoulder",
-    "cat": "Kroppen",
-    "de": "Schulter"
-  },
-  {
-    "da": "Vaffel",
-    "en": "Waffle",
-    "cat": "Mad og drikke",
-    "de": "Waffel"
-  },
-  {
-    "da": "Majs",
-    "en": "Corn",
-    "cat": "Frugt og grønt",
-    "de": "Mais"
-  },
-  {
-    "da": "Lommeregner",
-    "en": "Calculator",
-    "cat": "Skole",
-    "de": "Taschenrechner"
-  },
-  {
-    "da": "Gardin",
-    "en": "Curtain",
-    "cat": "Hjemmet",
-    "de": "Vorhang"
-  },
-  {
-    "da": "Kano",
-    "en": "Canoe",
-    "cat": "Transport",
-    "de": "Kanu"
-  },
-  {
-    "da": "Paraply",
-    "en": "Umbrella",
-    "cat": "Vejr",
-    "de": "Regenschirm"
-  },
-  {
-    "da": "Giraf",
-    "en": "Giraffe",
-    "cat": "Dyr",
-    "de": "Giraffe"
-  },
-  {
-    "da": "Bikini",
-    "en": "Bikini",
-    "cat": "Tøj",
-    "de": "Bikini"
-  },
-  {
-    "da": "Hals",
-    "en": "Neck",
-    "cat": "Kroppen",
-    "de": "Hals"
-  },
-  {
-    "da": "Chokolade",
-    "en": "Chocolate",
-    "cat": "Mad og drikke",
-    "de": "Schokolade"
-  },
-  {
-    "da": "Salat",
-    "en": "Lettuce",
-    "cat": "Frugt og grønt",
-    "de": "Kopfsalat"
-  },
-  {
-    "da": "Vinkelmåler",
-    "en": "Protractor",
-    "cat": "Skole",
-    "de": "Winkelmesser"
-  },
-  {
-    "da": "Tæppe",
-    "en": "Rug",
-    "cat": "Hjemmet",
-    "de": "Teppich"
-  },
-  {
-    "da": "Kajak",
-    "en": "Kayak",
-    "cat": "Transport",
-    "de": "Kajak"
-  },
-  {
-    "da": "Gummistøvler",
-    "en": "Wellington boots",
-    "cat": "Vejr",
-    "de": "Gummistiefel"
-  },
-  {
-    "da": "Løve",
-    "en": "Lion",
-    "cat": "Dyr",
-    "de": "Löwe"
-  },
-  {
-    "da": "Slips",
-    "en": "Tie",
-    "cat": "Tøj",
-    "de": "Krawatte"
-  },
-  {
-    "da": "Hjerte",
-    "en": "Heart",
-    "cat": "Kroppen",
-    "de": "Herz"
-  },
-  {
-    "da": "Popcorn",
-    "en": "Popcorn",
-    "cat": "Mad og drikke",
-    "de": "Popcorn"
-  },
-  {
-    "da": "Spinat",
-    "en": "Spinach",
-    "cat": "Frugt og grønt",
-    "de": "Spinat"
-  },
-  {
-    "da": "Passer",
-    "en": "Compass (drawing)",
-    "cat": "Skole",
-    "de": "Zirkel"
-  },
-  {
-    "da": "Pude",
-    "en": "Pillow",
-    "cat": "Hjemmet",
-    "de": "Kissen"
-  },
-  {
-    "da": "Speedbåd",
-    "en": "Speedboat",
-    "cat": "Transport",
-    "de": "Schnellboot"
-  },
-  {
-    "da": "Regnjakke",
-    "en": "Raincoat",
-    "cat": "Vejr",
-    "de": "Regenjacke"
-  },
-  {
-    "da": "Tiger",
-    "en": "Tiger",
-    "cat": "Dyr",
-    "de": "Tiger"
-  },
-  {
-    "da": "Briller",
-    "en": "Glasses",
-    "cat": "Tøj",
-    "de": "Brille"
-  },
-  {
-    "da": "Hjerne",
-    "en": "Brain",
-    "cat": "Kroppen",
-    "de": "Gehirn"
-  },
-  {
-    "da": "Kiks",
-    "en": "Biscuit",
-    "cat": "Mad og drikke",
-    "de": "Keks"
-  },
-  {
-    "da": "Græskar",
-    "en": "Pumpkin",
-    "cat": "Frugt og grønt",
-    "de": "Kürbis"
-  },
-  {
-    "da": "Mikroskop",
-    "en": "Microscope",
-    "cat": "Skole",
-    "de": "Mikroskop"
-  },
-  {
-    "da": "Dyne",
-    "en": "Duvet",
-    "cat": "Hjemmet",
-    "de": "Bettdecke"
-  },
-  {
-    "da": "Sporvogn",
-    "en": "Tram",
-    "cat": "Transport",
-    "de": "Straßenbahn"
-  },
-  {
-    "da": "Vindmølle",
-    "en": "Wind turbine",
-    "cat": "Vejr",
-    "de": "Windrad"
-  },
-  {
-    "da": "Zebra",
-    "en": "Zebra",
-    "cat": "Dyr",
-    "de": "Zebra"
-  },
-  {
-    "da": "Solbriller",
-    "en": "Sunglasses",
-    "cat": "Tøj",
-    "de": "Sonnenbrille"
-  },
-  {
-    "da": "Lunger",
-    "en": "Lungs",
-    "cat": "Kroppen",
-    "de": "Lungen"
-  },
-  {
-    "da": "Bolle",
-    "en": "Bread roll",
-    "cat": "Mad og drikke",
-    "de": "Brötchen"
-  },
-  {
-    "da": "Ærter",
-    "en": "Peas",
-    "cat": "Frugt og grønt",
-    "de": "Erbsen"
-  },
-  {
-    "da": "Reagensglas",
-    "en": "Test tube",
-    "cat": "Skole",
-    "de": "Reagenzglas"
-  },
-  {
-    "da": "Bogreol",
-    "en": "Bookshelf",
-    "cat": "Hjemmet",
-    "de": "Bücherregal"
-  },
-  {
-    "da": "Metro",
-    "en": "Underground train",
-    "cat": "Transport",
-    "de": "U-Bahn"
-  },
-  {
-    "da": "Abe",
-    "en": "Monkey",
-    "cat": "Dyr",
-    "de": "Affe"
-  },
-  {
-    "da": "Rygsæk",
-    "en": "Backpack",
-    "cat": "Tøj",
-    "de": "Rucksack"
-  },
-  {
-    "da": "Knogle",
-    "en": "Bone",
-    "cat": "Kroppen",
-    "de": "Knochen"
-  },
-  {
-    "da": "Croissant",
-    "en": "Croissant",
-    "cat": "Mad og drikke",
-    "de": "Croissant"
-  },
-  {
-    "da": "Bønner",
-    "en": "Beans",
-    "cat": "Frugt og grønt",
-    "de": "Bohnen"
-  },
-  {
-    "da": "Pensel",
-    "en": "Paintbrush",
-    "cat": "Skole",
-    "de": "Pinsel"
-  },
-  {
-    "da": "Fjernbetjening",
-    "en": "Remote control",
-    "cat": "Hjemmet",
-    "de": "Fernbedienung"
-  },
-  {
-    "da": "Damplokomotiv",
-    "en": "Steam locomotive",
-    "cat": "Transport",
-    "de": "Dampflokomotive"
-  },
-  {
-    "da": "Pingvin",
-    "en": "Penguin",
-    "cat": "Dyr",
-    "de": "Pinguin"
-  },
-  {
-    "da": "Håndtaske",
-    "en": "Handbag",
-    "cat": "Tøj",
-    "de": "Handtasche"
-  },
-  {
-    "da": "Hud",
-    "en": "Skin",
-    "cat": "Kroppen",
-    "de": "Haut"
-  },
-  {
-    "da": "Sodavand",
-    "en": "Soft drink",
-    "cat": "Mad og drikke",
-    "de": "Limonade"
-  },
-  {
-    "da": "Aubergine",
-    "en": "Eggplant",
-    "cat": "Frugt og grønt",
-    "de": "Aubergine"
-  },
-  {
-    "da": "Maling",
-    "en": "Paint",
-    "cat": "Skole",
-    "de": "Farbe"
-  },
-  {
-    "da": "Trappe",
-    "en": "Stairs",
-    "cat": "Hjemmet",
-    "de": "Treppe"
-  },
-  {
-    "da": "Højhastighedstog",
-    "en": "High-speed train",
-    "cat": "Transport",
-    "de": "Hochgeschwindigkeitszug"
-  },
-  {
-    "da": "Skildpadde",
-    "en": "Turtle",
-    "cat": "Dyr",
-    "de": "Schildkröte"
-  },
-  {
-    "da": "Bælte",
-    "en": "Belt",
-    "cat": "Tøj",
-    "de": "Gürtel"
-  },
-  {
-    "da": "Negl",
-    "en": "Fingernail",
-    "cat": "Kroppen",
-    "de": "Fingernagel"
-  },
-  {
-    "da": "Juice",
-    "en": "Juice",
-    "cat": "Mad og drikke",
-    "de": "Saft"
-  },
-  {
-    "da": "Blomkål",
-    "en": "Cauliflower",
-    "cat": "Frugt og grønt",
-    "de": "Blumenkohl"
-  },
-  {
-    "da": "Hulmaskine",
-    "en": "Hole punch",
-    "cat": "Skole",
-    "de": "Locher"
-  },
-  {
-    "da": "Skab",
-    "en": "Wardrobe",
-    "cat": "Hjemmet",
-    "de": "Schrank"
-  },
-  {
-    "da": "Elbil",
-    "en": "Electric car",
-    "cat": "Transport",
-    "de": "Elektroauto"
-  },
-  {
-    "da": "Frø",
-    "en": "Frog",
-    "cat": "Dyr",
-    "de": "Frosch"
-  },
-  {
-    "da": "Halskæde",
-    "en": "Necklace",
-    "cat": "Tøj",
-    "de": "Halskette"
-  },
-  {
-    "da": "Fodspor",
-    "en": "Footprints",
-    "cat": "Kroppen",
-    "de": "Fußspuren"
-  },
-  {
-    "da": "Te",
-    "en": "Tea",
-    "cat": "Mad og drikke",
-    "de": "Tee"
-  },
-  {
-    "da": "Radise",
-    "en": "Radish",
-    "cat": "Frugt og grønt",
-    "de": "Radieschen"
-  },
-  {
-    "da": "Hæftemaskine",
-    "en": "Stapler",
-    "cat": "Skole",
-    "de": "Tacker"
-  },
-  {
-    "da": "Skuffe",
-    "en": "Drawer",
-    "cat": "Hjemmet",
-    "de": "Schublade"
-  },
-  {
-    "da": "Elcykel",
-    "en": "Electric bicycle",
-    "cat": "Transport",
-    "de": "Elektrofahrrad"
-  },
-  {
-    "da": "Slange",
-    "en": "Snake",
-    "cat": "Dyr",
-    "de": "Schlange"
-  },
-  {
-    "da": "Ring",
-    "en": "Ring",
-    "cat": "Tøj",
-    "de": "Ring"
-  },
-  {
-    "da": "Blod",
-    "en": "Blood",
-    "cat": "Kroppen",
-    "de": "Blut"
-  },
-  {
-    "da": "Kaffe",
-    "en": "Coffee",
-    "cat": "Mad og drikke",
-    "de": "Kaffee"
-  },
-  {
-    "da": "Porre",
-    "en": "Leek",
-    "cat": "Frugt og grønt",
-    "de": "Lauch"
-  },
-  {
-    "da": "Projektor",
-    "en": "Projector",
-    "cat": "Skole",
-    "de": "Projektor"
-  },
-  {
-    "da": "Gulvlampe",
-    "en": "Floor lamp",
-    "cat": "Hjemmet",
-    "de": "Stehlampe"
-  },
-  {
-    "da": "Krokodille",
-    "en": "Crocodile",
-    "cat": "Dyr",
-    "de": "Krokodil"
-  },
-  {
-    "da": "Vand",
-    "en": "Water",
-    "cat": "Mad og drikke",
-    "de": "Wasser"
-  },
-  {
-    "da": "Rødbede",
-    "en": "Beetroot",
-    "cat": "Frugt og grønt",
-    "de": "Rote Bete"
-  },
-  {
-    "da": "Skoleskema",
-    "en": "Timetable",
-    "cat": "Skole",
-    "de": "Stundenplan"
-  },
-  {
-    "da": "Bordlampe",
-    "en": "Table lamp",
-    "cat": "Hjemmet",
-    "de": "Tischlampe"
-  },
-  {
-    "da": "Haj",
-    "en": "Shark",
-    "cat": "Dyr",
-    "de": "Hai"
-  },
-  {
-    "da": "Pølse",
-    "en": "Sausage",
-    "cat": "Mad og drikke",
-    "de": "Wurst"
-  }
-];
-
-/* HØJTIDER – 60 LETTE ORD
-   Dansk, engelsk og tysk
-   Erstatter den gamle kategori Højtider.
-*/
-
-window.ORDLISTE = window.ORDLISTE.filter(
-  ord => ord.cat !== "Højtider"
-);
-
-window.ORDLISTE.push(
-
-  // JUL
-  { da: "Juletræ", en: "Christmas tree", de: "Weihnachtsbaum", cat: "Højtider" },
-  { da: "Julemand", en: "Santa Claus", de: "Weihnachtsmann", cat: "Højtider" },
-  { da: "Nisse", en: "Christmas elf", de: "Weihnachtswichtel", cat: "Højtider" },
-  { da: "Julegave", en: "Christmas present", de: "Weihnachtsgeschenk", cat: "Højtider" },
-  { da: "Julekugle", en: "Christmas bauble", de: "Weihnachtskugel", cat: "Højtider" },
-  { da: "Stjerne", en: "Star", de: "Stern", cat: "Højtider" },
-  { da: "Rensdyr", en: "Reindeer", de: "Rentier", cat: "Højtider" },
-  { da: "Engel", en: "Angel", de: "Engel", cat: "Højtider" },
-
-  // PÅSKE
-  { da: "Påskeæg", en: "Easter egg", de: "Osterei", cat: "Højtider" },
-  { da: "Påskehare", en: "Easter bunny", de: "Osterhase", cat: "Højtider" },
-  { da: "Påskekylling", en: "Easter chick", de: "Osterküken", cat: "Højtider" },
-  { da: "Påskelilje", en: "Daffodil", de: "Narzisse", cat: "Højtider" },
-  { da: "Æggekurv", en: "Egg basket", de: "Eierkorb", cat: "Højtider" },
-  { da: "Kors", en: "Cross", de: "Kreuz", cat: "Højtider" },
-
-  // FASTELAVN
-  { da: "Fastelavnstønde", en: "Shrovetide barrel", de: "Fastnachtsfass", cat: "Højtider" },
-  { da: "Fastelavnsbolle", en: "Shrovetide bun", de: "Fastnachtsgebäck", cat: "Højtider" },
-  { da: "Kostume", en: "Costume", de: "Kostüm", cat: "Højtider" },
-  { da: "Maske", en: "Mask", de: "Maske", cat: "Højtider" },
-  { da: "Krone", en: "Crown", de: "Krone", cat: "Højtider" },
-  { da: "Ansigtsmaling", en: "Face paint", de: "Gesichtsschminke", cat: "Højtider" },
-
-  // HALLOWEEN
-  { da: "Græskar", en: "Pumpkin", de: "Kürbis", cat: "Højtider" },
-  { da: "Spøgelse", en: "Ghost", de: "Gespenst", cat: "Højtider" },
-  { da: "Heks", en: "Witch", de: "Hexe", cat: "Højtider" },
-  { da: "Skelet", en: "Skeleton", de: "Skelett", cat: "Højtider" },
-  { da: "Flagermus", en: "Bat", de: "Fledermaus", cat: "Højtider" },
-  { da: "Spindelvæv", en: "Spiderweb", de: "Spinnennetz", cat: "Højtider" },
-
-  // NYTÅR
-  { da: "Fyrværkeri", en: "Fireworks", de: "Feuerwerk", cat: "Højtider" },
-  { da: "Raket", en: "Rocket", de: "Rakete", cat: "Højtider" },
-  { da: "Festhat", en: "Party hat", de: "Partyhut", cat: "Højtider" },
-  { da: "Konfetti", en: "Confetti", de: "Konfetti", cat: "Højtider" },
-  { da: "Stjernekaster", en: "Sparkler", de: "Wunderkerze", cat: "Højtider" },
-
-  // RAMADAN OG EID
-  { da: "Måne", en: "Moon", de: "Mond", cat: "Højtider" },
-  { da: "Moské", en: "Mosque", de: "Moschee", cat: "Højtider" },
-  { da: "Lanterne", en: "Lantern", de: "Laterne", cat: "Højtider" },
-  { da: "Dadler", en: "Dates", de: "Datteln", cat: "Højtider" },
-  { da: "Bedetæppe", en: "Prayer rug", de: "Gebetsteppich", cat: "Højtider" },
-  { da: "Ramadan", en: "Ramadan", de: "Ramadan", cat: "Højtider" },
-  { da: "Eid", en: "Eid", de: "Eid", cat: "Højtider" },
-
-  // JØDISKE HØJTIDER
-  { da: "Hanukkah", en: "Hanukkah", de: "Chanukka", cat: "Højtider" },
-  { da: "Lysestage", en: "Candleholder", de: "Kerzenhalter", cat: "Højtider" },
-  { da: "Stearinlys", en: "Candle", de: "Kerze", cat: "Højtider" },
-  { da: "Snurretop", en: "Spinning top", de: "Kreisel", cat: "Højtider" },
-  { da: "Davidsstjerne", en: "Star of David", de: "Davidstern", cat: "Højtider" },
-
-  // DIWALI OG HOLI
-  { da: "Diwali", en: "Diwali", de: "Diwali", cat: "Højtider" },
-  { da: "Olielampe", en: "Oil lamp", de: "Öllampe", cat: "Højtider" },
-  { da: "Blomster", en: "Flowers", de: "Blumen", cat: "Højtider" },
-  { da: "Holi", en: "Holi", de: "Holi", cat: "Højtider" },
-  { da: "Farvepulver", en: "Coloured powder", de: "Farbpulver", cat: "Højtider" },
-
-  // KINESISK NYTÅR
-  { da: "Drage", en: "Dragon", de: "Drache", cat: "Højtider" },
-  { da: "Rød kuvert", en: "Red envelope", de: "Roter Umschlag", cat: "Højtider" },
-  { da: "Løvedans", en: "Lion dance", de: "Löwentanz", cat: "Højtider" },
-  { da: "Papirlanterne", en: "Paper lantern", de: "Papierlaterne", cat: "Højtider" },
-  { da: "Kinesisk nytår", en: "Chinese New Year", de: "Chinesisches Neujahr", cat: "Højtider" },
-
-  // ANDRE FESTER OG PERSONER
-  { da: "Fødselsdagskage", en: "Birthday cake", de: "Geburtstagskuchen", cat: "Højtider" },
-  { da: "Ballon", en: "Balloon", de: "Luftballon", cat: "Højtider" },
-  { da: "Flag", en: "Flag", de: "Flagge", cat: "Højtider" },
-  { da: "Bryllup", en: "Wedding", de: "Hochzeit", cat: "Højtider" },
-  { da: "Jesus", en: "Jesus", de: "Jesus", cat: "Højtider" },
-  { da: "Buddha", en: "Buddha", de: "Buddha", cat: "Højtider" },
-  { da: "Kirke", en: "Church", de: "Kirche", cat: "Højtider" }
-
-);
+window.ORDLISTE = [{"da":"Æble","en":"Apple","cat":"Frugt og grønt","de":"Apfel","art":"🍎"},
+{"da":"Pære","en":"Pear","cat":"Frugt og grønt","de":"Birne","art":"🍐"},
+{"da":"Banan","en":"Banana","cat":"Frugt og grønt","de":"Banane","art":"🍌"},
+{"da":"Appelsin","en":"Orange","cat":"Frugt og grønt","de":"Orange","art":"🍊"},
+{"da":"Citron","en":"Lemon","cat":"Frugt og grønt","de":"Zitrone","art":"🍋"},
+{"da":"Jordbær","en":"Strawberry","cat":"Frugt og grønt","de":"Erdbeere","art":"🍓"},
+{"da":"Vandmelon","en":"Watermelon","cat":"Frugt og grønt","de":"Wassermelone","art":"🍉"},
+{"da":"Gulerod","en":"Carrot","cat":"Frugt og grønt","de":"Karotte","art":"🥕"},
+{"da":"Tomat","en":"Tomato","cat":"Frugt og grønt","de":"Tomate","art":"🍅"},
+{"da":"Broccoli","en":"Broccoli","cat":"Frugt og grønt","de":"Brokkoli","art":"🥦"},
+{"da":"Vindruer","en":"Grapes","cat":"Frugt og grønt","de":"Trauben","art":"🍇"},
+{"da":"Kartoffel","en":"Potato","cat":"Frugt og grønt","de":"Kartoffel","art":"🥔"},
+{"da":"Bog","en":"Book","cat":"Skole","de":"Buch","art":"📖"},
+{"da":"Blyant","en":"Pencil","cat":"Skole","de":"Bleistift","art":"✏"},
+{"da":"Saks","en":"Scissors","cat":"Skole","de":"Schere","art":"✂"},
+{"da":"Lineal","en":"Ruler","cat":"Skole","de":"Lineal","art":"📏"},
+{"da":"Skoletaske","en":"School bag","cat":"Skole","de":"Schulranzen","art":"🎒"},
+{"da":"Notesbog","en":"Notebook","cat":"Skole","de":"Notizbuch","art":"📓"},
+{"da":"Computer","en":"Computer","cat":"Skole","de":"Computer","art":"💻"},
+{"da":"Tavle","en":"Blackboard","cat":"Skole","de":"Tafel","art":"<rect x=\"3\" y=\"14\" width=\"94\" height=\"69\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"7\" y=\"18\" width=\"86\" height=\"60\" rx=\"4\" fill=\"#196457\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M17 51l9-21 9 21m-14-7h10M45 31v20q18 0 7-11 9-9-7-9 M74 32q-18 9 0 19\"/><rect x=\"60\" y=\"73\" width=\"17\" height=\"5\" rx=\"4\" fill=\"#fff\"/>"},
+{"da":"Drikkedunk","en":"Water bottle","cat":"Skole","de":"Trinkflasche","art":"<rect x=\"37\" y=\"6\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#304464\"/><rect x=\"27\" y=\"17\" width=\"46\" height=\"74\" rx=\"13\" fill=\"#42b9dd\"/><rect x=\"25\" y=\"18\" width=\"50\" height=\"12\" rx=\"4\" fill=\"#304464\"/><rect x=\"47\" y=\"4\" width=\"22\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"27\" y=\"45\" width=\"46\" height=\"27\" rx=\"4\" fill=\"#ffbf39\"/><path fill=\"#fff\" d=\"M55 47L41 60h8l-3 10 14-14h-9Z\"/>"},
+{"da":"Lim","en":"Glue","cat":"Skole","de":"Kleber","art":"<rect x=\"25\" y=\"34\" width=\"50\" height=\"58\" rx=\"12\" fill=\"#d9eff6\"/><rect x=\"30\" y=\"26\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#eb8841\"/><path fill=\"#eb8841\" d=\"M40 28l7-24h6l7 24Z\"/><rect x=\"27\" y=\"47\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#42b9dd\"/><path fill=\"#fff\" d=\"M50 50q-20 24 0 25 20-1 0-25\"/>"},
+{"da":"Stol","en":"Chair","cat":"Hjemmet","de":"Stuhl","art":"🪑"},
+{"da":"Bord","en":"Table","cat":"Hjemmet","de":"Tisch","art":"<path fill=\"none\" stroke=\"#ab603b\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"8\" d=\"M15 42v42M85 42v42M32 29v40M68 29v40\"/><path fill=\"#d68a4d\" d=\"M4 39L20 16h60l16 23Z\"/><rect x=\"4\" y=\"38\" width=\"92\" height=\"10\" rx=\"4\" fill=\"#ab603b\"/>"},
+{"da":"Seng","en":"Bed","cat":"Hjemmet","de":"Bett","art":"🛏"},
+{"da":"Dør","en":"Door","cat":"Hjemmet","de":"Tür","art":"🚪"},
+{"da":"Vindue","en":"Window","cat":"Hjemmet","de":"Fenster","art":"🪟"},
+{"da":"Lampe","en":"Lamp","cat":"Hjemmet","de":"Lampe","art":"💡"},
+{"da":"Sofa","en":"Sofa","cat":"Hjemmet","de":"Sofa","art":"🛋"},
+{"da":"Tandbørste","en":"Toothbrush","cat":"Hjemmet","de":"Zahnbürste","art":"🪥"},
+{"da":"Plante","en":"Plant","cat":"Hjemmet","de":"Pflanze","art":"🪴"},
+{"da":"Fjernsyn","en":"Television","cat":"Hjemmet","de":"Fernseher","art":"📺"},
+{"da":"Nøgle","en":"Key","cat":"Hjemmet","de":"Schlüssel","art":"🔑"},
+{"da":"Ur","en":"Clock","cat":"Hjemmet","de":"Uhr","art":"🕒"},
+{"da":"Bil","en":"Car","cat":"Transport","de":"Auto","art":"🚗"},
+{"da":"Bus","en":"Bus","cat":"Transport","de":"Bus","art":"🚌"},
+{"da":"Cykel","en":"Bicycle","cat":"Transport","de":"Fahrrad","art":"🚲"},
+{"da":"Tog","en":"Train","cat":"Transport","de":"Zug","art":"🚆"},
+{"da":"Fly","en":"Airplane","cat":"Transport","de":"Flugzeug","art":"✈"},
+{"da":"Sejlbåd","en":"Sailboat","cat":"Transport","de":"Segelboot","art":"⛵"},
+{"da":"Traktor","en":"Tractor","cat":"Transport","de":"Traktor","art":"🚜"},
+{"da":"Lastbil","en":"Truck","cat":"Transport","de":"Lastwagen","art":"🚚"},
+{"da":"Sol","en":"Sun","cat":"Vejr","de":"Sonne","art":"☀"},
+{"da":"Regn","en":"Rain","cat":"Vejr","de":"Regen","art":"🌧"},
+{"da":"Sky","en":"Cloud","cat":"Vejr","de":"Wolke","art":"☁"},
+{"da":"Sne","en":"Snow","cat":"Vejr","de":"Schnee","art":"🌨"},
+{"da":"Regnbue","en":"Rainbow","cat":"Vejr","de":"Regenbogen","art":"🌈"},
+{"da":"Hund","en":"Dog","cat":"Dyr","de":"Hund","art":"🐕"},
+{"da":"Kat","en":"Cat","cat":"Dyr","de":"Katze","art":"🐈"},
+{"da":"Fisk","en":"Fish","cat":"Dyr","de":"Fisch","art":"🐟"},
+{"da":"Fugl","en":"Bird","cat":"Dyr","de":"Vogel","art":"🐦"},
+{"da":"Sommerfugl","en":"Butterfly","cat":"Dyr","de":"Schmetterling","art":"🦋"},
+{"da":"Kanin","en":"Rabbit","cat":"Dyr","de":"Kaninchen","art":"🐇"},
+{"da":"T-shirt","en":"T-shirt","cat":"Tøj","de":"T-Shirt","art":"👕"},
+{"da":"Bukser","en":"Trousers","cat":"Tøj","de":"Hose","art":"👖"},
+{"da":"Kjole","en":"Dress","cat":"Tøj","de":"Kleid","art":"👗"},
+{"da":"Sko","en":"Shoe","cat":"Tøj","de":"Schuh","art":"👞"},
+{"da":"Hat","en":"Hat","cat":"Tøj","de":"Hut","art":"👒"},
+{"da":"Sokker","en":"Socks","cat":"Tøj","de":"Socken","art":"🧦"},
+{"da":"Øje","en":"Eye","cat":"Kroppen","de":"Auge","art":"👁"},
+{"da":"Hånd","en":"Hand","cat":"Kroppen","de":"Hand","art":"✋"},
+{"da":"Fod","en":"Foot","cat":"Kroppen","de":"Fuß","art":"🦶"},
+{"da":"Øre","en":"Ear","cat":"Kroppen","de":"Ohr","art":"👂"},
+{"da":"Næse","en":"Nose","cat":"Kroppen","de":"Nase","art":"👃"},
+{"da":"Pizza","en":"Pizza","cat":"Mad og drikke","de":"Pizza","art":"🍕"},
+{"da":"Brød","en":"Bread","cat":"Mad og drikke","de":"Brot","art":"🍞"},
+{"da":"Æg","en":"Egg","cat":"Mad og drikke","de":"Ei","art":"🥚"},
+{"da":"Ost","en":"Cheese","cat":"Mad og drikke","de":"Käse","art":"🧀"},
+{"da":"Is","en":"Ice cream","cat":"Mad og drikke","de":"Eis","art":"🍦"},
+{"da":"Kop","en":"Cup","cat":"Mad og drikke","de":"Tasse","art":"<rect x=\"53\" y=\"29\" width=\"38\" height=\"38\" rx=\"16\" fill=\"#42b9dd\"/><rect x=\"60\" y=\"36\" width=\"24\" height=\"24\" rx=\"12\" fill=\"#fff\"/><rect x=\"13\" y=\"21\" width=\"56\" height=\"60\" rx=\"15\" fill=\"#42b9dd\"/><ellipse cx=\"41\" cy=\"23\" rx=\"28\" ry=\"6\" fill=\"#d9eff6\"/>"},
+{"da":"Ananas","en":"Pineapple","cat":"Frugt og grønt","de":"Ananas","art":"🍍"},
+{"da":"Viskelæder","en":"Eraser","cat":"Skole","de":"Radiergummi","art":"<g transform=\"rotate(34 50 50)\"><rect x=\"11\" y=\"30\" width=\"78\" height=\"40\" rx=\"7\" fill=\"#ff8697\"/><rect x=\"41\" y=\"30\" width=\"34\" height=\"40\" rx=\"0\" fill=\"#42b9dd\"/><rect x=\"38\" y=\"30\" width=\"7\" height=\"40\" rx=\"0\" fill=\"#fff\"/><rect x=\"13\" y=\"57\" width=\"74\" height=\"9\" rx=\"4\" fill=\"#30355c35\"/></g>"},
+{"da":"Køleskab","en":"Refrigerator","cat":"Hjemmet","de":"Kühlschrank","art":"<rect x=\"18\" y=\"9\" width=\"64\" height=\"84\" rx=\"8\" fill=\"#304464\"/><rect x=\"21\" y=\"12\" width=\"58\" height=\"77\" rx=\"6\" fill=\"#d9eff6\"/><rect x=\"19\" y=\"38\" width=\"61\" height=\"4\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M30 22v9m0 16v16\"/><rect x=\"53\" y=\"50\" width=\"15\" height=\"12\" rx=\"4\" fill=\"#ffbf39\"/><ellipse cx=\"60\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#fa6464\"/>"},
+{"da":"Motorcykel","en":"Motorcycle","cat":"Transport","de":"Motorrad","art":"🏍"},
+{"da":"Blæst","en":"Wind","cat":"Vejr","de":"Wind","art":"🌬"},
+{"da":"Hest","en":"Horse","cat":"Dyr","de":"Pferd","art":"🐎"},
+{"da":"Jakke","en":"Jacket","cat":"Tøj","de":"Jacke","art":"<path fill=\"#39b98b\" d=\"M36 12L17 20 3 68 19 74 28 44V89H72V44L81 74 97 68 83 20 64 12 50 32Z\"/><path fill=\"#147e77\" d=\"M28 17L36 8 50 31 64 8 72 17 51 43Z\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M50 32V88M34 56l7 8M66 56l-7 8\"/><rect x=\"27\" y=\"81\" width=\"46\" height=\"8\" rx=\"4\" fill=\"#304464\"/>"},
+{"da":"Mund","en":"Mouth","cat":"Kroppen","de":"Mund","art":"👄"},
+{"da":"Burger","en":"Burger","cat":"Mad og drikke","de":"Burger","art":"🍔"},
+{"da":"Mango","en":"Mango","cat":"Frugt og grønt","de":"Mango","art":"🥭"},
+{"da":"Kuglepen","en":"Ballpoint pen","cat":"Skole","de":"Kugelschreiber","art":"🖊"},
+{"da":"Fryser","en":"Freezer","cat":"Hjemmet","de":"Gefrierschrank","art":"<rect x=\"6\" y=\"24\" width=\"88\" height=\"60\" rx=\"4\" fill=\"#d9eff6\"/><rect x=\"5\" y=\"18\" width=\"90\" height=\"13\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"38\" y=\"27\" width=\"24\" height=\"8\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#42b9dd\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M50 39v36M34 48l32 18M34 66l32-18M44 42l6 6 6-6M44 72l6-6 6 6\"/>"},
+{"da":"Knallert","en":"Moped","cat":"Transport","de":"Moped","art":"🛵"},
+{"da":"Storm","en":"Storm","cat":"Vejr","de":"Sturm","art":"<ellipse cx=\"31\" cy=\"35\" rx=\"23\" ry=\"16\" fill=\"#304464\"/><ellipse cx=\"48\" cy=\"26\" rx=\"21\" ry=\"19\" fill=\"#304464\"/><ellipse cx=\"70\" cy=\"35\" rx=\"22\" ry=\"16\" fill=\"#304464\"/><path fill=\"#ffbf39\" d=\"M47 36L29 69H46L35 95 71 57H53L65 36Z\"/><path fill=\"none\" stroke=\"#42b9dd\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M24 59L12 78M81 57L71 78\"/>"},
+{"da":"Ko","en":"Cow","cat":"Dyr","de":"Kuh","art":"🐄"},
+{"da":"Vinterjakke","en":"Winter coat","cat":"Tøj","de":"Winterjacke","art":"<g transform=\"translate(1 4) scale(.95)\"><rect x=\"29\" y=\"3\" width=\"42\" height=\"35\" rx=\"16\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"21\" rx=\"14\" ry=\"12\" fill=\"#304464\"/><path fill=\"#fa6464\" d=\"M35 13L16 22 2 65 17 74 28 47V88H72V47L83 74 98 65 84 22 65 13Q50 36 35 13\"/><rect x=\"28\" y=\"78\" width=\"44\" height=\"10\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M30 50l10-9 10 9 10-9 10 9\"/><rect x=\"35\" y=\"58\" width=\"30\" height=\"14\" rx=\"4\" fill=\"#754098\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M46 24v13M54 24v10\"/></g><path fill=\"none\" stroke=\"#bf394c\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M30 35H70M30 45H70M30 55H70M30 65H70M30 75H70M50 30V85\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M30 20Q49-6 69 20\"/>"},
+{"da":"Tunge","en":"Tongue","cat":"Kroppen","de":"Zunge","art":"👅"},
+{"da":"Hotdog","en":"Hot dog","cat":"Mad og drikke","de":"Hotdog","art":"🌭"},
+{"da":"Kiwi","en":"Kiwi","cat":"Frugt og grønt","de":"Kiwi","art":"🥝"},
+{"da":"Farveblyant","en":"Coloured pencil","cat":"Skole","de":"Buntstift","art":"<g transform=\"rotate(43 50 50)\"><rect x=\"38\" y=\"24\" width=\"24\" height=\"69\" rx=\"4\" fill=\"#fa6464\"/><path fill=\"#f7d49e\" d=\"M38 25L50 3l12 22Z\"/><path fill=\"#fa6464\" d=\"M44 14l6-11 6 11Z\"/><rect x=\"42\" y=\"28\" width=\"5\" height=\"58\" rx=\"4\" fill=\"#ff9999\"/></g>"},
+{"da":"Ovn","en":"Oven","cat":"Hjemmet","de":"Backofen","art":"<rect x=\"18\" y=\"9\" width=\"64\" height=\"84\" rx=\"8\" fill=\"#304464\"/><rect x=\"21\" y=\"12\" width=\"58\" height=\"77\" rx=\"6\" fill=\"#d9eff6\"/><ellipse cx=\"29\" cy=\"20\" rx=\"3\" ry=\"3\" fill=\"#304464\"/><ellipse cx=\"39\" cy=\"20\" rx=\"3\" ry=\"3\" fill=\"#304464\"/><ellipse cx=\"49\" cy=\"20\" rx=\"3\" ry=\"3\" fill=\"#304464\"/><rect x=\"25\" y=\"30\" width=\"50\" height=\"50\" rx=\"4\" fill=\"#304464\"/><rect x=\"30\" y=\"41\" width=\"40\" height=\"31\" rx=\"4\" fill=\"#537089\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M32 35H68\"/><ellipse cx=\"50\" cy=\"65\" rx=\"16\" ry=\"6\" fill=\"#eb8841\"/>"},
+{"da":"Løbehjul","en":"Scooter","cat":"Transport","de":"Tretroller","art":"🛴"},
+{"da":"Torden","en":"Thunder","cat":"Vejr","de":"Donner","art":"⛈"},
+{"da":"Gris","en":"Pig","cat":"Dyr","de":"Schwein","art":"🐖"},
+{"da":"Regntøj","en":"Rainwear","cat":"Tøj","de":"Regenkleidung","art":"<g transform=\"translate(5 1) scale(.61)\"><rect x=\"31\" y=\"2\" width=\"38\" height=\"47\" rx=\"19\" fill=\"#ffbf39\"/><ellipse cx=\"50\" cy=\"23\" rx=\"14\" ry=\"15\" fill=\"#ab603b\"/><path fill=\"#ffbf39\" d=\"M33 25L14 32 2 72 17 77 27 52 21 93H79L73 52 83 77 98 72 86 32 67 25 50 38Z\"/><path fill=\"none\" stroke=\"#eb8841\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 38V92M30 64H42M58 64H70\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M7 58l12 4M93 58l-12 4\"/><ellipse cx=\"55\" cy=\"47\" rx=\"2\" ry=\"2\" fill=\"#304464\"/><ellipse cx=\"55\" cy=\"59\" rx=\"2\" ry=\"2\" fill=\"#304464\"/><ellipse cx=\"55\" cy=\"71\" rx=\"2\" ry=\"2\" fill=\"#304464\"/></g><g transform=\"translate(31 42) scale(.58)\"><path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"15\" d=\"M38 25L30 84H17M62 25L70 84H83\"/><rect x=\"28\" y=\"6\" width=\"44\" height=\"31\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"28\" y=\"7\" width=\"44\" height=\"6\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"translate(0 0)\"><path fill=\"#42b9dd\" d=\"M70 10q-8 12 0 12 8 0 0-12\"/></g><g transform=\"translate(10 0)\"><path fill=\"#42b9dd\" d=\"M70 10q-8 12 0 12 8 0 0-12\"/></g><g transform=\"translate(20 0)\"><path fill=\"#42b9dd\" d=\"M70 10q-8 12 0 12 8 0 0-12\"/></g>"},
+{"da":"Tand","en":"Tooth","cat":"Kroppen","de":"Zahn","art":"🦷"},
+{"da":"Sandwich","en":"Sandwich","cat":"Mad og drikke","de":"Sandwich","art":"🥪"},
+{"da":"Fersken","en":"Peach","cat":"Frugt og grønt","de":"Pfirsich","art":"🍑"},
+{"da":"Tuscher","en":"Markers","cat":"Skole","de":"Filzstifte","art":"<g transform=\"rotate(-30 50 50)\"><rect x=\"43\" y=\"15\" width=\"14\" height=\"73\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"42\" y=\"12\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#304464\"/><rect x=\"45\" y=\"12\" width=\"4\" height=\"20\" rx=\"4\" fill=\"#ffffff77\"/></g><g transform=\"rotate(-10 50 50)\"><rect x=\"43\" y=\"15\" width=\"14\" height=\"73\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"42\" y=\"12\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#304464\"/><rect x=\"45\" y=\"12\" width=\"4\" height=\"20\" rx=\"4\" fill=\"#ffffff77\"/></g><g transform=\"rotate(10 50 50)\"><rect x=\"43\" y=\"15\" width=\"14\" height=\"73\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"42\" y=\"12\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#304464\"/><rect x=\"45\" y=\"12\" width=\"4\" height=\"20\" rx=\"4\" fill=\"#ffffff77\"/></g><g transform=\"rotate(30 50 50)\"><rect x=\"43\" y=\"15\" width=\"14\" height=\"73\" rx=\"4\" fill=\"#39b98b\"/><rect x=\"42\" y=\"12\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#304464\"/><rect x=\"45\" y=\"12\" width=\"4\" height=\"20\" rx=\"4\" fill=\"#ffffff77\"/></g>"},
+{"da":"Komfur","en":"Stove","cat":"Hjemmet","de":"Herd","art":"<rect x=\"7\" y=\"10\" width=\"86\" height=\"80\" rx=\"9\" fill=\"#304464\"/><ellipse cx=\"30\" cy=\"31\" rx=\"15\" ry=\"15\" fill=\"#597287\"/><ellipse cx=\"30\" cy=\"31\" rx=\"10\" ry=\"10\" fill=\"#304464\"/><ellipse cx=\"70\" cy=\"31\" rx=\"15\" ry=\"15\" fill=\"#fa6464\"/><ellipse cx=\"70\" cy=\"31\" rx=\"10\" ry=\"10\" fill=\"#304464\"/><ellipse cx=\"30\" cy=\"65\" rx=\"15\" ry=\"15\" fill=\"#597287\"/><ellipse cx=\"30\" cy=\"65\" rx=\"10\" ry=\"10\" fill=\"#304464\"/><ellipse cx=\"70\" cy=\"65\" rx=\"15\" ry=\"15\" fill=\"#597287\"/><ellipse cx=\"70\" cy=\"65\" rx=\"10\" ry=\"10\" fill=\"#304464\"/>"},
+{"da":"Skateboard","en":"Skateboard","cat":"Transport","de":"Skateboard","art":"🛹"},
+{"da":"Lyn","en":"Lightning","cat":"Vejr","de":"Blitz","art":"⚡"},
+{"da":"Får","en":"Sheep","cat":"Dyr","de":"Schaf","art":"🐑"},
+{"da":"Hue","en":"Beanie","cat":"Tøj","de":"Mütze","art":"<ellipse cx=\"50\" cy=\"16\" rx=\"12\" ry=\"12\" fill=\"#ffbf39\"/><path fill=\"#42b9dd\" d=\"M15 70Q17 18 50 19Q83 18 85 70Z\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M24 55l9-8 9 8 9-8 9 8 9-8 9 8\"/><rect x=\"10\" y=\"65\" width=\"80\" height=\"20\" rx=\"7\" fill=\"#304464\"/>"},
+{"da":"Læber","en":"Lips","cat":"Kroppen","de":"Lippen","art":"💋"},
+{"da":"Ris","en":"Rice","cat":"Mad og drikke","de":"Reis","art":"🍚"},
+{"da":"Kirsebær","en":"Cherry","cat":"Frugt og grønt","de":"Kirsche","art":"🍒"},
+{"da":"Papir","en":"Paper","cat":"Skole","de":"Papier","art":"📄"},
+{"da":"Vask","en":"Sink","cat":"Hjemmet","de":"Spülbecken","art":"<g transform=\"translate(18 1) scale(.57)\"><path fill=\"none\" stroke=\"#91b4ca\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"13\" d=\"M24 81V42Q24 32 35 32H68Q80 32 80 50\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M35 32V16M20 16H50M12 82H36\"/><path fill=\"#42b9dd\" d=\"M80 56q-17 22 0 23 17-1 0-23\"/></g><path fill=\"#d9eff6\" d=\"M5 43H95Q94 77 63 77H37Q6 77 5 43\"/><rect x=\"4\" y=\"41\" width=\"92\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"41\" y=\"74\" width=\"18\" height=\"19\" rx=\"4\" fill=\"#d9eff6\"/>"},
+{"da":"Taxa","en":"Taxi","cat":"Transport","de":"Taxi","art":"🚕"},
+{"da":"Tåge","en":"Fog","cat":"Vejr","de":"Nebel","art":"🌫"},
+{"da":"Ged","en":"Goat","cat":"Dyr","de":"Ziege","art":"🐐"},
+{"da":"Kasket","en":"Cap","cat":"Tøj","de":"Kappe","art":"🧢"},
+{"da":"Hår","en":"Hair","cat":"Kroppen","de":"Haare","art":"<ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/><ellipse cx=\"51\" cy=\"19\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"51\" cy=\"19\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"51\" cy=\"19\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Pasta","en":"Pasta","cat":"Mad og drikke","de":"Nudeln","art":"<g transform=\"translate(-6 0)\"><path fill=\"#ffbf39\" d=\"M14 13l13 8 12-8-3 12 3 12-12-8-13 8 3-12Z\"/><ellipse cx=\"27\" cy=\"25\" rx=\"3\" ry=\"5\" fill=\"#eb8841\"/></g><g transform=\"translate(20 7)\"><path fill=\"#ffbf39\" d=\"M14 13l13 8 12-8-3 12 3 12-12-8-13 8 3-12Z\"/><ellipse cx=\"27\" cy=\"25\" rx=\"3\" ry=\"5\" fill=\"#eb8841\"/></g><g transform=\"translate(46 0)\"><path fill=\"#ffbf39\" d=\"M14 13l13 8 12-8-3 12 3 12-12-8-13 8 3-12Z\"/><ellipse cx=\"27\" cy=\"25\" rx=\"3\" ry=\"5\" fill=\"#eb8841\"/></g><g transform=\"translate(-6 43)\"><path fill=\"#ffbf39\" d=\"M14 13l13 8 12-8-3 12 3 12-12-8-13 8 3-12Z\"/><ellipse cx=\"27\" cy=\"25\" rx=\"3\" ry=\"5\" fill=\"#eb8841\"/></g><g transform=\"translate(20 36)\"><path fill=\"#ffbf39\" d=\"M14 13l13 8 12-8-3 12 3 12-12-8-13 8 3-12Z\"/><ellipse cx=\"27\" cy=\"25\" rx=\"3\" ry=\"5\" fill=\"#eb8841\"/></g><g transform=\"translate(46 43)\"><path fill=\"#ffbf39\" d=\"M14 13l13 8 12-8-3 12 3 12-12-8-13 8 3-12Z\"/><ellipse cx=\"27\" cy=\"25\" rx=\"3\" ry=\"5\" fill=\"#eb8841\"/></g>"},
+{"da":"Blåbær","en":"Blueberry","cat":"Frugt og grønt","de":"Blaubeere","art":"🫐"},
+{"da":"Hæfte","en":"Exercise book","cat":"Skole","de":"Heft","art":"📒"},
+{"da":"Vandhane","en":"Tap","cat":"Hjemmet","de":"Wasserhahn","art":"<path fill=\"none\" stroke=\"#91b4ca\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"13\" d=\"M24 81V42Q24 32 35 32H68Q80 32 80 50\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M35 32V16M20 16H50M12 82H36\"/><path fill=\"#42b9dd\" d=\"M80 56q-17 22 0 23 17-1 0-23\"/>"},
+{"da":"Ambulance","en":"Ambulance","cat":"Transport","de":"Krankenwagen","art":"🚑"},
+{"da":"Hagl","en":"Hail","cat":"Vejr","de":"Hagel","art":"<ellipse cx=\"31\" cy=\"35\" rx=\"23\" ry=\"16\" fill=\"#304464\"/><ellipse cx=\"48\" cy=\"26\" rx=\"21\" ry=\"19\" fill=\"#304464\"/><ellipse cx=\"70\" cy=\"35\" rx=\"22\" ry=\"16\" fill=\"#304464\"/><ellipse cx=\"16\" cy=\"60\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"15\" cy=\"58\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"32\" cy=\"65\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"31\" cy=\"63\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"48\" cy=\"60\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"47\" cy=\"58\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"64\" cy=\"65\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"63\" cy=\"63\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"80\" cy=\"60\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"79\" cy=\"58\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"16\" cy=\"85\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"15\" cy=\"83\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"32\" cy=\"80\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"31\" cy=\"78\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"48\" cy=\"85\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"47\" cy=\"83\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/><ellipse cx=\"64\" cy=\"80\" rx=\"6\" ry=\"6\" fill=\"#42b9dd\"/><ellipse cx=\"63\" cy=\"78\" rx=\"3\" ry=\"3\" fill=\"#d9eff6\"/>"},
+{"da":"Høne","en":"Hen","cat":"Dyr","de":"Henne","art":"🐔"},
+{"da":"Handsker","en":"Gloves","cat":"Tøj","de":"Handschuhe","art":"🧤"},
+{"da":"Hoved","en":"Head","cat":"Kroppen","de":"Kopf","art":"<g transform=\"translate(17 2) scale(.66)\"><ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/></g><path fill=\"#42b9dd\" d=\"M15 96Q18 64 50 64T85 96Z\"/><path fill=\"none\" stroke=\"#fa6464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M82 34A32 32 0 1 1 18 34A32 32 0 1 1 82 34\"/>"},
+{"da":"Spaghetti","en":"Spaghetti","cat":"Mad og drikke","de":"Spaghetti","art":"🍝"},
+{"da":"Hindbær","en":"Raspberry","cat":"Frugt og grønt","de":"Himbeere","art":"<ellipse cx=\"25\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"24\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"21\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"42\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"41\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"38\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"59\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"58\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"55\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"76\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"75\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"72\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"33\" cy=\"49\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"32\" cy=\"47\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"29\" cy=\"44\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"50\" cy=\"49\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"49\" cy=\"47\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"46\" cy=\"44\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"67\" cy=\"49\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"66\" cy=\"47\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"63\" cy=\"44\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"41\" cy=\"64\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"40\" cy=\"62\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"37\" cy=\"59\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"58\" cy=\"64\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"57\" cy=\"62\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"54\" cy=\"59\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"49\" cy=\"79\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"48\" cy=\"77\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"45\" cy=\"74\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><path fill=\"#39b98b\" d=\"M50 22Q22 1 11 22L39 26 29 38 51 28 70 39 61 24 89 19Q70 5 50 22\"/>"},
+{"da":"Mappe","en":"Folder","cat":"Skole","de":"Mappe","art":"📁"},
+{"da":"Toilet","en":"Toilet","cat":"Hjemmet","de":"Toilette","art":"🚽"},
+{"da":"Brandbil","en":"Fire engine","cat":"Transport","de":"Feuerwehrauto","art":"🚒"},
+{"da":"Slud","en":"Sleet","cat":"Vejr","de":"Schneeregen","art":"🌧❄"},
+{"da":"Hane","en":"Rooster","cat":"Dyr","de":"Hahn","art":"🐓"},
+{"da":"Halstørklæde","en":"Scarf","cat":"Tøj","de":"Schal","art":"🧣"},
+{"da":"Ansigt","en":"Face","cat":"Kroppen","de":"Gesicht","art":"🙂"},
+{"da":"Suppe","en":"Soup","cat":"Mad og drikke","de":"Suppe","art":"🍲"},
+{"da":"Melon","en":"Melon","cat":"Frugt og grønt","de":"Melone","art":"🍈"},
+{"da":"Skolebord","en":"School desk","cat":"Skole","de":"Schultisch","art":"<path fill=\"none\" stroke=\"#ab603b\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"8\" d=\"M15 42v42M85 42v42M32 29v40M68 29v40\"/><path fill=\"#d68a4d\" d=\"M4 39L20 16h60l16 23Z\"/><rect x=\"4\" y=\"38\" width=\"92\" height=\"10\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"21\" y=\"47\" width=\"58\" height=\"12\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"42\" y=\"50\" width=\"16\" height=\"5\" rx=\"4\" fill=\"#633c35\"/><path fill=\"#42b9dd\" d=\"M25 34l9-13h26l-6 13Z\"/><path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M66 23l7 9\"/>"},
+{"da":"Badekar","en":"Bathtub","cat":"Hjemmet","de":"Badewanne","art":"🛁"},
+{"da":"Politibil","en":"Police car","cat":"Transport","de":"Polizeiauto","art":"🚓"},
+{"da":"Frost","en":"Frost","cat":"Vejr","de":"Frost","art":"<rect x=\"9\" y=\"8\" width=\"82\" height=\"84\" rx=\"4\" fill=\"#304464\"/><rect x=\"15\" y=\"14\" width=\"70\" height=\"72\" rx=\"4\" fill=\"#b1e6fd\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M16 28L24 45 30 25 37 31 44 14M70 86L78 66 84 81\"/><path fill=\"none\" stroke=\"#42b9dd\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M50 39v36M34 48l32 18M34 66l32-18M44 42l6 6 6-6M44 72l6-6 6 6\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 14V88M15 50H85\"/>"},
+{"da":"And","en":"Duck","cat":"Dyr","de":"Ente","art":"🦆"},
+{"da":"Støvler","en":"Boots","cat":"Tøj","de":"Stiefel","art":"👢"},
+{"da":"Arm","en":"Arm","cat":"Kroppen","de":"Arm","art":"💪"},
+{"da":"Salat","en":"Salad","cat":"Mad og drikke","de":"Salat","art":"🥗"},
+{"da":"Kokosnød","en":"Coconut","cat":"Frugt og grønt","de":"Kokosnuss","art":"🥥"},
+{"da":"Skolestol","en":"Classroom chair","cat":"Skole","de":"Schulstuhl","art":"🪑📚"},
+{"da":"Bruser","en":"Shower","cat":"Hjemmet","de":"Dusche","art":"🚿"},
+{"da":"Skolebus","en":"School bus","cat":"Transport","de":"Schulbus","art":"<rect x=\"4\" y=\"21\" width=\"77\" height=\"51\" rx=\"8\" fill=\"#ffbf39\"/><rect x=\"69\" y=\"45\" width=\"27\" height=\"27\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"9\" y=\"28\" width=\"14\" height=\"17\" rx=\"2\" fill=\"#304464\"/><rect x=\"26\" y=\"28\" width=\"14\" height=\"17\" rx=\"2\" fill=\"#304464\"/><rect x=\"43\" y=\"28\" width=\"14\" height=\"17\" rx=\"2\" fill=\"#304464\"/><rect x=\"60\" y=\"28\" width=\"14\" height=\"17\" rx=\"2\" fill=\"#304464\"/><rect x=\"4\" y=\"55\" width=\"77\" height=\"5\" rx=\"4\" fill=\"#304464\"/><ellipse cx=\"23\" cy=\"75\" rx=\"11\" ry=\"11\" fill=\"#304464\"/><ellipse cx=\"76\" cy=\"75\" rx=\"11\" ry=\"11\" fill=\"#304464\"/><ellipse cx=\"23\" cy=\"75\" rx=\"5\" ry=\"5\" fill=\"#d9eff6\"/><ellipse cx=\"76\" cy=\"75\" rx=\"5\" ry=\"5\" fill=\"#d9eff6\"/>"},
+{"da":"Is","en":"Ice","cat":"Vejr","de":"Eis","art":"🧊"},
+{"da":"Gås","en":"Goose","cat":"Dyr","de":"Gans","art":"🪿"},
+{"da":"Sandaler","en":"Sandals","cat":"Tøj","de":"Sandalen","art":"👡"},
+{"da":"Ben","en":"Leg","cat":"Kroppen","de":"Bein","art":"🦵"},
+{"da":"Smør","en":"Butter","cat":"Mad og drikke","de":"Butter","art":"🧈"},
+{"da":"Lime","en":"Lime","cat":"Frugt og grønt","de":"Limette","art":"<ellipse cx=\"50\" cy=\"50\" rx=\"42\" ry=\"42\" fill=\"#39b98b\"/><ellipse cx=\"50\" cy=\"50\" rx=\"37\" ry=\"37\" fill=\"#eaffe0\"/><g transform=\"rotate(0 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(45 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(90 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(135 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(180 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(225 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(270 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g><g transform=\"rotate(315 50 50)\"><path fill=\"#a8d449\" d=\"M52 45L52 17Q65 17 72 25Z\"/></g>"},
+{"da":"Lærer","en":"Teacher","cat":"Skole","de":"Lehrkraft","art":"🧑‍🏫"},
+{"da":"Spejl","en":"Mirror","cat":"Hjemmet","de":"Spiegel","art":"🪞"},
+{"da":"Campingvogn","en":"Caravan","cat":"Transport","de":"Wohnwagen","art":"<rect x=\"5\" y=\"19\" width=\"78\" height=\"58\" rx=\"15\" fill=\"#d9eff6\"/><rect x=\"4\" y=\"49\" width=\"78\" height=\"8\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"14\" y=\"29\" width=\"30\" height=\"17\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"50\" y=\"26\" width=\"21\" height=\"50\" rx=\"4\" fill=\"#304464\"/><rect x=\"54\" y=\"30\" width=\"13\" height=\"16\" rx=\"4\" fill=\"#42b9dd\"/><ellipse cx=\"26\" cy=\"77\" rx=\"11\" ry=\"11\" fill=\"#304464\"/><ellipse cx=\"26\" cy=\"77\" rx=\"5\" ry=\"5\" fill=\"#d9eff6\"/><rect x=\"79\" y=\"70\" width=\"19\" height=\"6\" rx=\"4\" fill=\"#304464\"/>"},
+{"da":"Snefnug","en":"Snowflake","cat":"Vejr","de":"Schneeflocke","art":"❄"},
+{"da":"Mus","en":"Mouse","cat":"Dyr","de":"Maus","art":"🐁"},
+{"da":"Shorts","en":"Shorts","cat":"Tøj","de":"Shorts","art":"🩳"},
+{"da":"Finger","en":"Finger","cat":"Kroppen","de":"Finger","art":"☝"},
+{"da":"Mælk","en":"Milk","cat":"Mad og drikke","de":"Milch","art":"🥛"},
+{"da":"Avocado","en":"Avocado","cat":"Frugt og grønt","de":"Avocado","art":"🥑"},
+{"da":"Elev","en":"Pupil","cat":"Skole","de":"Schulkind","art":"🧑‍🎓"},
+{"da":"Håndklæde","en":"Towel","cat":"Hjemmet","de":"Handtuch","art":"<rect x=\"6\" y=\"15\" width=\"88\" height=\"7\" rx=\"4\" fill=\"#304464\"/><rect x=\"23\" y=\"13\" width=\"54\" height=\"76\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"23\" y=\"69\" width=\"54\" height=\"5\" rx=\"4\" fill=\"#fff\"/><rect x=\"23\" y=\"78\" width=\"54\" height=\"3\" rx=\"4\" fill=\"#fff\"/><rect x=\"24\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"29\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"34\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"39\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"44\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"49\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"54\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"59\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"64\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"69\" y=\"86\" width=\"3\" height=\"8\" rx=\"4\" fill=\"#42b9dd\"/>"},
+{"da":"Autocamper","en":"Camper van","cat":"Transport","de":"Wohnmobil","art":"<rect x=\"3\" y=\"15\" width=\"80\" height=\"58\" rx=\"10\" fill=\"#d9eff6\"/><rect x=\"71\" y=\"35\" width=\"23\" height=\"38\" rx=\"4\" fill=\"#d9eff6\"/><rect x=\"64\" y=\"32\" width=\"25\" height=\"19\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"9\" y=\"24\" width=\"26\" height=\"18\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"3\" y=\"53\" width=\"60\" height=\"7\" rx=\"4\" fill=\"#39b98b\"/><rect x=\"39\" y=\"23\" width=\"20\" height=\"46\" rx=\"4\" fill=\"#304464\"/><rect x=\"43\" y=\"27\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#42b9dd\"/><ellipse cx=\"23\" cy=\"75\" rx=\"11\" ry=\"11\" fill=\"#304464\"/><ellipse cx=\"76\" cy=\"75\" rx=\"11\" ry=\"11\" fill=\"#304464\"/><ellipse cx=\"23\" cy=\"75\" rx=\"5\" ry=\"5\" fill=\"#d9eff6\"/><ellipse cx=\"76\" cy=\"75\" rx=\"5\" ry=\"5\" fill=\"#d9eff6\"/>"},
+{"da":"Snemand","en":"Snowman","cat":"Vejr","de":"Schneemann","art":"⛄"},
+{"da":"Rotte","en":"Rat","cat":"Dyr","de":"Ratte","art":"🐀"},
+{"da":"Nederdel","en":"Skirt","cat":"Tøj","de":"Rock","art":"<path fill=\"#995cc2\" d=\"M29 17H71L93 78Q50 94 7 78Z\"/><rect x=\"27\" y=\"14\" width=\"46\" height=\"12\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#c999fa\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M37 35L27 76M50 35V80M63 35L73 76\"/>"},
+{"da":"Tommelfinger","en":"Thumb","cat":"Kroppen","de":"Daumen","art":"👍"},
+{"da":"Yoghurt","en":"Yoghurt","cat":"Mad og drikke","de":"Joghurt","art":"<path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M60 42L78 11\"/><path fill=\"#f68ba8\" d=\"M17 32H83L72 91H28Z\"/><ellipse cx=\"50\" cy=\"33\" rx=\"34\" ry=\"9\" fill=\"#eed5ec\"/><ellipse cx=\"50\" cy=\"33\" rx=\"29\" ry=\"6\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"62\" rx=\"15\" ry=\"15\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"63\" rx=\"9\" ry=\"10\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"54\" rx=\"6\" ry=\"3\" fill=\"#39b98b\"/>"},
+{"da":"Agurk","en":"Cucumber","cat":"Frugt og grønt","de":"Gurke","art":"🥒"},
+{"da":"Rygsæk","en":"Backpack","cat":"Skole","de":"Rucksack","art":"🎒"},
+{"da":"Sæbe","en":"Soap","cat":"Hjemmet","de":"Seife","art":"🧼"},
+{"da":"Helikopter","en":"Helicopter","cat":"Transport","de":"Hubschrauber","art":"🚁"},
+{"da":"Skyer","en":"Clouds","cat":"Vejr","de":"Wolken","art":"☁☁"},
+{"da":"Egern","en":"Squirrel","cat":"Dyr","de":"Eichhörnchen","art":"🐿"},
+{"da":"Sweater","en":"Jumper","cat":"Tøj","de":"Pullover","art":"<path fill=\"#42b9dd\" d=\"M35 13L16 22 2 65 17 74 28 47V88H72V47L83 74 98 65 84 22 65 13Q50 36 35 13\"/><rect x=\"28\" y=\"78\" width=\"44\" height=\"10\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M30 50l10-9 10 9 10-9 10 9\"/>"},
+{"da":"Knæ","en":"Knee","cat":"Kroppen","de":"Knie","art":"<path fill=\"none\" stroke=\"#ffbf8f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"17\" d=\"M21 21H69V83H86\"/><path fill=\"none\" stroke=\"#42b9dd\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"23\" d=\"M19 21H48\"/><ellipse cx=\"69\" cy=\"21\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"69\" cy=\"21\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"69\" cy=\"21\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Honning","en":"Honey","cat":"Mad og drikke","de":"Honig","art":"🍯"},
+{"da":"Løg","en":"Onion","cat":"Frugt og grønt","de":"Zwiebel","art":"🧅"},
+{"da":"Madkasse","en":"Lunchbox","cat":"Skole","de":"Brotdose","art":"🍱"},
+{"da":"Vaskemaskine","en":"Washing machine","cat":"Hjemmet","de":"Waschmaschine","art":"<rect x=\"18\" y=\"9\" width=\"64\" height=\"84\" rx=\"8\" fill=\"#304464\"/><rect x=\"21\" y=\"12\" width=\"58\" height=\"77\" rx=\"6\" fill=\"#d9eff6\"/><ellipse cx=\"29\" cy=\"20\" rx=\"3\" ry=\"3\" fill=\"#304464\"/><ellipse cx=\"39\" cy=\"20\" rx=\"3\" ry=\"3\" fill=\"#304464\"/><ellipse cx=\"49\" cy=\"20\" rx=\"3\" ry=\"3\" fill=\"#304464\"/><ellipse cx=\"50\" cy=\"56\" rx=\"25\" ry=\"25\" fill=\"#304464\"/><ellipse cx=\"50\" cy=\"56\" rx=\"19\" ry=\"19\" fill=\"#42b9dd\"/><path fill=\"#d9eff6\" d=\"M33 54Q40 45 52 54T67 54A17 17 0 0 1 33 54\"/>"},
+{"da":"Raket","en":"Rocket","cat":"Transport","de":"Rakete","art":"🚀"},
+{"da":"Solopgang","en":"Sunrise","cat":"Vejr","de":"Sonnenaufgang","art":"🌅"},
+{"da":"Ræv","en":"Fox","cat":"Dyr","de":"Fuchs","art":"<path fill=\"#e76425\" d=\"M12 46Q3 25 6 6Q24 6 37 21Q50 17 63 21Q76 6 94 6Q97 25 88 46L98 59 83 61 91 69Q65 78 50 95Q37 79 9 69L17 61 2 59Z\"/><path fill=\"#753d3e\" d=\"M12 13Q26 17 30 26L16 39ZM88 13Q74 17 70 26L84 39Z\"/><path fill=\"#ff932f\" d=\"M12 51Q24 20 50 20T88 51Q75 80 50 90Q25 80 12 51\"/><path fill=\"#fff6de\" d=\"M8 54Q31 54 50 77Q69 54 92 54L81 63 87 68Q60 76 50 94Q40 76 13 68L19 63Z\"/><ellipse cx=\"32\" cy=\"48\" rx=\"6\" ry=\"8\" fill=\"#304464\"/><ellipse cx=\"30\" cy=\"45\" rx=\"2\" ry=\"2\" fill=\"#fff\"/><ellipse cx=\"25\" cy=\"58\" rx=\"5\" ry=\"2\" fill=\"#ee6d45\"/><ellipse cx=\"68\" cy=\"48\" rx=\"6\" ry=\"8\" fill=\"#304464\"/><ellipse cx=\"66\" cy=\"45\" rx=\"2\" ry=\"2\" fill=\"#fff\"/><ellipse cx=\"75\" cy=\"58\" rx=\"5\" ry=\"2\" fill=\"#ee6d45\"/><ellipse cx=\"50\" cy=\"75\" rx=\"8\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" d=\"M50 77v4q-3 5-7 0M50 81q3 5 7 0\"/><ellipse cx=\"48\" cy=\"73\" rx=\"3\" ry=\"1\" fill=\"#fff\"/>"},
+{"da":"Hættetrøje","en":"Hoodie","cat":"Tøj","de":"Kapuzenpullover","art":"<rect x=\"29\" y=\"3\" width=\"42\" height=\"35\" rx=\"16\" fill=\"#995cc2\"/><ellipse cx=\"50\" cy=\"21\" rx=\"14\" ry=\"12\" fill=\"#304464\"/><path fill=\"#995cc2\" d=\"M35 13L16 22 2 65 17 74 28 47V88H72V47L83 74 98 65 84 22 65 13Q50 36 35 13\"/><rect x=\"28\" y=\"78\" width=\"44\" height=\"10\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M30 50l10-9 10 9 10-9 10 9\"/><rect x=\"35\" y=\"58\" width=\"30\" height=\"14\" rx=\"4\" fill=\"#754098\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M46 24v13M54 24v10\"/>"},
+{"da":"Albue","en":"Elbow","cat":"Kroppen","de":"Ellenbogen","art":"<rect x=\"42\" y=\"19\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#ffbf8f\"/><ellipse cx=\"50\" cy=\"17\" rx=\"14\" ry=\"15\" fill=\"#633c35\"/><path fill=\"none\" stroke=\"#ffbf8f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"11\" d=\"M31 43L19 68 23 85M69 43L81 68 77 85\"/><rect x=\"26\" y=\"35\" width=\"48\" height=\"53\" rx=\"11\" fill=\"#42b9dd\"/><rect x=\"29\" y=\"82\" width=\"42\" height=\"15\" rx=\"4\" fill=\"#304464\"/><g transform=\"translate(35 2) scale(.3)\"><ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/></g><ellipse cx=\"81\" cy=\"68\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"81\" cy=\"68\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"81\" cy=\"68\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Marmelade","en":"Jam","cat":"Mad og drikke","de":"Marmelade","art":"<rect x=\"21\" y=\"22\" width=\"58\" height=\"70\" rx=\"13\" fill=\"#a32a48\"/><rect x=\"20\" y=\"13\" width=\"60\" height=\"15\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"21\" y=\"40\" width=\"58\" height=\"36\" rx=\"4\" fill=\"#fff0cf\"/><g transform=\"translate(31 39) scale(.38)\"><ellipse cx=\"25\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"24\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"21\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"42\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"41\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"38\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"59\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"58\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"55\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"76\" cy=\"34\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"75\" cy=\"32\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"72\" cy=\"29\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"33\" cy=\"49\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"32\" cy=\"47\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"29\" cy=\"44\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"50\" cy=\"49\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"49\" cy=\"47\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"46\" cy=\"44\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"67\" cy=\"49\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"66\" cy=\"47\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"63\" cy=\"44\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"41\" cy=\"64\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"40\" cy=\"62\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"37\" cy=\"59\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"58\" cy=\"64\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"57\" cy=\"62\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"54\" cy=\"59\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><ellipse cx=\"49\" cy=\"79\" rx=\"11\" ry=\"11\" fill=\"#bc2456\"/><ellipse cx=\"48\" cy=\"77\" rx=\"9\" ry=\"9\" fill=\"#ef4268\"/><ellipse cx=\"45\" cy=\"74\" rx=\"3\" ry=\"3\" fill=\"#ff99ad\"/><path fill=\"#39b98b\" d=\"M50 22Q22 1 11 22L39 26 29 38 51 28 70 39 61 24 89 19Q70 5 50 22\"/></g>"},
+{"da":"Hvidløg","en":"Garlic","cat":"Frugt og grønt","de":"Knoblauch","art":"🧄"},
+{"da":"Vandflaske","en":"Water bottle","cat":"Skole","de":"Wasserflasche","art":"<rect x=\"39\" y=\"7\" width=\"22\" height=\"20\" rx=\"4\" fill=\"#d9eff6\"/><rect x=\"37\" y=\"5\" width=\"26\" height=\"11\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"26\" y=\"22\" width=\"48\" height=\"72\" rx=\"15\" fill=\"#d9eff6\"/><rect x=\"29\" y=\"34\" width=\"42\" height=\"56\" rx=\"10\" fill=\"#42b9dd\"/><rect x=\"26\" y=\"43\" width=\"48\" height=\"28\" rx=\"4\" fill=\"#304464\"/><path fill=\"#fff\" d=\"M50 46q-17 20 0 21 17-1 0-21\"/>"},
+{"da":"Støvsuger","en":"Vacuum cleaner","cat":"Hjemmet","de":"Staubsauger","art":"<path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M26 68C-9 12 45 4 54 22L79 80M66 83H92\"/><rect x=\"10\" y=\"50\" width=\"47\" height=\"33\" rx=\"15\" fill=\"#fa6464\"/><ellipse cx=\"24\" cy=\"78\" rx=\"11\" ry=\"11\" fill=\"#304464\"/><ellipse cx=\"24\" cy=\"78\" rx=\"5\" ry=\"5\" fill=\"#d9eff6\"/><path fill=\"none\" stroke=\"#42b9dd\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"7\" d=\"M59 34l14 32\"/>"},
+{"da":"Luftballon","en":"Hot-air balloon","cat":"Transport","de":"Heißluftballon","art":"<path fill=\"none\" stroke=\"#ab603b\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M37 65L43 83H57L63 65\"/><rect x=\"40\" y=\"78\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#ab603b\"/><path fill=\"#fa6464\" d=\"M37 70C-32-14 132-14 63 70Z\"/><path fill=\"#ffbf39\" d=\"M45 70C7-15 93-15 55 70Z\"/><ellipse cx=\"50\" cy=\"34\" rx=\"6\" ry=\"27\" fill=\"#fa6464\"/>"},
+{"da":"Solnedgang","en":"Sunset","cat":"Vejr","de":"Sonnenuntergang","art":"🌇"},
+{"da":"Ulv","en":"Wolf","cat":"Dyr","de":"Wolf","art":"🐺"},
+{"da":"Strømpebukser","en":"Tights","cat":"Tøj","de":"Strumpfhose","art":"<path fill=\"none\" stroke=\"#995cc2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"15\" d=\"M38 25L30 84H17M62 25L70 84H83\"/><rect x=\"28\" y=\"6\" width=\"44\" height=\"31\" rx=\"4\" fill=\"#995cc2\"/><rect x=\"28\" y=\"7\" width=\"44\" height=\"6\" rx=\"4\" fill=\"#304464\"/>"},
+{"da":"Mave","en":"Belly","cat":"Kroppen","de":"Bauch","art":"<rect x=\"42\" y=\"19\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#ffbf8f\"/><ellipse cx=\"50\" cy=\"17\" rx=\"14\" ry=\"15\" fill=\"#633c35\"/><path fill=\"none\" stroke=\"#ffbf8f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"11\" d=\"M31 43L19 68 23 85M69 43L81 68 77 85\"/><rect x=\"26\" y=\"35\" width=\"48\" height=\"53\" rx=\"11\" fill=\"#42b9dd\"/><rect x=\"29\" y=\"82\" width=\"42\" height=\"15\" rx=\"4\" fill=\"#304464\"/><g transform=\"translate(35 2) scale(.3)\"><ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/></g><ellipse cx=\"50\" cy=\"70\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"70\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"70\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Kage","en":"Cake","cat":"Mad og drikke","de":"Kuchen","art":"🍰"},
+{"da":"Peberfrugt","en":"Bell pepper","cat":"Frugt og grønt","de":"Paprika","art":"🫑"},
+{"da":"Globussen","en":"Globe","cat":"Skole","de":"Globus","art":"🌍"},
+{"da":"Kost","en":"Broom","cat":"Hjemmet","de":"Besen","art":"🧹"},
+{"da":"Skib","en":"Ship","cat":"Transport","de":"Schiff","art":"🚢"},
+{"da":"Vandpyt","en":"Puddle","cat":"Vejr","de":"Pfütze","art":"<ellipse cx=\"42\" cy=\"54\" rx=\"39\" ry=\"14\" fill=\"#42b9dd\"/><ellipse cx=\"67\" cy=\"63\" rx=\"30\" ry=\"12\" fill=\"#42b9dd\"/><ellipse cx=\"74\" cy=\"34\" rx=\"11\" ry=\"4\" fill=\"#42b9dd\"/><path fill=\"none\" stroke=\"#d9eff6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M19 54l15-5M55 63l12-3\"/>"},
+{"da":"Bjørn","en":"Bear","cat":"Dyr","de":"Bär","art":"🐻"},
+{"da":"Underbukser","en":"Underpants","cat":"Tøj","de":"Unterhose","art":"🩲"},
+{"da":"Ryg","en":"Back","cat":"Kroppen","de":"Rücken","art":"<rect x=\"42\" y=\"19\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#ffbf8f\"/><ellipse cx=\"50\" cy=\"17\" rx=\"14\" ry=\"15\" fill=\"#633c35\"/><path fill=\"none\" stroke=\"#ffbf8f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"11\" d=\"M31 43L19 68 23 85M69 43L81 68 77 85\"/><rect x=\"26\" y=\"35\" width=\"48\" height=\"53\" rx=\"11\" fill=\"#42b9dd\"/><rect x=\"29\" y=\"82\" width=\"42\" height=\"15\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M50 40v33\"/><ellipse cx=\"50\" cy=\"49\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"49\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"49\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Pandekage","en":"Pancake","cat":"Mad og drikke","de":"Pfannkuchen","art":"🥞"},
+{"da":"Chili","en":"Chili pepper","cat":"Frugt og grønt","de":"Chilischote","art":"🌶"},
+{"da":"Landkort","en":"Map","cat":"Skole","de":"Landkarte","art":"🗺"},
+{"da":"Spand","en":"Bucket","cat":"Hjemmet","de":"Eimer","art":"🪣"},
+{"da":"Færge","en":"Ferry","cat":"Transport","de":"Fähre","art":"⛴"},
+{"da":"Termometer","en":"Thermometer","cat":"Vejr","de":"Thermometer","art":"🌡"},
+{"da":"Elefant","en":"Elephant","cat":"Dyr","de":"Elefant","art":"🐘"},
+{"da":"Badedragt","en":"Swimsuit","cat":"Tøj","de":"Badeanzug","art":"🩱"},
+{"da":"Skulder","en":"Shoulder","cat":"Kroppen","de":"Schulter","art":"<rect x=\"42\" y=\"19\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#ffbf8f\"/><ellipse cx=\"50\" cy=\"17\" rx=\"14\" ry=\"15\" fill=\"#633c35\"/><path fill=\"none\" stroke=\"#ffbf8f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"11\" d=\"M31 43L19 68 23 85M69 43L81 68 77 85\"/><rect x=\"26\" y=\"35\" width=\"48\" height=\"53\" rx=\"11\" fill=\"#42b9dd\"/><rect x=\"29\" y=\"82\" width=\"42\" height=\"15\" rx=\"4\" fill=\"#304464\"/><g transform=\"translate(35 2) scale(.3)\"><ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/></g><ellipse cx=\"69\" cy=\"41\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"69\" cy=\"41\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"69\" cy=\"41\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Vaffel","en":"Waffle","cat":"Mad og drikke","de":"Waffel","art":"🧇"},
+{"da":"Majs","en":"Corn","cat":"Frugt og grønt","de":"Mais","art":"🌽"},
+{"da":"Lommeregner","en":"Calculator","cat":"Skole","de":"Taschenrechner","art":"<rect x=\"18\" y=\"9\" width=\"64\" height=\"84\" rx=\"8\" fill=\"#304464\"/><rect x=\"21\" y=\"12\" width=\"58\" height=\"77\" rx=\"6\" fill=\"#304464\"/><rect x=\"25\" y=\"16\" width=\"50\" height=\"18\" rx=\"4\" fill=\"#ade8c2\"/><rect x=\"26\" y=\"40\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"39\" y=\"40\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"52\" y=\"40\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"65\" y=\"40\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#eb8841\"/><rect x=\"26\" y=\"55\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"39\" y=\"55\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"52\" y=\"55\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"65\" y=\"55\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#eb8841\"/><rect x=\"26\" y=\"70\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"39\" y=\"70\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"52\" y=\"70\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#d9eff6\"/><rect x=\"65\" y=\"70\" width=\"10\" height=\"11\" rx=\"2\" fill=\"#eb8841\"/>"},
+{"da":"Gardin","en":"Curtain","cat":"Hjemmet","de":"Vorhang","art":"<rect x=\"3\" y=\"8\" width=\"94\" height=\"5\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"14\" y=\"15\" width=\"72\" height=\"72\" rx=\"4\" fill=\"#d9eff6\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M50 15v72M14 54h72\"/><path fill=\"#fa6464\" d=\"M7 10H45Q40 52 21 55L33 92H5ZM93 10H55Q60 52 79 55L67 92H95Z\"/><rect x=\"6\" y=\"54\" width=\"18\" height=\"6\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"76\" y=\"54\" width=\"18\" height=\"6\" rx=\"4\" fill=\"#ffbf39\"/>"},
+{"da":"Kano","en":"Canoe","cat":"Transport","de":"Kanu","art":"🛶"},
+{"da":"Paraply","en":"Umbrella","cat":"Vejr","de":"Regenschirm","art":"☂"},
+{"da":"Giraf","en":"Giraffe","cat":"Dyr","de":"Giraffe","art":"🦒"},
+{"da":"Bikini","en":"Bikini","cat":"Tøj","de":"Bikini","art":"👙"},
+{"da":"Hals","en":"Neck","cat":"Kroppen","de":"Hals","art":"<rect x=\"42\" y=\"19\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#ffbf8f\"/><ellipse cx=\"50\" cy=\"17\" rx=\"14\" ry=\"15\" fill=\"#633c35\"/><path fill=\"none\" stroke=\"#ffbf8f\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"11\" d=\"M31 43L19 68 23 85M69 43L81 68 77 85\"/><rect x=\"26\" y=\"35\" width=\"48\" height=\"53\" rx=\"11\" fill=\"#42b9dd\"/><rect x=\"29\" y=\"82\" width=\"42\" height=\"15\" rx=\"4\" fill=\"#304464\"/><g transform=\"translate(35 2) scale(.3)\"><ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/></g><ellipse cx=\"50\" cy=\"32\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"32\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"32\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Chokolade","en":"Chocolate","cat":"Mad og drikke","de":"Schokolade","art":"🍫"},
+{"da":"Salat","en":"Lettuce","cat":"Frugt og grønt","de":"Kopfsalat","art":"🥬"},
+{"da":"Vinkelmåler","en":"Protractor","cat":"Skole","de":"Winkelmesser","art":"<path fill=\"#42b9dd\" d=\"M2 73A48 48 0 0 1 98 73ZM25 64H75A27 27 0 0 0 25 64\"/><g transform=\"rotate(10 50 73)\"><rect x=\"5\" y=\"72\" width=\"10\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(20 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(30 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(40 50 73)\"><rect x=\"5\" y=\"72\" width=\"10\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(50 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(60 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(70 50 73)\"><rect x=\"5\" y=\"72\" width=\"10\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(80 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(90 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(100 50 73)\"><rect x=\"5\" y=\"72\" width=\"10\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(110 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(120 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(130 50 73)\"><rect x=\"5\" y=\"72\" width=\"10\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(140 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(150 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(160 50 73)\"><rect x=\"5\" y=\"72\" width=\"10\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g><g transform=\"rotate(170 50 73)\"><rect x=\"5\" y=\"72\" width=\"5\" height=\"2\" rx=\"4\" fill=\"#304464\"/></g>"},
+{"da":"Tæppe","en":"Rug","cat":"Hjemmet","de":"Teppich","art":"<rect x=\"14\" y=\"8\" width=\"72\" height=\"84\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"19\" y=\"13\" width=\"62\" height=\"74\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"23\" y=\"17\" width=\"54\" height=\"66\" rx=\"4\" fill=\"#304464\"/><path fill=\"#fa6464\" d=\"M50 20L75 50 50 80 25 50Z\"/><ellipse cx=\"50\" cy=\"50\" rx=\"10\" ry=\"12\" fill=\"#ffbf39\"/><rect x=\"17\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"17\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"24\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"24\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"31\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"31\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"38\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"38\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"45\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"45\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"52\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"52\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"59\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"59\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"66\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"66\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"73\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"73\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"80\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"80\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/>"},
+{"da":"Kajak","en":"Kayak","cat":"Transport","de":"Kajak","art":"<path fill=\"#eb8841\" d=\"M1 53Q50 26 99 53Q50 82 1 53\"/><ellipse cx=\"50\" cy=\"53\" rx=\"17\" ry=\"9\" fill=\"#304464\"/><g transform=\"rotate(46 50 50)\"><rect x=\"3\" y=\"48\" width=\"94\" height=\"4\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"2\" y=\"42\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"78\" y=\"42\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#ffbf39\"/></g>"},
+{"da":"Gummistøvler","en":"Wellington boots","cat":"Vejr","de":"Gummistiefel","art":"<g transform=\"translate(-1 0)\"><path fill=\"#ffbf39\" d=\"M6 10H39V59Q63 58 61 78H6Z\"/><rect x=\"6\" y=\"75\" width=\"56\" height=\"7\" rx=\"4\" fill=\"#304464\"/><rect x=\"4\" y=\"10\" width=\"37\" height=\"8\" rx=\"4\" fill=\"#fa6464\"/></g><g transform=\"translate(35 10)\"><path fill=\"#ffbf39\" d=\"M6 10H39V59Q63 58 61 78H6Z\"/><rect x=\"6\" y=\"75\" width=\"56\" height=\"7\" rx=\"4\" fill=\"#304464\"/><rect x=\"4\" y=\"10\" width=\"37\" height=\"8\" rx=\"4\" fill=\"#fa6464\"/></g>"},
+{"da":"Løve","en":"Lion","cat":"Dyr","de":"Löwe","art":"🦁"},
+{"da":"Slips","en":"Tie","cat":"Tøj","de":"Krawatte","art":"👔"},
+{"da":"Hjerte","en":"Heart","cat":"Kroppen","de":"Herz","art":"🫀"},
+{"da":"Popcorn","en":"Popcorn","cat":"Mad og drikke","de":"Popcorn","art":"🍿"},
+{"da":"Spinat","en":"Spinach","cat":"Frugt og grønt","de":"Spinat","art":"<g transform=\"rotate(-40 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#278657\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#39b98b\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g><g transform=\"rotate(40 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#278657\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g>"},
+{"da":"Passer","en":"Compass (drawing)","cat":"Skole","de":"Zirkel","art":"<path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M50 7V22L18 89M50 22L82 89M25 57H75\"/><ellipse cx=\"50\" cy=\"23\" rx=\"11\" ry=\"11\" fill=\"#42b9dd\"/><ellipse cx=\"50\" cy=\"23\" rx=\"5\" ry=\"5\" fill=\"#304464\"/><rect x=\"46\" y=\"48\" width=\"8\" height=\"18\" rx=\"4\" fill=\"#fa6464\"/>"},
+{"da":"Pude","en":"Pillow","cat":"Hjemmet","de":"Kissen","art":"<path fill=\"#9dd4f4\" d=\"M8 14Q50 26 92 14Q82 50 92 86Q50 74 8 86Q18 50 8 14\"/><rect x=\"17\" y=\"24\" width=\"66\" height=\"50\" rx=\"15\" fill=\"#d9eff6\"/>"},
+{"da":"Speedbåd","en":"Speedboat","cat":"Transport","de":"Schnellboot","art":"🚤"},
+{"da":"Regnjakke","en":"Raincoat","cat":"Vejr","de":"Regenjacke","art":"<rect x=\"31\" y=\"2\" width=\"38\" height=\"47\" rx=\"19\" fill=\"#ffbf39\"/><ellipse cx=\"50\" cy=\"23\" rx=\"14\" ry=\"15\" fill=\"#ab603b\"/><path fill=\"#ffbf39\" d=\"M33 25L14 32 2 72 17 77 27 52 21 93H79L73 52 83 77 98 72 86 32 67 25 50 38Z\"/><path fill=\"none\" stroke=\"#eb8841\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 38V92M30 64H42M58 64H70\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M7 58l12 4M93 58l-12 4\"/><ellipse cx=\"55\" cy=\"47\" rx=\"2\" ry=\"2\" fill=\"#304464\"/><ellipse cx=\"55\" cy=\"59\" rx=\"2\" ry=\"2\" fill=\"#304464\"/><ellipse cx=\"55\" cy=\"71\" rx=\"2\" ry=\"2\" fill=\"#304464\"/>"},
+{"da":"Tiger","en":"Tiger","cat":"Dyr","de":"Tiger","art":"🐅"},
+{"da":"Briller","en":"Glasses","cat":"Tøj","de":"Brille","art":"👓"},
+{"da":"Hjerne","en":"Brain","cat":"Kroppen","de":"Gehirn","art":"🧠"},
+{"da":"Kiks","en":"Biscuit","cat":"Mad og drikke","de":"Keks","art":"🍪"},
+{"da":"Græskar","en":"Pumpkin","cat":"Frugt og grønt","de":"Kürbis","art":"<path fill=\"none\" stroke=\"#39b98b\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"8\" d=\"M50 34Q48 18 61 9\"/><ellipse cx=\"29\" cy=\"56\" rx=\"24\" ry=\"31\" fill=\"#dc6627\"/><ellipse cx=\"50\" cy=\"56\" rx=\"24\" ry=\"31\" fill=\"#dc6627\"/><ellipse cx=\"71\" cy=\"56\" rx=\"24\" ry=\"31\" fill=\"#dc6627\"/><ellipse cx=\"50\" cy=\"56\" rx=\"18\" ry=\"34\" fill=\"#eb8841\"/>"},
+{"da":"Mikroskop","en":"Microscope","cat":"Skole","de":"Mikroskop","art":"🔬"},
+{"da":"Dyne","en":"Duvet","cat":"Hjemmet","de":"Bettdecke","art":"<rect x=\"15\" y=\"4\" width=\"70\" height=\"92\" rx=\"4\" fill=\"#304464\"/><rect x=\"20\" y=\"9\" width=\"60\" height=\"24\" rx=\"4\" fill=\"#fff\"/><rect x=\"15\" y=\"31\" width=\"70\" height=\"65\" rx=\"4\" fill=\"#42b9dd\"/><rect x=\"15\" y=\"31\" width=\"70\" height=\"13\" rx=\"4\" fill=\"#d9eff6\"/><rect x=\"19\" y=\"48\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"40\" y=\"48\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"61\" y=\"48\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"19\" y=\"63\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"40\" y=\"63\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"61\" y=\"63\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"19\" y=\"78\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"40\" y=\"78\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/><rect x=\"61\" y=\"78\" width=\"19\" height=\"13\" rx=\"4\" fill=\"#68cfec\"/>"},
+{"da":"Sporvogn","en":"Tram","cat":"Transport","de":"Straßenbahn","art":"🚊"},
+{"da":"Vindmølle","en":"Wind turbine","cat":"Vejr","de":"Windrad","art":"<path fill=\"#d9eff6\" d=\"M46 40L42 94H58L54 40Z\"/><g transform=\"rotate(0 50 46)\"><path fill=\"#42b9dd\" d=\"M49 46L41 17 49 1 54 46Z\"/></g><g transform=\"rotate(120 50 46)\"><path fill=\"#42b9dd\" d=\"M49 46L41 17 49 1 54 46Z\"/></g><g transform=\"rotate(240 50 46)\"><path fill=\"#42b9dd\" d=\"M49 46L41 17 49 1 54 46Z\"/></g><ellipse cx=\"50\" cy=\"46\" rx=\"8\" ry=\"8\" fill=\"#304464\"/>"},
+{"da":"Zebra","en":"Zebra","cat":"Dyr","de":"Zebra","art":"🦓"},
+{"da":"Solbriller","en":"Sunglasses","cat":"Tøj","de":"Sonnenbrille","art":"🕶"},
+{"da":"Lunger","en":"Lungs","cat":"Kroppen","de":"Lungen","art":"🫁"},
+{"da":"Bolle","en":"Bread roll","cat":"Mad og drikke","de":"Brötchen","art":"<ellipse cx=\"50\" cy=\"55\" rx=\"43\" ry=\"30\" fill=\"#ab603b\"/><ellipse cx=\"50\" cy=\"49\" rx=\"43\" ry=\"28\" fill=\"#eea34e\"/><path fill=\"none\" stroke=\"#ffe4a8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M27 33l8 13M44 29l8 13M61 29l8 13\"/>"},
+{"da":"Ærter","en":"Peas","cat":"Frugt og grønt","de":"Erbsen","art":"🫛"},
+{"da":"Reagensglas","en":"Test tube","cat":"Skole","de":"Reagenzglas","art":"🧪"},
+{"da":"Bogreol","en":"Bookshelf","cat":"Hjemmet","de":"Bücherregal","art":"<rect x=\"18\" y=\"9\" width=\"64\" height=\"84\" rx=\"8\" fill=\"#304464\"/><rect x=\"21\" y=\"12\" width=\"58\" height=\"77\" rx=\"6\" fill=\"#ab603b\"/><rect x=\"23\" y=\"15\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"32\" y=\"17\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"41\" y=\"19\" width=\"8\" height=\"17\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"50\" y=\"15\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"59\" y=\"17\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"68\" y=\"19\" width=\"8\" height=\"17\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"23\" y=\"39\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"32\" y=\"41\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"41\" y=\"43\" width=\"8\" height=\"17\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"50\" y=\"39\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"59\" y=\"41\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"68\" y=\"43\" width=\"8\" height=\"17\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"23\" y=\"63\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"32\" y=\"65\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"41\" y=\"67\" width=\"8\" height=\"17\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"50\" y=\"63\" width=\"8\" height=\"21\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"59\" y=\"65\" width=\"8\" height=\"19\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"68\" y=\"67\" width=\"8\" height=\"17\" rx=\"1\" fill=\"#ffbf39\"/>"},
+{"da":"Metro","en":"Underground train","cat":"Transport","de":"U-Bahn","art":"🚇"},
+{"da":"Abe","en":"Monkey","cat":"Dyr","de":"Affe","art":"🐒"},
+{"da":"Rygsæk","en":"Backpack","cat":"Tøj","de":"Rucksack","art":"🎒"},
+{"da":"Knogle","en":"Bone","cat":"Kroppen","de":"Knochen","art":"🦴"},
+{"da":"Croissant","en":"Croissant","cat":"Mad og drikke","de":"Croissant","art":"🥐"},
+{"da":"Bønner","en":"Beans","cat":"Frugt og grønt","de":"Bohnen","art":"🫘"},
+{"da":"Pensel","en":"Paintbrush","cat":"Skole","de":"Pinsel","art":"🖌"},
+{"da":"Fjernbetjening","en":"Remote control","cat":"Hjemmet","de":"Fernbedienung","art":"<g transform=\"rotate(20 50 50)\"><rect x=\"30\" y=\"3\" width=\"40\" height=\"94\" rx=\"8\" fill=\"#304464\"/><ellipse cx=\"40\" cy=\"13\" rx=\"5\" ry=\"5\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"35\" rx=\"13\" ry=\"13\" fill=\"#d9eff6\"/><ellipse cx=\"50\" cy=\"35\" rx=\"7\" ry=\"7\" fill=\"#42b9dd\"/><rect x=\"36\" y=\"54\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"46\" y=\"54\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"56\" y=\"54\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"36\" y=\"63\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"46\" y=\"63\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"56\" y=\"63\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"36\" y=\"72\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"46\" y=\"72\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"56\" y=\"72\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"36\" y=\"81\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"46\" y=\"81\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/><rect x=\"56\" y=\"81\" width=\"8\" height=\"6\" rx=\"4\" fill=\"#fff\"/></g>"},
+{"da":"Damplokomotiv","en":"Steam locomotive","cat":"Transport","de":"Dampflokomotive","art":"🚂"},
+{"da":"Pingvin","en":"Penguin","cat":"Dyr","de":"Pinguin","art":"🐧"},
+{"da":"Håndtaske","en":"Handbag","cat":"Tøj","de":"Handtasche","art":"👜"},
+{"da":"Hud","en":"Skin","cat":"Kroppen","de":"Haut","art":"<rect x=\"10\" y=\"32\" width=\"80\" height=\"54\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"10\" y=\"61\" width=\"80\" height=\"25\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"10\" y=\"24\" width=\"80\" height=\"17\" rx=\"4\" fill=\"#ffbf8f\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M21 50q4-23-6-38\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M38 50q4-23-6-38\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M55 50q4-23-6-38\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M72 50q4-23-6-38\"/><ellipse cx=\"73\" cy=\"32\" rx=\"10\" ry=\"10\" fill=\"#fff\"/><ellipse cx=\"73\" cy=\"32\" rx=\"8\" ry=\"8\" fill=\"#fa6464\"/><ellipse cx=\"73\" cy=\"32\" rx=\"3\" ry=\"3\" fill=\"#fff\"/>"},
+{"da":"Sodavand","en":"Soft drink","cat":"Mad og drikke","de":"Limonade","art":"🥤"},
+{"da":"Aubergine","en":"Eggplant","cat":"Frugt og grønt","de":"Aubergine","art":"🍆"},
+{"da":"Maling","en":"Paint","cat":"Skole","de":"Farbe","art":"🎨"},
+{"da":"Trappe","en":"Stairs","cat":"Hjemmet","de":"Treppe","art":"<rect x=\"4\" y=\"78\" width=\"18\" height=\"16\" rx=\"0\" fill=\"#ab603b\"/><rect x=\"2\" y=\"75\" width=\"21\" height=\"5\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"22\" y=\"62\" width=\"18\" height=\"32\" rx=\"0\" fill=\"#ab603b\"/><rect x=\"20\" y=\"59\" width=\"21\" height=\"5\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"40\" y=\"46\" width=\"18\" height=\"48\" rx=\"0\" fill=\"#ab603b\"/><rect x=\"38\" y=\"43\" width=\"21\" height=\"5\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"58\" y=\"30\" width=\"18\" height=\"64\" rx=\"0\" fill=\"#ab603b\"/><rect x=\"56\" y=\"27\" width=\"21\" height=\"5\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"76\" y=\"14\" width=\"18\" height=\"80\" rx=\"0\" fill=\"#ab603b\"/><rect x=\"74\" y=\"11\" width=\"21\" height=\"5\" rx=\"4\" fill=\"#eb8841\"/>"},
+{"da":"Højhastighedstog","en":"High-speed train","cat":"Transport","de":"Hochgeschwindigkeitszug","art":"🚄"},
+{"da":"Skildpadde","en":"Turtle","cat":"Dyr","de":"Schildkröte","art":"🐢"},
+{"da":"Bælte","en":"Belt","cat":"Tøj","de":"Gürtel","art":"<rect x=\"4\" y=\"34\" width=\"92\" height=\"32\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"52\" y=\"30\" width=\"39\" height=\"40\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"57\" y=\"36\" width=\"29\" height=\"28\" rx=\"4\" fill=\"#633c35\"/><rect x=\"69\" y=\"47\" width=\"24\" height=\"6\" rx=\"4\" fill=\"#ffbf39\"/><ellipse cx=\"12\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#633c35\"/><ellipse cx=\"23\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#633c35\"/><ellipse cx=\"34\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#633c35\"/><ellipse cx=\"45\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#633c35\"/>"},
+{"da":"Negl","en":"Fingernail","cat":"Kroppen","de":"Fingernagel","art":"💅"},
+{"da":"Juice","en":"Juice","cat":"Mad og drikke","de":"Saft","art":"🧃"},
+{"da":"Blomkål","en":"Cauliflower","cat":"Frugt og grønt","de":"Blumenkohl","art":"<ellipse cx=\"50\" cy=\"48\" rx=\"38\" ry=\"33\" fill=\"#f1daae\"/><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"30\" rx=\"17\" ry=\"19\" fill=\"#fff0c9\"/></g><g transform=\"rotate(60 50 50)\"><ellipse cx=\"50\" cy=\"30\" rx=\"17\" ry=\"19\" fill=\"#fff0c9\"/></g><g transform=\"rotate(120 50 50)\"><ellipse cx=\"50\" cy=\"30\" rx=\"17\" ry=\"19\" fill=\"#fff0c9\"/></g><g transform=\"rotate(180 50 50)\"><ellipse cx=\"50\" cy=\"30\" rx=\"17\" ry=\"19\" fill=\"#fff0c9\"/></g><g transform=\"rotate(240 50 50)\"><ellipse cx=\"50\" cy=\"30\" rx=\"17\" ry=\"19\" fill=\"#fff0c9\"/></g><g transform=\"rotate(300 50 50)\"><ellipse cx=\"50\" cy=\"30\" rx=\"17\" ry=\"19\" fill=\"#fff0c9\"/></g><path fill=\"#39b98b\" d=\"M50 93Q8 87 4 43Q38 44 50 80Q62 44 96 43Q92 87 50 93\"/>"},
+{"da":"Hulmaskine","en":"Hole punch","cat":"Skole","de":"Locher","art":"<rect x=\"9\" y=\"58\" width=\"82\" height=\"19\" rx=\"4\" fill=\"#304464\"/><rect x=\"19\" y=\"34\" width=\"11\" height=\"28\" rx=\"4\" fill=\"#d9eff6\"/><rect x=\"70\" y=\"34\" width=\"11\" height=\"28\" rx=\"4\" fill=\"#d9eff6\"/><rect x=\"10\" y=\"21\" width=\"80\" height=\"20\" rx=\"9\" fill=\"#42b9dd\"/><rect x=\"33\" y=\"63\" width=\"34\" height=\"6\" rx=\"4\" fill=\"#d9eff6\"/>"},
+{"da":"Skab","en":"Wardrobe","cat":"Hjemmet","de":"Schrank","art":"<rect x=\"18\" y=\"9\" width=\"64\" height=\"84\" rx=\"8\" fill=\"#304464\"/><rect x=\"21\" y=\"12\" width=\"58\" height=\"77\" rx=\"6\" fill=\"#ab603b\"/><rect x=\"22\" y=\"13\" width=\"26\" height=\"74\" rx=\"4\" fill=\"#df9356\"/><rect x=\"52\" y=\"13\" width=\"26\" height=\"74\" rx=\"4\" fill=\"#df9356\"/><ellipse cx=\"42\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#ffbf39\"/><ellipse cx=\"58\" cy=\"50\" rx=\"3\" ry=\"3\" fill=\"#ffbf39\"/>"},
+{"da":"Elbil","en":"Electric car","cat":"Transport","de":"Elektroauto","art":"🚗🔌"},
+{"da":"Frø","en":"Frog","cat":"Dyr","de":"Frosch","art":"🐸"},
+{"da":"Halskæde","en":"Necklace","cat":"Tøj","de":"Halskette","art":"<path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M16 7Q9 64 50 68Q91 64 84 7\"/><path fill=\"#fa6464\" d=\"M50 91Q19 67 41 61L50 65Q84 50 50 91\"/>"},
+{"da":"Fodspor","en":"Footprints","cat":"Kroppen","de":"Fußspuren","art":"👣"},
+{"da":"Te","en":"Tea","cat":"Mad og drikke","de":"Tee","art":"🍵"},
+{"da":"Radise","en":"Radish","cat":"Frugt og grønt","de":"Radieschen","art":"<g transform=\"rotate(-40 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#278657\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V60M41 34l9 9 9-9\"/></g><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#39b98b\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g><g transform=\"rotate(40 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#278657\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g><ellipse cx=\"50\" cy=\"65\" rx=\"24\" ry=\"22\" fill=\"#fa6464\"/><path fill=\"#d9eff6\" d=\"M31 78H69L44 98Z\"/>"},
+{"da":"Hæftemaskine","en":"Stapler","cat":"Skole","de":"Tacker","art":"<rect x=\"7\" y=\"62\" width=\"86\" height=\"13\" rx=\"4\" fill=\"#304464\"/><rect x=\"11\" y=\"37\" width=\"16\" height=\"29\" rx=\"4\" fill=\"#304464\"/><g transform=\"rotate(-16 50 50)\"><rect x=\"12\" y=\"21\" width=\"83\" height=\"22\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"22\" y=\"42\" width=\"68\" height=\"6\" rx=\"4\" fill=\"#d9eff6\"/></g>"},
+{"da":"Skuffe","en":"Drawer","cat":"Hjemmet","de":"Schublade","art":"<rect x=\"7\" y=\"12\" width=\"86\" height=\"76\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"11\" y=\"16\" width=\"78\" height=\"20\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"42\" y=\"22\" width=\"16\" height=\"5\" rx=\"4\" fill=\"#633c35\"/><rect x=\"11\" y=\"39\" width=\"78\" height=\"20\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"42\" y=\"45\" width=\"16\" height=\"5\" rx=\"4\" fill=\"#633c35\"/><rect x=\"11\" y=\"62\" width=\"78\" height=\"20\" rx=\"4\" fill=\"#eb8841\"/><rect x=\"42\" y=\"68\" width=\"16\" height=\"5\" rx=\"4\" fill=\"#633c35\"/>"},
+{"da":"Elcykel","en":"Electric bicycle","cat":"Transport","de":"Elektrofahrrad","art":"🚲🔋"},
+{"da":"Slange","en":"Snake","cat":"Dyr","de":"Schlange","art":"🐍"},
+{"da":"Ring","en":"Ring","cat":"Tøj","de":"Ring","art":"💍"},
+{"da":"Blod","en":"Blood","cat":"Kroppen","de":"Blut","art":"🩸"},
+{"da":"Kaffe","en":"Coffee","cat":"Mad og drikke","de":"Kaffee","art":"☕"},
+{"da":"Porre","en":"Leek","cat":"Frugt og grønt","de":"Lauch","art":"<g transform=\"rotate(32 50 50)\"><rect x=\"40\" y=\"19\" width=\"20\" height=\"75\" rx=\"4\" fill=\"#d9eff6\"/><g transform=\"rotate(-12 50 50)\"><rect x=\"45\" y=\"5\" width=\"10\" height=\"43\" rx=\"4\" fill=\"#39b98b\"/></g><g transform=\"rotate(0 50 50)\"><rect x=\"45\" y=\"5\" width=\"10\" height=\"43\" rx=\"4\" fill=\"#88c54a\"/></g><g transform=\"rotate(12 50 50)\"><rect x=\"45\" y=\"5\" width=\"10\" height=\"43\" rx=\"4\" fill=\"#39b98b\"/></g></g>"},
+{"da":"Projektor","en":"Projector","cat":"Skole","de":"Projektor","art":"📽"},
+{"da":"Gulvlampe","en":"Floor lamp","cat":"Hjemmet","de":"Stehlampe","art":"<rect x=\"46\" y=\"28\" width=\"8\" height=\"64\" rx=\"4\" fill=\"#304464\"/><rect x=\"24\" y=\"88\" width=\"52\" height=\"7\" rx=\"4\" fill=\"#304464\"/><path fill=\"#ffbf39\" d=\"M30 7H70L82 42H18Z\"/><path fill=\"none\" stroke=\"#ab603b\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M70 42v14\"/>"},
+{"da":"Krokodille","en":"Crocodile","cat":"Dyr","de":"Krokodil","art":"🐊"},
+{"da":"Vand","en":"Water","cat":"Mad og drikke","de":"Wasser","art":"💧"},
+{"da":"Rødbede","en":"Beetroot","cat":"Frugt og grønt","de":"Rote Bete","art":"<g transform=\"rotate(-40 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#278657\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V60M41 34l9 9 9-9\"/></g><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#39b98b\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g><g transform=\"rotate(40 50 50)\"><ellipse cx=\"50\" cy=\"34\" rx=\"16\" ry=\"28\" fill=\"#278657\"/><path fill=\"none\" stroke=\"#adf090\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M50 22V83M41 34l9 9 9-9\"/></g><ellipse cx=\"50\" cy=\"65\" rx=\"24\" ry=\"22\" fill=\"#9b2451\"/><path fill=\"#9b2451\" d=\"M31 78H69L44 98Z\"/>"},
+{"da":"Skoleskema","en":"Timetable","cat":"Skole","de":"Stundenplan","art":"<rect x=\"3\" y=\"12\" width=\"94\" height=\"76\" rx=\"4\" fill=\"#304464\"/><rect x=\"7\" y=\"16\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"25\" y=\"16\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"43\" y=\"16\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"61\" y=\"16\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"79\" y=\"16\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#42b9dd\"/><rect x=\"7\" y=\"30\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"25\" y=\"30\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#d9eff6\"/><rect x=\"43\" y=\"30\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fff\"/><rect x=\"61\" y=\"30\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"79\" y=\"30\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"7\" y=\"44\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"25\" y=\"44\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fff\"/><rect x=\"43\" y=\"44\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"61\" y=\"44\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#d9eff6\"/><rect x=\"79\" y=\"44\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fff\"/><rect x=\"7\" y=\"58\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"25\" y=\"58\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"43\" y=\"58\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#39b98b\"/><rect x=\"61\" y=\"58\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fff\"/><rect x=\"79\" y=\"58\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"7\" y=\"72\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#d9eff6\"/><rect x=\"25\" y=\"72\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fff\"/><rect x=\"43\" y=\"72\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#fa6464\"/><rect x=\"61\" y=\"72\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#ffbf39\"/><rect x=\"79\" y=\"72\" width=\"15\" height=\"12\" rx=\"1\" fill=\"#39b98b\"/>"},
+{"da":"Bordlampe","en":"Table lamp","cat":"Hjemmet","de":"Tischlampe","art":"<rect x=\"19\" y=\"86\" width=\"60\" height=\"9\" rx=\"4\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#42b9dd\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"8\" d=\"M38 85L19 49 50 19 65 34\"/><ellipse cx=\"19\" cy=\"49\" rx=\"8\" ry=\"8\" fill=\"#304464\"/><ellipse cx=\"68\" cy=\"47\" rx=\"11\" ry=\"11\" fill=\"#ffbf39\"/><g transform=\"rotate(-32 50 50)\"><path fill=\"#fa6464\" d=\"M65 43Q98 2 99 53Z\"/></g>"},
+{"da":"Haj","en":"Shark","cat":"Dyr","de":"Hai","art":"🦈"},
+{"da":"Pølse","en":"Sausage","cat":"Mad og drikke","de":"Wurst","art":"<path fill=\"none\" stroke=\"#a43524\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"21\" d=\"M12 37Q50 87 88 37\"/><path fill=\"none\" stroke=\"#e47343\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"13\" d=\"M12 34Q50 84 88 34\"/>"},
+{"da":"Juletræ","en":"Christmas tree","de":"Weihnachtsbaum","cat":"Højtider","art":"🎄"},
+{"da":"Julemand","en":"Santa Claus","de":"Weihnachtsmann","cat":"Højtider","art":"🎅"},
+{"da":"Nisse","en":"Christmas elf","de":"Weihnachtswichtel","cat":"Højtider","art":"<ellipse cx=\"50\" cy=\"53\" rx=\"36\" ry=\"39\" fill=\"#ffbf8f\"/><ellipse cx=\"15\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><ellipse cx=\"85\" cy=\"54\" rx=\"6\" ry=\"9\" fill=\"#ffbf8f\"/><path fill=\"#633c35\" d=\"M15 49Q0 10 43 9L40 3Q95 4 85 51L72 29Q44 43 25 32Z\"/><ellipse cx=\"35\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><ellipse cx=\"65\" cy=\"53\" rx=\"4\" ry=\"5\" fill=\"#304464\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"3\" d=\"M40 69q10 10 20 0\"/><path fill=\"#fa6464\" d=\"M7 41Q20-11 76 9L97 33Q66 15 83 36Z\"/><ellipse cx=\"93\" cy=\"34\" rx=\"6\" ry=\"6\" fill=\"#fff\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M12 38Q48 29 84 36\"/>"},
+{"da":"Julegave","en":"Christmas present","de":"Weihnachtsgeschenk","cat":"Højtider","art":"🎁"},
+{"da":"Julekugle","en":"Christmas bauble","de":"Weihnachtskugel","cat":"Højtider","art":"<ellipse cx=\"50\" cy=\"13\" rx=\"9\" ry=\"12\" fill=\"#ffbf39\"/><ellipse cx=\"50\" cy=\"13\" rx=\"6\" ry=\"9\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"58\" rx=\"36\" ry=\"36\" fill=\"#fa6464\"/><rect x=\"37\" y=\"17\" width=\"26\" height=\"10\" rx=\"4\" fill=\"#ffbf39\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M18 54l8 8 12-10 12 10 12-10 12 10 8-8\"/><ellipse cx=\"35\" cy=\"38\" rx=\"5\" ry=\"6\" fill=\"#ffffffaa\"/>"},
+{"da":"Stjerne","en":"Star","de":"Stern","cat":"Højtider","art":"⭐"},
+{"da":"Rensdyr","en":"Reindeer","de":"Rentier","cat":"Højtider","art":"🦌"},
+{"da":"Engel","en":"Angel","de":"Engel","cat":"Højtider","art":"👼"},
+{"da":"Påskeæg","en":"Easter egg","de":"Osterei","cat":"Højtider","art":"<path fill=\"#42b9dd\" d=\"M50 4C18 4 -9 95 50 95S82 4 50 4\"/><path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"7\" d=\"M25 42l10 8 15-10 15 10 10-8M22 68H78\"/><ellipse cx=\"50\" cy=\"23\" rx=\"6\" ry=\"6\" fill=\"#fa6464\"/>"},
+{"da":"Påskehare","en":"Easter bunny","de":"Osterhase","cat":"Højtider","art":"🐇🥚"},
+{"da":"Påskekylling","en":"Easter chick","de":"Osterküken","cat":"Højtider","art":"🐣"},
+{"da":"Påskelilje","en":"Daffodil","de":"Narzisse","cat":"Højtider","art":"<path fill=\"none\" stroke=\"#39b98b\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M48 33V93Q50 70 84 60\"/><g transform=\"rotate(0 48 36)\"><ellipse cx=\"48\" cy=\"20\" rx=\"10\" ry=\"17\" fill=\"#ffbf39\"/></g><g transform=\"rotate(60 48 36)\"><ellipse cx=\"48\" cy=\"20\" rx=\"10\" ry=\"17\" fill=\"#ffbf39\"/></g><g transform=\"rotate(120 48 36)\"><ellipse cx=\"48\" cy=\"20\" rx=\"10\" ry=\"17\" fill=\"#ffbf39\"/></g><g transform=\"rotate(180 48 36)\"><ellipse cx=\"48\" cy=\"20\" rx=\"10\" ry=\"17\" fill=\"#ffbf39\"/></g><g transform=\"rotate(240 48 36)\"><ellipse cx=\"48\" cy=\"20\" rx=\"10\" ry=\"17\" fill=\"#ffbf39\"/></g><g transform=\"rotate(300 48 36)\"><ellipse cx=\"48\" cy=\"20\" rx=\"10\" ry=\"17\" fill=\"#ffbf39\"/></g><ellipse cx=\"48\" cy=\"36\" rx=\"14\" ry=\"14\" fill=\"#eb8841\"/>"},
+{"da":"Æggekurv","en":"Egg basket","de":"Eierkorb","cat":"Højtider","art":"🧺🥚"},
+{"da":"Kors","en":"Cross","de":"Kreuz","cat":"Højtider","art":"✝"},
+{"da":"Fastelavnstønde","en":"Shrovetide barrel","de":"Fastnachtsfass","cat":"Højtider","art":"<path fill=\"#ab603b\" d=\"M18 9H82Q95 50 82 91H18Q5 50 18 9\"/><rect x=\"13\" y=\"17\" width=\"74\" height=\"7\" rx=\"4\" fill=\"#304464\"/><rect x=\"13\" y=\"76\" width=\"74\" height=\"7\" rx=\"4\" fill=\"#304464\"/><ellipse cx=\"48\" cy=\"57\" rx=\"13\" ry=\"15\" fill=\"#633c35\"/><path fill=\"#633c35\" d=\"M33 31L43 38H54L63 31V50H33Z\"/><ellipse cx=\"41\" cy=\"44\" rx=\"2\" ry=\"2\" fill=\"#ffbf39\"/><ellipse cx=\"55\" cy=\"44\" rx=\"2\" ry=\"2\" fill=\"#ffbf39\"/><path fill=\"none\" stroke=\"#633c35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M54 68Q78 68 70 45\"/>"},
+{"da":"Fastelavnsbolle","en":"Shrovetide bun","de":"Fastnachtsgebäck","cat":"Højtider","art":"<ellipse cx=\"50\" cy=\"55\" rx=\"43\" ry=\"30\" fill=\"#ab603b\"/><ellipse cx=\"50\" cy=\"49\" rx=\"43\" ry=\"28\" fill=\"#eea34e\"/><path fill=\"none\" stroke=\"#ffe4a8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M27 33l8 13M44 29l8 13M61 29l8 13\"/><rect x=\"7\" y=\"51\" width=\"86\" height=\"11\" rx=\"4\" fill=\"#fff0c1\"/><ellipse cx=\"50\" cy=\"35\" rx=\"27\" ry=\"11\" fill=\"#633c35\"/><ellipse cx=\"31\" cy=\"33\" rx=\"2\" ry=\"2\" fill=\"#fa6464\"/><ellipse cx=\"37\" cy=\"36\" rx=\"2\" ry=\"2\" fill=\"#fff\"/><ellipse cx=\"43\" cy=\"39\" rx=\"2\" ry=\"2\" fill=\"#42b9dd\"/><ellipse cx=\"49\" cy=\"33\" rx=\"2\" ry=\"2\" fill=\"#fa6464\"/><ellipse cx=\"55\" cy=\"36\" rx=\"2\" ry=\"2\" fill=\"#fff\"/><ellipse cx=\"61\" cy=\"39\" rx=\"2\" ry=\"2\" fill=\"#42b9dd\"/><ellipse cx=\"67\" cy=\"33\" rx=\"2\" ry=\"2\" fill=\"#fa6464\"/>"},
+{"da":"Kostume","en":"Costume","de":"Kostüm","cat":"Højtider","art":"🦸"},
+{"da":"Maske","en":"Mask","de":"Maske","cat":"Højtider","art":"🎭"},
+{"da":"Krone","en":"Crown","de":"Krone","cat":"Højtider","art":"👑"},
+{"da":"Ansigtsmaling","en":"Face paint","de":"Gesichtsschminke","cat":"Højtider","art":"🎨🙂"},
+{"da":"Græskar","en":"Pumpkin","de":"Kürbis","cat":"Højtider","art":"🎃"},
+{"da":"Spøgelse","en":"Ghost","de":"Gespenst","cat":"Højtider","art":"👻"},
+{"da":"Heks","en":"Witch","de":"Hexe","cat":"Højtider","art":"🧙‍♀️"},
+{"da":"Skelet","en":"Skeleton","de":"Skelett","cat":"Højtider","art":"<path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M50 23V65M33 35H67M33 35L20 58M67 35L80 58M40 65H60M40 65L32 92M60 65L68 92\"/><ellipse cx=\"50\" cy=\"15\" rx=\"16\" ry=\"14\" fill=\"#304464\"/><ellipse cx=\"44\" cy=\"14\" rx=\"4\" ry=\"4\" fill=\"#d9eff6\"/><ellipse cx=\"56\" cy=\"14\" rx=\"4\" ry=\"4\" fill=\"#d9eff6\"/><rect x=\"36\" y=\"39\" width=\"28\" height=\"4\" rx=\"4\" fill=\"#304464\"/><rect x=\"36\" y=\"46\" width=\"28\" height=\"4\" rx=\"4\" fill=\"#304464\"/><rect x=\"36\" y=\"53\" width=\"28\" height=\"4\" rx=\"4\" fill=\"#304464\"/>"},
+{"da":"Flagermus","en":"Bat","de":"Fledermaus","cat":"Højtider","art":"🦇"},
+{"da":"Spindelvæv","en":"Spiderweb","de":"Spinnennetz","cat":"Højtider","art":"🕸"},
+{"da":"Fyrværkeri","en":"Fireworks","de":"Feuerwerk","cat":"Højtider","art":"🎆"},
+{"da":"Raket","en":"Rocket","de":"Rakete","cat":"Højtider","art":"<g transform=\"rotate(32 50 50)\"><rect x=\"47\" y=\"45\" width=\"5\" height=\"50\" rx=\"4\" fill=\"#ab603b\"/><rect x=\"33\" y=\"22\" width=\"34\" height=\"48\" rx=\"4\" fill=\"#fa6464\"/><path fill=\"#304464\" d=\"M25 25L50 2 75 25Z\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M36 44l28-12M36 60l28-12\"/><path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M61 70q-4 18 14 11M80 76v-5M85 81h5M80 86v5\"/></g>"},
+{"da":"Festhat","en":"Party hat","de":"Partyhut","cat":"Højtider","art":"<path fill=\"#42b9dd\" d=\"M50 9L14 90H86Z\"/><ellipse cx=\"50\" cy=\"12\" rx=\"10\" ry=\"10\" fill=\"#ffbf39\"/><path fill=\"none\" stroke=\"#fa6464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"7\" d=\"M40 41l16-9M30 63l34-14M22 84l50-18\"/>"},
+{"da":"Konfetti","en":"Confetti","de":"Konfetti","cat":"Højtider","art":"🎊"},
+{"da":"Stjernekaster","en":"Sparkler","de":"Wunderkerze","cat":"Højtider","art":"🎇"},
+{"da":"Måne","en":"Moon","de":"Mond","cat":"Højtider","art":"🌙"},
+{"da":"Moské","en":"Mosque","de":"Moschee","cat":"Højtider","art":"🕌"},
+{"da":"Lanterne","en":"Lantern","de":"Laterne","cat":"Højtider","art":"<path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\" d=\"M37 24Q49-11 63 24\"/><rect x=\"25\" y=\"28\" width=\"50\" height=\"53\" rx=\"4\" fill=\"#304464\"/><rect x=\"30\" y=\"33\" width=\"40\" height=\"44\" rx=\"4\" fill=\"#ffbf39\"/><ellipse cx=\"50\" cy=\"59\" rx=\"12\" ry=\"16\" fill=\"#fff5b4\"/><path fill=\"#304464\" d=\"M15 30L45 11H55L85 30Z\"/><rect x=\"20\" y=\"79\" width=\"60\" height=\"8\" rx=\"4\" fill=\"#304464\"/>"},
+{"da":"Dadler","en":"Dates","de":"Datteln","cat":"Højtider","art":"<g transform=\"translate(0 0)\"><ellipse cx=\"25\" cy=\"31\" rx=\"12\" ry=\"19\" fill=\"#633c35\"/><ellipse cx=\"23\" cy=\"30\" rx=\"10\" ry=\"17\" fill=\"#ab603b\"/><path fill=\"none\" stroke=\"#e59b68\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 20q-6 10 0 18\"/></g><g transform=\"translate(23 4)\"><ellipse cx=\"25\" cy=\"31\" rx=\"12\" ry=\"19\" fill=\"#633c35\"/><ellipse cx=\"23\" cy=\"30\" rx=\"10\" ry=\"17\" fill=\"#ab603b\"/><path fill=\"none\" stroke=\"#e59b68\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 20q-6 10 0 18\"/></g><g transform=\"translate(46 0)\"><ellipse cx=\"25\" cy=\"31\" rx=\"12\" ry=\"19\" fill=\"#633c35\"/><ellipse cx=\"23\" cy=\"30\" rx=\"10\" ry=\"17\" fill=\"#ab603b\"/><path fill=\"none\" stroke=\"#e59b68\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 20q-6 10 0 18\"/></g><g transform=\"translate(0 36)\"><ellipse cx=\"25\" cy=\"31\" rx=\"12\" ry=\"19\" fill=\"#633c35\"/><ellipse cx=\"23\" cy=\"30\" rx=\"10\" ry=\"17\" fill=\"#ab603b\"/><path fill=\"none\" stroke=\"#e59b68\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 20q-6 10 0 18\"/></g><g transform=\"translate(33 32)\"><ellipse cx=\"25\" cy=\"31\" rx=\"12\" ry=\"19\" fill=\"#633c35\"/><ellipse cx=\"23\" cy=\"30\" rx=\"10\" ry=\"17\" fill=\"#ab603b\"/><path fill=\"none\" stroke=\"#e59b68\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 20q-6 10 0 18\"/></g>"},
+{"da":"Bedetæppe","en":"Prayer rug","de":"Gebetsteppich","cat":"Højtider","art":"<rect x=\"14\" y=\"8\" width=\"72\" height=\"84\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"19\" y=\"13\" width=\"62\" height=\"74\" rx=\"4\" fill=\"#ffbf39\"/><rect x=\"23\" y=\"17\" width=\"54\" height=\"66\" rx=\"4\" fill=\"#304464\"/><path fill=\"#fa6464\" d=\"M50 20L75 50 50 80 25 50Z\"/><ellipse cx=\"50\" cy=\"50\" rx=\"10\" ry=\"12\" fill=\"#ffbf39\"/><rect x=\"17\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"17\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"24\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"24\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"31\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"31\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"38\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"38\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"45\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"45\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"52\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"52\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"59\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"59\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"66\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"66\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"73\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"73\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"80\" y=\"3\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><rect x=\"80\" y=\"91\" width=\"3\" height=\"6\" rx=\"4\" fill=\"#fa6464\"/><path fill=\"#39b98b\" d=\"M29 79V44L50 25 71 44V79Z\"/><ellipse cx=\"50\" cy=\"51\" rx=\"10\" ry=\"10\" fill=\"#ffbf39\"/><ellipse cx=\"54\" cy=\"48\" rx=\"9\" ry=\"9\" fill=\"#39b98b\"/>"},
+{"da":"Ramadan","en":"Ramadan","de":"Ramadan","cat":"Højtider","art":"🌙🕌🌅"},
+{"da":"Eid","en":"Eid","de":"Eid","cat":"Højtider","art":"🌙🎁🕌"},
+{"da":"Hanukkah","en":"Hanukkah","de":"Chanukka","cat":"Højtider","art":"🕎"},
+{"da":"Lysestage","en":"Candleholder","de":"Kerzenhalter","cat":"Højtider","art":"<path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\" d=\"M50 32V87M30 89H70M19 38Q19 81 50 63Q81 81 81 38\"/><rect x=\"13\" y=\"22\" width=\"12\" height=\"21\" rx=\"4\" fill=\"#fa6464\"/><ellipse cx=\"19\" cy=\"13\" rx=\"4\" ry=\"8\" fill=\"#ffbf39\"/><rect x=\"44\" y=\"22\" width=\"12\" height=\"21\" rx=\"4\" fill=\"#fa6464\"/><ellipse cx=\"50\" cy=\"13\" rx=\"4\" ry=\"8\" fill=\"#ffbf39\"/><rect x=\"75\" y=\"22\" width=\"12\" height=\"21\" rx=\"4\" fill=\"#fa6464\"/><ellipse cx=\"81\" cy=\"13\" rx=\"4\" ry=\"8\" fill=\"#ffbf39\"/>"},
+{"da":"Stearinlys","en":"Candle","de":"Kerze","cat":"Højtider","art":"🕯"},
+{"da":"Snurretop","en":"Spinning top","de":"Kreisel","cat":"Højtider","art":"<rect x=\"46\" y=\"8\" width=\"8\" height=\"86\" rx=\"4\" fill=\"#ab603b\"/><path fill=\"#42b9dd\" d=\"M6 45Q50-6 94 45L50 86Z\"/><ellipse cx=\"50\" cy=\"45\" rx=\"44\" ry=\"10\" fill=\"#ffbf39\"/><ellipse cx=\"50\" cy=\"45\" rx=\"26\" ry=\"6\" fill=\"#fa6464\"/>"},
+{"da":"Davidsstjerne","en":"Star of David","de":"Davidstern","cat":"Højtider","art":"✡"},
+{"da":"Diwali","en":"Diwali","de":"Diwali","cat":"Højtider","art":"🪔✨"},
+{"da":"Olielampe","en":"Oil lamp","de":"Öllampe","cat":"Højtider","art":"🪔"},
+{"da":"Blomster","en":"Flowers","de":"Blumen","cat":"Højtider","art":"💐"},
+{"da":"Holi","en":"Holi","de":"Holi","cat":"Højtider","art":"🎨🎉"},
+{"da":"Farvepulver","en":"Coloured powder","de":"Farbpulver","cat":"Højtider","art":"<g transform=\"translate(0 0)\"><path fill=\"#fa6464\" d=\"M1 56Q24-9 44 56Z\"/><path fill=\"#304464\" d=\"M1 55H44Q24 96 1 55\"/></g><g transform=\"translate(29 18)\"><path fill=\"#995cc2\" d=\"M1 56Q24-9 44 56Z\"/><path fill=\"#304464\" d=\"M1 55H44Q24 96 1 55\"/></g><g transform=\"translate(58 0)\"><path fill=\"#42b9dd\" d=\"M1 56Q24-9 44 56Z\"/><path fill=\"#304464\" d=\"M1 55H44Q24 96 1 55\"/></g>"},
+{"da":"Drage","en":"Dragon","de":"Drache","cat":"Højtider","art":"🐉"},
+{"da":"Rød kuvert","en":"Red envelope","de":"Roter Umschlag","cat":"Højtider","art":"🧧"},
+{"da":"Løvedans","en":"Lion dance","de":"Löwentanz","cat":"Højtider","art":"🦁🥁"},
+{"da":"Papirlanterne","en":"Paper lantern","de":"Papierlaterne","cat":"Højtider","art":"🏮"},
+{"da":"Kinesisk nytår","en":"Chinese New Year","de":"Chinesisches Neujahr","cat":"Højtider","art":"🐉🧧🎆"},
+{"da":"Fødselsdagskage","en":"Birthday cake","de":"Geburtstagskuchen","cat":"Højtider","art":"🎂"},
+{"da":"Ballon","en":"Balloon","de":"Luftballon","cat":"Højtider","art":"🎈"},
+{"da":"Flag","en":"Flag","de":"Flagge","cat":"Højtider","art":"🇩🇰"},
+{"da":"Bryllup","en":"Wedding","de":"Hochzeit","cat":"Højtider","art":"💒"},
+{"da":"Jesus","en":"Jesus","de":"Jesus","cat":"Højtider","art":"<ellipse cx=\"50\" cy=\"36\" rx=\"34\" ry=\"34\" fill=\"#ffbf39\"/><ellipse cx=\"50\" cy=\"36\" rx=\"29\" ry=\"29\" fill=\"#ffe9a8\"/><rect x=\"26\" y=\"16\" width=\"48\" height=\"57\" rx=\"22\" fill=\"#633c35\"/><path fill=\"#d9eff6\" d=\"M10 97Q16 57 50 57T90 97Z\"/><path fill=\"#fa6464\" d=\"M25 65L40 58 79 96H52Z\"/><ellipse cx=\"50\" cy=\"38\" rx=\"18\" ry=\"23\" fill=\"#ffbf8f\"/><ellipse cx=\"43\" cy=\"38\" rx=\"2\" ry=\"2\" fill=\"#633c35\"/><ellipse cx=\"57\" cy=\"38\" rx=\"2\" ry=\"2\" fill=\"#633c35\"/><path fill=\"#633c35\" d=\"M31 38Q50 59 69 38Q65 85 31 38\"/><path fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M46 51h8\"/>"},
+{"da":"Buddha","en":"Buddha","de":"Buddha","cat":"Højtider","art":"<ellipse cx=\"50\" cy=\"37\" rx=\"35\" ry=\"35\" fill=\"#ffe8a0\"/><ellipse cx=\"50\" cy=\"12\" rx=\"9\" ry=\"10\" fill=\"#304464\"/><ellipse cx=\"50\" cy=\"32\" rx=\"21\" ry=\"21\" fill=\"#304464\"/><ellipse cx=\"50\" cy=\"35\" rx=\"17\" ry=\"16\" fill=\"#ffbf8f\"/><path fill=\"none\" stroke=\"#304464\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M40 35h5M55 35h5M47 42h6\"/><rect x=\"27\" y=\"51\" width=\"46\" height=\"37\" rx=\"16\" fill=\"#eb8841\"/><ellipse cx=\"50\" cy=\"84\" rx=\"42\" ry=\"12\" fill=\"#eb8841\"/><path fill=\"none\" stroke=\"#ffbf39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"7\" d=\"M59 55L36 79\"/><ellipse cx=\"50\" cy=\"78\" rx=\"13\" ry=\"5\" fill=\"#ffbf8f\"/>"},
+{"da":"Kirke","en":"Church","de":"Kirche","cat":"Højtider","art":"⛪"}];
