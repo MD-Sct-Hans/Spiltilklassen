@@ -37,7 +37,20 @@ dialog{background:var(--paper);border:0;border-radius:16px;color:var(--ink);box-
 @media(max-width:480px){#settings{padding:8px}#settings form{gap:4px}#settings p{margin:0}#settings .fields{gap:3px 6px}#settings .fields label{line-height:1.15}#settings .fields input{padding:3px 5px;margin:0}#settings .controls button{padding-inline:6px}}
 @media(max-height:365px){#numbers td,#numbers th{padding-block:2px}}
 </style>
-</head>
+<style id="fase3b">@media screen{
+@media(min-height:600px){body #full,body .ks-controls :is(#undo,#print,#full),body #machine .machine-actions :is(#hearPicture,#hearSentence){min-height:42px!important}}
+button,select,summary,a[href]{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible,a[href]:focus-visible,[role=button]:focus-visible{outline:3px solid #0963ad;outline-offset:1px;box-shadow:0 0 0 4px white}
+button:enabled:active{filter:brightness(.91)}
+}
+
+@media(min-width:760px) and (min-height:380px) and (max-height:540px){body .top button,body .toolbar button,body #voteButtons .vote{min-height:40px}}
+@media screen and (min-height:560px){
+body .top :is(button,select),body .toolbar button,body #voteButtons button,body .vote{min-height:44px;min-width:44px}
+body .toolbar{height:auto;min-height:44px}
+}
+@media(max-width:510px){body .toolbar button{padding-inline:6px}body .toolbar{gap:4px;flex-wrap:wrap}}
+</style></head>
 <body>
 <div class="app">
 <svg class="workshop" viewBox="0 0 1600 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -205,5 +218,5 @@ $('full').hidden=!document.fullscreenEnabled;$('full').onclick=async()=>{try{if(
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Luk fuld skærm':'Fuld skærm'});
 makeVotes();const ro=new ResizeObserver(()=>refreshChart());for(const id of ['mainChart','chartA','chartB'])ro.observe($(id));
 </script>
-</body>
+<script></script></body>
 </html>

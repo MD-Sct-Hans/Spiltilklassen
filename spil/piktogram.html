@@ -193,8 +193,8 @@ function setupEditPager(root, selector, rowSize, columns, label) {
   const cards=[...root.querySelectorAll(selector)];
   if(cards.length!==all.length||cards[0]!==all[0]){if(root.id==='library')page=0;all=cards}
   const avail=root.clientHeight+(pager.hidden?0:pager.offsetHeight), col=columns();
-  const cap=Math.max(1,Math.floor(avail/rowSize))*col;
-  const per=cards.length<=cap?cap:Math.max(1,Math.floor((avail-40)/rowSize))*col;
+  const row=root.id==='plan'&&innerWidth<=620&&boardLayout!=='grid'?128:rowSize;const cap=Math.max(1,Math.floor(avail/row))*col;
+  const per=cards.length<=cap?cap:Math.max(1,Math.floor((avail-40)/row))*col;
   const pages=Math.max(1,Math.ceil(cards.length/per));page=Math.max(0,Math.min(pages-1,page));
   pager.hidden=pages===1;prev.disabled=page===0;next.disabled=page===pages-1;
   const text='Side '+(page+1)+' af '+pages;if(status.textContent!==text)status.textContent=text;
@@ -225,5 +225,18 @@ $('mode').addEventListener('click',()=>pikMenu.open=false);
 @media screen{body:not(.present) #plan .step .controls{gap:5px;flex-wrap:wrap;max-width:none}body:not(.present) #plan .controls button{min-width:44px;min-height:44px;font-size:18px;padding:4px;touch-action:manipulation}body:not(.present) #plan .controls .pickSymbol{font-size:13px}}
 @media screen and (min-width:621px){
  body.layout-vertical:not(.present) #plan .step .controls{max-width:205px}
+}
+</style><style id="fase3b">@media screen{
+@media(min-height:600px){body #full,body .ks-controls :is(#undo,#print,#full),body #machine .machine-actions :is(#hearPicture,#hearSentence){min-height:42px!important}}
+button,select,summary,a[href]{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible,a[href]:focus-visible,[role=button]:focus-visible{outline:3px solid #0963ad;outline-offset:1px;box-shadow:0 0 0 4px white}
+button:enabled:active{filter:brightness(.91)}
+}
+
+@media(min-width:760px) and (min-height:380px) and (max-height:540px){body .pik-top :is(summary,button),body #boardPanel .toolbar :is(button,input,select),body #custom{min-height:40px}}
+@media screen and (min-height:620px){
+body .pik-top :is(summary,button,select),body .editor-fit-tabs button,body #boardPanel :is(button,input,select),body #custom{min-height:42px;min-width:42px}
+body .pik-top summary{align-content:center}
+body .editor-fit-tabs{height:auto;min-height:46px}
 }
 </style></html>

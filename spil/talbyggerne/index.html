@@ -312,4 +312,97 @@ new MutationObserver(run).observe(work,{childList:true,subtree:true,characterDat
 </style><style>
 @media(max-width:900px){#city .map{min-height:max-content}#city .between{flex-wrap:wrap}#district{min-width:0}}
 @media(max-height:520px) and (orientation:landscape){#city.shell:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(280px,42%);gap:8px}#city .map{min-height:0}#city .map .between{padding:5px;gap:3px}#city .panel{overflow:auto;min-height:0}#city .map svg{max-height:46dvh}#district{flex:1;padding:5px}#city .tag{font-size:12px}}
-</style></html>
+</style><style>body #showStepsC{display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:5px;border:1px solid #18596a;border-radius:22px;background:#075e61;color:#fff;padding:6px 12px;min-height:38px;min-width:40px;font:bold 14px/1.1 system-ui;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#showStepsC span:first-child{color:#ffdc81;display:inline}
+#stepsC{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,620px);height:fit-content;max-height:96dvh;padding:clamp(10px,2.4vmin,22px);border:0;border-radius:22px;background:#fffdf6;color:#153d50;box-shadow:0 20px 70px #112c4355;overflow:auto;font:17px/1.36 system-ui;text-align:left}
+#stepsC:not([open]){display:none!important}
+#stepsC::backdrop{background:#102c40aa;backdrop-filter:blur(3px)}
+#stepsC .guideTop,#stepsC .guideFoot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#stepsC .guideTop{font-size:13px;font-weight:850;letter-spacing:1.6px;color:#09635b}
+#stepsC h2{color:#153d50;font:bold clamp(19px,3.8vmin,27px)/1.13 system-ui;margin:0 0 12px}
+#stepsC svg{display:block;width:100%;height:auto;max-height:46dvh;border-radius:14px;background:linear-gradient(150deg,#edf8f7,#f6f1dc);font-family:system-ui}
+#stepsC p{color:#153d50;font:600 clamp(16px,2.5vmin,20px)/1.35 system-ui;margin:12px 0;min-height:2.7em}
+#stepsC button{font:700 clamp(12px,2.4vmin,16px)/1.1 system-ui;min-width:42px;min-height:44px;cursor:pointer;padding:7px 12px;color:#154050;background:#e2eee9;border:1px solid #c1d9d4;border-radius:13px;touch-action:manipulation}
+#stepsC .guideFoot button:last-child{background:#066e63;color:white;border-color:#066e63}
+#stepsC button:disabled{opacity:.48;cursor:default}
+#stepsC button:focus-visible,#showStepsC:focus-visible{outline:3px solid #d4791b;outline-offset:1px}
+@media(max-width:980px),(max-height:480px){body #showStepsC{padding:4px;min-width:36px;min-height:35px;font-size:15px}body #showStepsC span:last-child{display:none}}
+@media(max-width:420px){#stepsC button{padding-inline:6px}}
+@media(max-height:500px) and (min-width:560px){#stepsC[open]{display:grid;grid-template-columns:52% 1fr;width:min(96vw,860px);gap:6px 14px;align-items:center}#stepsC svg{grid-column:1;grid-row:1/5;max-height:78dvh}#stepsC .guideTop,#stepsC h2,#stepsC p,#stepsC .guideFoot{grid-column:2;margin:0}#stepsC button{padding-inline:6px}}
+</style><script>(()=>{
+const button=document.createElement('button');
+button.id='showStepsC';button.type='button';button.title='Vis trin';button.setAttribute('aria-label','Vis trin');button.innerHTML='<span aria-hidden="true">▶</span><span> Vis trin</span>';
+const host=document.querySelector('header .ks-tools');
+host.append(button);
+const dialog=document.createElement('dialog');
+dialog.id='stepsC';dialog.setAttribute('aria-labelledby','stepHeadingC');
+dialog.innerHTML='<div class="guideTop"><span id="stepIndexC"></span><button aria-label="Luk hjælp" type="button" id="stepCloseC">✕</button></div><h2 id="stepHeadingC"></h2><svg viewBox="0 0 540 252" aria-hidden="true"></svg><p aria-live="polite"></p><div class="guideFoot"><button type="button">← Tilbage</button><button type="button">↻ Gentag</button><button type="button">Næste →</button></div>';
+document.body.append(dialog);
+const [exit,back,replay,next]=dialog.querySelectorAll('button'),svg=dialog.querySelector('svg'),note=dialog.querySelector('p');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let pos=0,frame=0,lesson;
+function play(){
+ cancelAnimationFrame(frame);
+ const [caption,draw]=lesson.steps[pos];
+ note.textContent=caption;dialog.querySelector('#stepIndexC').textContent='TRIN '+(pos+1)+' AF '+lesson.steps.length;
+ back.disabled=pos===0;next.textContent=pos===lesson.steps.length-1?'Prøv selv':'Næste →';
+ const start=performance.now();
+ function paint(now){
+ const t=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/1550));
+ svg.innerHTML=draw(t);
+ if(t<1)frame=requestAnimationFrame(paint)
+ }
+ paint(start)
+}
+button.addEventListener('click',()=>{
+ lesson=makeLesson();pos=0;
+ dialog.querySelector('h2').textContent=lesson.title;
+ dialog.showModal();play();next.focus()
+});
+exit.onclick=()=>dialog.close();back.onclick=()=>{if(pos>0){pos--;play()}};
+replay.onclick=play;next.onclick=()=>{if(pos===lesson.steps.length-1)dialog.close();else{pos++;play()}};
+dialog.onclose=()=>{cancelAnimationFrame(frame);button.focus({preventScroll:true})};
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+const ink='#153d50',sea='#08796e',gold='#ffc858',rust='#a44522',ice='#d4eee6';
+const line=(x,y,u,v,c=ink,w=4)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const dot=(x,y,r,c=gold,edge=ink,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+const box=(x,y,w,h,c=ice,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const txt=(x,y,s,size=21,c=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+c+'" font-weight="750">'+s+'</text>';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>.5-.5*Math.cos(Math.PI*clamp(t));
+const shift=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const grid=(x,y,w,h,n)=>many(w+1,i=>line(x+i*n,y,x+i*n,y+h*n,'#accacb',1.5))+many(h+1,i=>line(x,y+i*n,x+w*n,y+i*n,'#accacb',1.5));
+const da=n=>n.toLocaleString('da-DK');
+function makeLesson(){
+const work=!free&&!document.getElementById('work').hidden;
+const k=work&&q?.kind===2?q.k:0,v=10**k;
+if(work&&[0,1,3,4].includes(q.kind)){
+ const compare=q.kind===4,number=q.kind===1?(q.a===14?12:14):q.a,len=String(Math.max(number,compare?q.b:0)).length;
+ const width=Math.min(80,460/len),left=270-width*len/2;
+ function row(n,y,progress){
+ const ds=String(n).padStart(len,' ');
+ return many(len,i=>{
+ const x=left+width*i;
+ return box(x,y,width-5,49,i<progress*len?gold:ice)+txt(x+(width-5)/2,y+35,ds[i],30)
+ })
+ }
+ const board=t=>many(len,i=>txt(left+(i+.5)*width-2,52,da(10**(len-i-1)),len>4?15:19))+row(number,72,t)+(compare?row(q.b,137,t):'');
+ return {title:compare?'Sammenlign pladser':q.kind===1?'Eksempel · Cifrenes pladser':'Cifrenes pladser',steps:[
+ ['Find enerne helt til højre. Hver plads til venstre er ti gange så meget værd.',()=>board(0)],
+ [compare?'Læs fra venstre. Find det første sted, hvor tallene er forskellige.':'Læs tallet fra venstre. Hvilken værdi har hvert ciffer?',t=>board(t)],
+ [compare?'Den åbne side af tegnet vender mod det største tal. Brug = ved samme værdi.':'Byg eller tæl én plads ad gangen. Et nul giver en tom plads.',()=>board(1)]
+ ]}
+}
+const blocksAt=t=>many(10,i=>{
+ const x=270+42*(i%5),y=78+46*Math.floor(i/5),p=ease(t*2-i/10);
+ return box(x+(80-x)*p,y+(48+i*14-y)*p,36+56*p,35-22*p,sea,3)+(p<.02?txt(x+18,y+23,da(v),v>=100?11:17,'white'):'')
+});
+return {title:'Byt ti små til én stor',steps:[
+ ['Tæl klodserne. Hver klods er '+da(v)+' værd.',()=>blocksAt(0)+txt(370,208,'10 × '+da(v))],
+ ['Saml ti klodser. De fylder nu én plads i næste kolonne.',t=>blocksAt(t)+txt(270,221,'10 × '+da(v)+' = '+da(10*v))],
+ ['Byt tilbage igen. Værdien er den samme begge veje.',t=>blocksAt(1-t)+txt(270,221,da(10*v)+' = 10 × '+da(v))]
+]}
+
+}
+})();
+</script></html>

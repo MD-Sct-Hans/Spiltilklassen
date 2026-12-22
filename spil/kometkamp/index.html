@@ -59,7 +59,47 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 .pad-field.triggered .pad-ring{fill:#4a8d83;stroke:#e5fff2;stroke-width:4}
 @media(max-height:360px){#rules h2{font-size:18px}#rules p,#rules .hintlist{font-size:12px}#rules .hintlist{gap:3px}}
 #launchArt.at-edge .hint-gesture{display:none}
-</style></head>
+</style><style id="phaseD">.scene-sparks{position:fixed;pointer-events:none;z-index:6;width:0;height:0}
+.scene-sparks i{position:absolute;width:7px;height:7px;border-radius:1px;opacity:0;pointer-events:none}
+.scenery-d,.scenery-d *{pointer-events:none;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+ .fx-glint{animation:glow-d 2s ease-in-out 2;transform-box:fill-box;transform-origin:center}
+ @keyframes glow-d{0%,100%{opacity:.42}55%{opacity:1;transform:scale(1.16)}}
+}
+@media(forced-colors:active){.scenery-d,.scene-sparks{display:none!important}}
+
+
+#board .fx-comet{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){#board .fx-comet{animation:driftD 4.5s ease-in-out}@keyframes driftD{50%{transform:translate(14px,-5px) rotate(3deg)}}}
+</style><script>const sceneFX=(()=>{
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ const active=new Set();
+ quiet.addEventListener('change',()=>{if(quiet.matches)for(const a of active)a.cancel()});
+ function play(node,frames,ms=500,delay=0){
+  if(!node||quiet.matches||document.hidden||!node.animate)return;
+  const a=node.animate(frames,{duration:ms,delay,easing:'ease-out',id:'scene-effect'});
+  active.add(a);a.onfinish=a.oncancel=()=>active.delete(a)
+ }
+ function focus(node,ok){
+  if(!node)return;
+  play(node,[{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 0 4px '+(ok?'#69e7c2':'#ffb280'),offset:.23},{boxShadow:'0 0 0 9px transparent'}],700)
+ }
+ function sparks(node,color,amount=9){
+  if(!node||quiet.matches||document.hidden)return;
+  const r=node.getBoundingClientRect();if(!r.width||!r.height)return;
+  const layer=document.createElement('div');layer.className='scene-sparks';layer.setAttribute('aria-hidden','true');
+  layer.style.left=r.left+r.width/2+'px';layer.style.top=r.top+r.height/2+'px';document.body.append(layer);
+  for(let n=0;n<amount;n++){
+   const a=2*Math.PI*n/amount,dx=Math.cos(a),dy=Math.sin(a);
+   const p=document.createElement('i');p.style.background=n%2?color:'#ffd56e';layer.append(p);
+   const at=f=>'translate('+dx*(r.width*.52+f)+'px,'+dy*(r.height*.52+f)+'px) rotate('+(a*57.3+f*2)+'deg)';
+   play(p,[{transform:at(0),opacity:0},{transform:at(7),opacity:1,offset:.24},{transform:at(24+n%3*8),opacity:0}],610,n%3*33)
+  }
+  setTimeout(()=>layer.remove(),780)
+ }
+ return {play,focus,sparks}
+})();
+</script></head>
 <body>
 <header><h1><span class="titlemark" aria-hidden="true">✦</span> Kometkamp</h1><div class="tools"><select id="length" aria-label="Kast pr. hold"><option value="5">5 kast</option><option value="8">8 kast</option><option value="12">12 kast</option></select><button id="info" type="button">Sådan spilles</button><button id="restart" type="button" aria-label="Start ny kamp" title="Start ny kamp">↺</button><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
 <div class="hud" aria-label="Pointtavle"><div class="team sun" id="team0"><span>☀ Sol</span><strong id="score0">0</strong><span id="boost0" class="boost" hidden>×2 på næste</span></div><div class="turnbox"><strong id="turn">Sol kaster</strong><small id="round">Runde 1 af 5</small></div><div class="team moon" id="team1"><span>☾ Måne</span><strong id="score1">0</strong><span id="boost1" class="boost" hidden>×2 på næste</span></div></div>
@@ -75,7 +115,12 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 <rect width="1000" height="520" rx="18" fill="url(#space)"/>
 <ellipse cx="695" cy="234" rx="480" ry="296" fill="url(#nebula)" transform="rotate(-13 695 234)"/>
 <path d="M10 403Q258 375 427 254Q659 88 996 110M11 448Q294 382 459 278Q650 148 1000 140" fill="none" stroke="#9eb1ee" stroke-opacity=".09" stroke-width="21"/>
-<rect width="1000" height="520" fill="url(#grid)" rx="18"/><g id="scenery" aria-hidden="true"></g>
+<rect width="1000" height="520" fill="url(#grid)" rx="18"/><g class="scenery-d" aria-hidden="true">
+<defs><radialGradient id="planetD" cx=".28" cy=".2" r=".82"><stop stop-color="#eed4ad"/><stop offset=".45" stop-color="#bb89b7"/><stop offset="1" stop-color="#452c71"/></radialGradient></defs>
+<circle cx="91" cy="37" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="408" cy="90" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="725" cy="143" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="42" cy="196" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="359" cy="249" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="676" cy="302" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="993" cy="355" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="310" cy="408" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="627" cy="461" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="944" cy="4" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="261" cy="57" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="578" cy="110" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="895" cy="163" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="212" cy="216" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="529" cy="269" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="846" cy="322" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="163" cy="375" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="480" cy="428" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="797" cy="481" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="114" cy="24" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="431" cy="77" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="748" cy="130" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="65" cy="183" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="382" cy="236" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="699" cy="289" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="16" cy="342" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="333" cy="395" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="650" cy="448" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="967" cy="501" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="284" cy="44" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><circle cx="601" cy="97" r="1" fill="#f7fcff" opacity="0.45999999999999996"/><circle cx="918" cy="150" r="1" fill="#f7fcff" opacity="0.58"/><circle cx="235" cy="203" r="2" fill="#f7fcff" opacity="0.22"/><circle cx="552" cy="256" r="1" fill="#f7fcff" opacity="0.33999999999999997"/><g opacity=".82" id="planetGroupD" transform="translate(108 78) rotate(-19)">
+<g class="fx-comet"><ellipse rx="78" ry="15" stroke="#c2cffb" stroke-width="5" fill="none"/><circle r="39" fill="url(#planetD)"/><path d="M-36 -14 Q-6 -4 36 -14M-39 -2Q-8 9 39 -2" stroke="#efbcad" opacity=".48" fill="none" stroke-width="5"/><path d="M-78 0a78 15 0 0 0 156 0" fill="none" stroke="#d3ddff" stroke-width="5"/></g></g>
+<g class="fx-glint"><path class="needle" transform="translate(263 65)" d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10" fill="#ffe8b5"/><path class="needle" transform="translate(647 62)" d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7" fill="white"/><path class="needle" transform="translate(52 392)" d="M0 -9 Q1 -1 9 0 Q1 1 0 9 Q-1 1 -9 0 Q-1 -1 0 -9" fill="white"/></g>
+<g id="satGroupD" transform="translate(154 441) rotate(-18)" opacity=".72"><rect x="-26" y="-13" width="52" height="26" rx="8" fill="#f2bc68" stroke="#ffe0a2" stroke-width="3"/><path d="M-6 -13L-18 -32M4 -13L23 -35" stroke="#d8eaff" stroke-width="3"/><circle cx="23" cy="-35" r="4" fill="#fdf1a0"/><g transform="scale(-1 1)"><path d="M25 0H42" stroke="#c9dbed" stroke-width="5"/><path d="M38 -15H90V15H38Z" fill="#3e65a5" stroke="#a1d5ff" stroke-width="2"/><path d="M51 -14V14M64 -14V14M77 -14V14M38 0H90" stroke="#84ace4"/></g><g transform="scale(1 1)"><path d="M25 0H42" stroke="#c9dbed" stroke-width="5"/><path d="M38 -15H90V15H38Z" fill="#3e65a5" stroke="#a1d5ff" stroke-width="2"/><path d="M51 -14V14M64 -14V14M77 -14V14M38 0H90" stroke="#84ace4"/></g></g></g><g id="scenery" aria-hidden="true"></g>
 
 <g aria-hidden="true"><text x="982" y="45" text-anchor="end" fill="#c6d8ff" font-size="17" font-weight="850" letter-spacing="3">MÅLFELTER</text></g>
 <g id="launchArt" aria-hidden="true">
@@ -248,7 +293,7 @@ function dimensions(){
  if(!board.clientWidth||!board.clientHeight)return;
  const ratio=(board.clientWidth/1000)/(board.clientHeight/520);
  shapeX=ratio>1.3?1.3/ratio:1;
- shapeY=ratio<.77?ratio/.77:1;
+ shapeY=ratio<.77?ratio/.77:1;document.getElementById('planetGroupD').setAttribute('transform','translate(108 78) scale('+shapeX+' '+shapeY+') rotate(-19)');document.getElementById('satGroupD').setAttribute('transform','translate(154 441) scale('+shapeX+' '+shapeY+') rotate(-18)');
  for(const f of fields){
   $('fields').querySelector('[data-field="'+f.id+'"]')?.setAttribute('transform','translate('+f.x+' '+f.y+') scale('+shapeX+' '+shapeY+')');
  }
@@ -390,6 +435,12 @@ function settle(dest,banked=false,pads=[]){
  phase=over?'over':'ready';resetBall();updateHUD();
  const px=clamp(dest.x,59,941),py=clamp(dest.y,57,466);
  $('impact').innerHTML=`<circle cx="${px}" cy="${py}" r="22" stroke="${hit?.rim||'#b9c9e8'}" stroke-width="3" fill="none"/><text x="${px}" y="${py-24}" text-anchor="middle" font-size="27" font-weight="950" paint-order="stroke" stroke="#211935" stroke-width="4" fill="#fff2b7">${loss?'−'+loss:gain?'+'+gain:'0'}</text>`;
+ const ring=$('impact').querySelector('circle');
+ ring.setAttribute('stroke',loss?'#ff9b9b':gain?'#9ffacf':'#eee5ff');
+ ring.style.transformBox='fill-box';ring.style.transformOrigin='center';
+ sceneFX.play(ring,[{transform:'scale(.42)',opacity:1},{transform:'scale(2.4)',opacity:0}],610);
+ sceneFX.play($('impact').querySelector('text'),[{transform:'translateY(9px)'},{transform:'translateY(-6px)',offset:.55},{transform:'none'}],500);
+ if(gain){sceneFX.sparks($('score'+player),'#7af7f1');sceneFX.focus($('score'+player),true)}
  status(teams[player].name+': '+verbal);
  if(over){
   const winner=score[0]===score[1]?null:score[0]>score[1]?teams[0]:teams[1];

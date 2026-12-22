@@ -343,4 +343,94 @@ const full=$('full');full.hidden=!document.documentElement.requestFullscreen;
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{showMessage('Fuld skærm er ikke tilgængelig her.')}};
 document.addEventListener('fullscreenchange',()=>{let t=document.fullscreenElement?'Forlad fuld skærm':'Fuld skærm';full.title=t;full.setAttribute('aria-label',t)});
 decor();reset();
+</script><style>body #showStepsC{display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:5px;border:1px solid #18596a;border-radius:22px;background:#075e61;color:#fff;padding:6px 12px;min-height:38px;min-width:40px;font:bold 14px/1.1 system-ui;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#showStepsC span:first-child{color:#ffdc81;display:inline}
+#stepsC{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,620px);height:fit-content;max-height:96dvh;padding:clamp(10px,2.4vmin,22px);border:0;border-radius:22px;background:#fffdf6;color:#153d50;box-shadow:0 20px 70px #112c4355;overflow:auto;font:17px/1.36 system-ui;text-align:left}
+#stepsC:not([open]){display:none!important}
+#stepsC::backdrop{background:#102c40aa;backdrop-filter:blur(3px)}
+#stepsC .guideTop,#stepsC .guideFoot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#stepsC .guideTop{font-size:13px;font-weight:850;letter-spacing:1.6px;color:#09635b}
+#stepsC h2{color:#153d50;font:bold clamp(19px,3.8vmin,27px)/1.13 system-ui;margin:0 0 12px}
+#stepsC svg{display:block;width:100%;height:auto;max-height:46dvh;border-radius:14px;background:linear-gradient(150deg,#edf8f7,#f6f1dc);font-family:system-ui}
+#stepsC p{color:#153d50;font:600 clamp(16px,2.5vmin,20px)/1.35 system-ui;margin:12px 0;min-height:2.7em}
+#stepsC button{font:700 clamp(12px,2.4vmin,16px)/1.1 system-ui;min-width:42px;min-height:44px;cursor:pointer;padding:7px 12px;color:#154050;background:#e2eee9;border:1px solid #c1d9d4;border-radius:13px;touch-action:manipulation}
+#stepsC .guideFoot button:last-child{background:#066e63;color:white;border-color:#066e63}
+#stepsC button:disabled{opacity:.48;cursor:default}
+#stepsC button:focus-visible,#showStepsC:focus-visible{outline:3px solid #d4791b;outline-offset:1px}
+@media(max-width:980px),(max-height:480px){body #showStepsC{padding:4px;min-width:36px;min-height:35px;font-size:15px}body #showStepsC span:last-child{display:none}}
+@media(max-width:420px){#stepsC button{padding-inline:6px}}
+@media(max-height:500px) and (min-width:560px){#stepsC[open]{display:grid;grid-template-columns:52% 1fr;width:min(96vw,860px);gap:6px 14px;align-items:center}#stepsC svg{grid-column:1;grid-row:1/5;max-height:78dvh}#stepsC .guideTop,#stepsC h2,#stepsC p,#stepsC .guideFoot{grid-column:2;margin:0}#stepsC button{padding-inline:6px}}
+</style><script>(()=>{
+const button=document.createElement('button');
+button.id='showStepsC';button.type='button';button.title='Vis trin';button.setAttribute('aria-label','Vis trin');button.innerHTML='<span aria-hidden="true">▶</span><span> Vis trin</span>';
+const host=document.querySelector('header .tools');
+host.append(button);
+const dialog=document.createElement('dialog');
+dialog.id='stepsC';dialog.setAttribute('aria-labelledby','stepHeadingC');
+dialog.innerHTML='<div class="guideTop"><span id="stepIndexC"></span><button aria-label="Luk hjælp" type="button" id="stepCloseC">✕</button></div><h2 id="stepHeadingC"></h2><svg viewBox="0 0 540 252" aria-hidden="true"></svg><p aria-live="polite"></p><div class="guideFoot"><button type="button">← Tilbage</button><button type="button">↻ Gentag</button><button type="button">Næste →</button></div>';
+document.body.append(dialog);
+const [exit,back,replay,next]=dialog.querySelectorAll('button'),svg=dialog.querySelector('svg'),note=dialog.querySelector('p');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let pos=0,frame=0,lesson;
+function play(){
+ cancelAnimationFrame(frame);
+ const [caption,draw]=lesson.steps[pos];
+ note.textContent=caption;dialog.querySelector('#stepIndexC').textContent='TRIN '+(pos+1)+' AF '+lesson.steps.length;
+ back.disabled=pos===0;next.textContent=pos===lesson.steps.length-1?'Prøv selv':'Næste →';
+ const start=performance.now();
+ function paint(now){
+ const t=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/1550));
+ svg.innerHTML=draw(t);
+ if(t<1)frame=requestAnimationFrame(paint)
+ }
+ paint(start)
+}
+button.addEventListener('click',()=>{
+ lesson=makeLesson();pos=0;
+ dialog.querySelector('h2').textContent=lesson.title;
+ dialog.showModal();play();next.focus()
+});
+exit.onclick=()=>dialog.close();back.onclick=()=>{if(pos>0){pos--;play()}};
+replay.onclick=play;next.onclick=()=>{if(pos===lesson.steps.length-1)dialog.close();else{pos++;play()}};
+dialog.onclose=()=>{cancelAnimationFrame(frame);button.focus({preventScroll:true})};
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+const ink='#153d50',sea='#08796e',gold='#ffc858',rust='#a44522',ice='#d4eee6';
+const line=(x,y,u,v,c=ink,w=4)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const dot=(x,y,r,c=gold,edge=ink,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+const box=(x,y,w,h,c=ice,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const txt=(x,y,s,size=21,c=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+c+'" font-weight="750">'+s+'</text>';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>.5-.5*Math.cos(Math.PI*clamp(t));
+const shift=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const grid=(x,y,w,h,n)=>many(w+1,i=>line(x+i*n,y,x+i*n,y+h*n,'#accacb',1.5))+many(h+1,i=>line(x,y+i*n,x+w*n,y+i*n,'#accacb',1.5));
+const da=n=>n.toLocaleString('da-DK');
+function makeLesson(){
+const closed=isClosed(path);
+const example=[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[2,2],[1,2],[0,2],[0,1],[0,0]];
+const pts=closed?path:example,cells=cellsOf(pts);
+const w=Math.max(...pts.map(p=>p[0])),h=Math.max(...pts.map(p=>p[1])),size=Math.min(65,205/Math.max(w,h));
+const x=170-w*size/2,y=126+h*size/2;
+function farm(progress,fill){
+ return grid(x,y-h*size,w,h,size)+many(Math.ceil(cells.length*fill),i=>box(x+cells[i][0]*size+2,y-(cells[i][1]+1)*size+2,size-4,size-4,'#91d5a5',3))+
+ many(pts.length-1,i=>{
+ const [a,b]=pts[i],[c,d]=pts[i+1],p=clamp(progress*(pts.length-1)-i);
+ return p?line(x+a*size,y-b*size,x+(a+(c-a)*p)*size,y-(b+(d-b)*p)*size,'#8a4925',5)+dot(x+a*size,y-b*size,4,gold):''
+ })+txt(421,95,'Hegn',22,rust)+txt(421,122,'meter (m)',18)+txt(421,165,'Areal',22,sea)+txt(421,192,'kvadratmeter',17)+txt(421,214,'(m²)',17)
+}
+const steps=[
+ ['Følg hegnet. Hvert lille stykke mellem to stolper er 1 meter.',t=>farm(t,0)],
+ ['Slut hegnet ved startpunktet. Nu er folden lukket.',()=>farm(1,0)],
+ ['Tæl felterne indenfor. Hvert felt er 1 m².',t=>farm(1,t)]
+];
+if(!closed&&phase==='build'){
+ const [x0,y0]=path.at(-1),options=neighbors([x0,y0]).filter(canPlace);
+ steps.unshift([options.length?'Din fold • Fra den gule stolpe kan du gå én meter til en grøn prik.':'Din fold • Prøv at fortryde et stykke hegn.',t=>
+ grid(162,18,9,9,24)+path.slice(1).map(([x,y],j)=>line(162+path[j][0]*24,234-path[j][1]*24,162+x*24,234-y*24,rust)).join('')+
+ options.map(([x,y])=>dot(162+x*24,234-y*24,5+3*ease(t),sea)).join('')+dot(162+x0*24,234-y0*24,7,gold)]);
+ steps[1][0]='Eksempel • Følg hegnet. Hvert lille stykke er 1 meter.'
+}
+return {title:closed?'Undersøg din fold':'Hegn og areal',steps}
+
+}
+})();
 </script></body></html>

@@ -361,4 +361,20 @@ body.editing #notice:not(:empty){flex:none;margin:0 0 4px;padding:3px 8px;backgr
 </style><style>
 #editor .je-actions #remove,#editor .je-actions #add{min-height:44px;min-width:44px;flex-shrink:0}#editor .je-actions #remove{font-size:22px;margin-left:4px}
 @media(max-width:720px){#editor .je-actions{flex-wrap:wrap;align-items:center}}
+</style><style id="fase3b">@media screen{
+@media(min-height:600px){body #full,body .ks-controls :is(#undo,#print,#full),body #machine .machine-actions :is(#hearPicture,#hearSentence){min-height:42px!important}}
+button,select,summary,a[href]{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible,a[href]:focus-visible,[role=button]:focus-visible{outline:3px solid #0963ad;outline-offset:1px;box-shadow:0 0 0 4px white}
+button:enabled:active{filter:brightness(.91)}
+}
+
+@media(min-width:760px) and (min-height:380px) and (max-height:540px){body header nav button,body #start,body #openEditorTools{min-height:40px;min-width:40px}body #editor .je-actions button{min-height:36px}}
+@media screen and (min-height:640px){
+body header :is(button,a),body #editor :is(select,button:not(.tile),input:not([type=checkbox])){min-height:40px;min-width:40px}
+body header a{display:inline-flex;align-items:center}
+body #autoBankShare{width:24px;height:24px}
+body #editor label:has(#autoBankShare){min-height:36px}
+body #editor .je-picker{height:auto}
+}
+@media(max-width:520px){body header nav button{padding-inline:7px}body #editor .je-actions button{padding-inline:5px}}
 </style></html>

@@ -118,4 +118,87 @@ $('listen').onclick=()=>{let text='Klokken er '+say(mode===2?goal:t);if(!window.
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{ $('message').textContent='Fuld skærm er ikke tilgængelig her.' }};
 document.addEventListener('fullscreenchange',()=>{let s=document.fullscreenElement?'Forlad fuld skærm':'Fuld skærm';full.title=s;full.setAttribute('aria-label',s)});
 start(0)
+</script><style>body #showStepsC{display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:5px;border:1px solid #18596a;border-radius:22px;background:#075e61;color:#fff;padding:6px 12px;min-height:38px;min-width:40px;font:bold 14px/1.1 system-ui;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#showStepsC span:first-child{color:#ffdc81;display:inline}
+#stepsC{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,620px);height:fit-content;max-height:96dvh;padding:clamp(10px,2.4vmin,22px);border:0;border-radius:22px;background:#fffdf6;color:#153d50;box-shadow:0 20px 70px #112c4355;overflow:auto;font:17px/1.36 system-ui;text-align:left}
+#stepsC:not([open]){display:none!important}
+#stepsC::backdrop{background:#102c40aa;backdrop-filter:blur(3px)}
+#stepsC .guideTop,#stepsC .guideFoot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#stepsC .guideTop{font-size:13px;font-weight:850;letter-spacing:1.6px;color:#09635b}
+#stepsC h2{color:#153d50;font:bold clamp(19px,3.8vmin,27px)/1.13 system-ui;margin:0 0 12px}
+#stepsC svg{display:block;width:100%;height:auto;max-height:46dvh;border-radius:14px;background:linear-gradient(150deg,#edf8f7,#f6f1dc);font-family:system-ui}
+#stepsC p{color:#153d50;font:600 clamp(16px,2.5vmin,20px)/1.35 system-ui;margin:12px 0;min-height:2.7em}
+#stepsC button{font:700 clamp(12px,2.4vmin,16px)/1.1 system-ui;min-width:42px;min-height:44px;cursor:pointer;padding:7px 12px;color:#154050;background:#e2eee9;border:1px solid #c1d9d4;border-radius:13px;touch-action:manipulation}
+#stepsC .guideFoot button:last-child{background:#066e63;color:white;border-color:#066e63}
+#stepsC button:disabled{opacity:.48;cursor:default}
+#stepsC button:focus-visible,#showStepsC:focus-visible{outline:3px solid #d4791b;outline-offset:1px}
+@media(max-width:980px),(max-height:480px){body #showStepsC{padding:4px;min-width:36px;min-height:35px;font-size:15px}body #showStepsC span:last-child{display:none}}
+@media(max-width:420px){#stepsC button{padding-inline:6px}}
+@media(max-height:500px) and (min-width:560px){#stepsC[open]{display:grid;grid-template-columns:52% 1fr;width:min(96vw,860px);gap:6px 14px;align-items:center}#stepsC svg{grid-column:1;grid-row:1/5;max-height:78dvh}#stepsC .guideTop,#stepsC h2,#stepsC p,#stepsC .guideFoot{grid-column:2;margin:0}#stepsC button{padding-inline:6px}}
+</style><script>(()=>{
+const button=document.createElement('button');
+button.id='showStepsC';button.type='button';button.title='Vis trin';button.setAttribute('aria-label','Vis trin');button.innerHTML='<span aria-hidden="true">▶</span><span> Vis trin</span>';
+const host=document.querySelector('header .top-controls');
+host.append(button);
+const dialog=document.createElement('dialog');
+dialog.id='stepsC';dialog.setAttribute('aria-labelledby','stepHeadingC');
+dialog.innerHTML='<div class="guideTop"><span id="stepIndexC"></span><button aria-label="Luk hjælp" type="button" id="stepCloseC">✕</button></div><h2 id="stepHeadingC"></h2><svg viewBox="0 0 540 252" aria-hidden="true"></svg><p aria-live="polite"></p><div class="guideFoot"><button type="button">← Tilbage</button><button type="button">↻ Gentag</button><button type="button">Næste →</button></div>';
+document.body.append(dialog);
+const [exit,back,replay,next]=dialog.querySelectorAll('button'),svg=dialog.querySelector('svg'),note=dialog.querySelector('p');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let pos=0,frame=0,lesson;
+function play(){
+ cancelAnimationFrame(frame);
+ const [caption,draw]=lesson.steps[pos];
+ note.textContent=caption;dialog.querySelector('#stepIndexC').textContent='TRIN '+(pos+1)+' AF '+lesson.steps.length;
+ back.disabled=pos===0;next.textContent=pos===lesson.steps.length-1?'Prøv selv':'Næste →';
+ const start=performance.now();
+ function paint(now){
+ const t=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/1550));
+ svg.innerHTML=draw(t);
+ if(t<1)frame=requestAnimationFrame(paint)
+ }
+ paint(start)
+}
+button.addEventListener('click',()=>{
+ lesson=makeLesson();pos=0;
+ dialog.querySelector('h2').textContent=lesson.title;
+ dialog.showModal();play();next.focus()
+});
+exit.onclick=()=>dialog.close();back.onclick=()=>{if(pos>0){pos--;play()}};
+replay.onclick=play;next.onclick=()=>{if(pos===lesson.steps.length-1)dialog.close();else{pos++;play()}};
+dialog.onclose=()=>{cancelAnimationFrame(frame);button.focus({preventScroll:true})};
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+const ink='#153d50',sea='#08796e',gold='#ffc858',rust='#a44522',ice='#d4eee6';
+const line=(x,y,u,v,c=ink,w=4)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const dot=(x,y,r,c=gold,edge=ink,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+const box=(x,y,w,h,c=ice,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const txt=(x,y,s,size=21,c=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+c+'" font-weight="750">'+s+'</text>';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>.5-.5*Math.cos(Math.PI*clamp(t));
+const shift=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const grid=(x,y,w,h,n)=>many(w+1,i=>line(x+i*n,y,x+i*n,y+h*n,'#accacb',1.5))+many(h+1,i=>line(x,y+i*n,x+w*n,y+i*n,'#accacb',1.5));
+const da=n=>n.toLocaleString('da-DK');
+function makeLesson(){
+const time=mode===2?goal:t;
+const dial=(m,hour,minute)=>{
+ const point=(v,r)=>[270+r*Math.sin(v*Math.PI/30),126-r*Math.cos(v*Math.PI/30)];
+ return dot(270,126,118,'#fffdf3',ink,5)+many(60,k=>line(...point(k,109),...point(k,k%5?105:99),ink,k%5?1:3))+
+ many(12,k=>{const [x,y]=point(k*5,85);return txt(x,y+7,k||12,20)})+
+ line(270,126,...point(m/12,56),hour?rust:'#aec0c3',9)+line(270,126,...point(m,94),minute?sea:'#aec0c3',6)+dot(270,126,7)
+};
+const base=time-time%60;
+if(mode===3)return {title:'Hvor lang tid går der?',steps:[
+ ['Find starttiden. Se på begge visere.',()=>dial(t,true,true)],
+ ['Følg minutviseren. Hver hel omgang er én time.',p=>dial(t+goal*p,true,true)+txt(65,120,Math.floor(goal*p/60)+' omg.',18)],
+ ['Tæl hele timer og de sidste minutter hver for sig.',()=>dial(t+goal,true,true)]
+]};
+return {title:mode===2?'Stil viserne':'Læs viserne',steps:[
+ ['Den korte viser peger på timen eller er på vej mod den næste.',p=>dial(time-60+60*ease(p),true,false)+txt(67,117,'Timer',21,rust)],
+ ['Den lange viser tæller minutter fra 12. Der er fem minutter mellem to tal.',p=>dial(base+(time%60)*p,false,true)+txt(65,117,'Minutter',20,sea)],
+ [mode===2?'Sæt først timerne. Justér så minutterne.':'Se på begge visere. Hvilket timetal er den korte nået til?',()=>dial(time,true,true)]
+]}
+
+}
+})();
 </script></body></html>

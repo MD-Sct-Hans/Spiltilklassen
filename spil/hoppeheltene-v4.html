@@ -36,4 +36,96 @@ body main .panel svg#board{grid-area:1/1/5/2;height:100%!important;width:100%;mi
 .panel .controls:last-child{grid-row:4}.panel .controls button{padding:4px 7px;min-height:36px}
 .panel #answerControls{font-size:12px;gap:1px}.panel .answer-buttons button{padding:1px;min-height:29px;font-size:12px}
 }
-</style></html>
+</style><style>body #showStepsC{display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:5px;border:1px solid #18596a;border-radius:22px;background:#075e61;color:#fff;padding:6px 12px;min-height:38px;min-width:40px;font:bold 14px/1.1 system-ui;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#showStepsC span:first-child{color:#ffdc81;display:inline}
+#stepsC{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,620px);height:fit-content;max-height:96dvh;padding:clamp(10px,2.4vmin,22px);border:0;border-radius:22px;background:#fffdf6;color:#153d50;box-shadow:0 20px 70px #112c4355;overflow:auto;font:17px/1.36 system-ui;text-align:left}
+#stepsC:not([open]){display:none!important}
+#stepsC::backdrop{background:#102c40aa;backdrop-filter:blur(3px)}
+#stepsC .guideTop,#stepsC .guideFoot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#stepsC .guideTop{font-size:13px;font-weight:850;letter-spacing:1.6px;color:#09635b}
+#stepsC h2{color:#153d50;font:bold clamp(19px,3.8vmin,27px)/1.13 system-ui;margin:0 0 12px}
+#stepsC svg{display:block;width:100%;height:auto;max-height:46dvh;border-radius:14px;background:linear-gradient(150deg,#edf8f7,#f6f1dc);font-family:system-ui}
+#stepsC p{color:#153d50;font:600 clamp(16px,2.5vmin,20px)/1.35 system-ui;margin:12px 0;min-height:2.7em}
+#stepsC button{font:700 clamp(12px,2.4vmin,16px)/1.1 system-ui;min-width:42px;min-height:44px;cursor:pointer;padding:7px 12px;color:#154050;background:#e2eee9;border:1px solid #c1d9d4;border-radius:13px;touch-action:manipulation}
+#stepsC .guideFoot button:last-child{background:#066e63;color:white;border-color:#066e63}
+#stepsC button:disabled{opacity:.48;cursor:default}
+#stepsC button:focus-visible,#showStepsC:focus-visible{outline:3px solid #d4791b;outline-offset:1px}
+@media(max-width:980px),(max-height:480px){body #showStepsC{padding:4px;min-width:36px;min-height:35px;font-size:15px}body #showStepsC span:last-child{display:none}}
+@media(max-width:420px){#stepsC button{padding-inline:6px}}
+@media(max-height:500px) and (min-width:560px){#stepsC[open]{display:grid;grid-template-columns:52% 1fr;width:min(96vw,860px);gap:6px 14px;align-items:center}#stepsC svg{grid-column:1;grid-row:1/5;max-height:78dvh}#stepsC .guideTop,#stepsC h2,#stepsC p,#stepsC .guideFoot{grid-column:2;margin:0}#stepsC button{padding-inline:6px}}
+</style><script>(()=>{
+const button=document.createElement('button');
+button.id='showStepsC';button.type='button';button.title='Vis trin';button.setAttribute('aria-label','Vis trin');button.innerHTML='<span aria-hidden="true">▶</span><span> Vis trin</span>';
+const host=document.querySelector('header .ks-controls');
+host.append(button);
+const dialog=document.createElement('dialog');
+dialog.id='stepsC';dialog.setAttribute('aria-labelledby','stepHeadingC');
+dialog.innerHTML='<div class="guideTop"><span id="stepIndexC"></span><button aria-label="Luk hjælp" type="button" id="stepCloseC">✕</button></div><h2 id="stepHeadingC"></h2><svg viewBox="0 0 540 252" aria-hidden="true"></svg><p aria-live="polite"></p><div class="guideFoot"><button type="button">← Tilbage</button><button type="button">↻ Gentag</button><button type="button">Næste →</button></div>';
+document.body.append(dialog);
+const [exit,back,replay,next]=dialog.querySelectorAll('button'),svg=dialog.querySelector('svg'),note=dialog.querySelector('p');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let pos=0,frame=0,lesson;
+function play(){
+ cancelAnimationFrame(frame);
+ const [caption,draw]=lesson.steps[pos];
+ note.textContent=caption;dialog.querySelector('#stepIndexC').textContent='TRIN '+(pos+1)+' AF '+lesson.steps.length;
+ back.disabled=pos===0;next.textContent=pos===lesson.steps.length-1?'Prøv selv':'Næste →';
+ const start=performance.now();
+ function paint(now){
+ const t=reduce.matches?1:Math.min(1,Math.max(0,(now-start)/1550));
+ svg.innerHTML=draw(t);
+ if(t<1)frame=requestAnimationFrame(paint)
+ }
+ paint(start)
+}
+button.addEventListener('click',()=>{
+ lesson=makeLesson();pos=0;
+ dialog.querySelector('h2').textContent=lesson.title;
+ dialog.showModal();play();next.focus()
+});
+exit.onclick=()=>dialog.close();back.onclick=()=>{if(pos>0){pos--;play()}};
+replay.onclick=play;next.onclick=()=>{if(pos===lesson.steps.length-1)dialog.close();else{pos++;play()}};
+dialog.onclose=()=>{cancelAnimationFrame(frame);button.focus({preventScroll:true})};
+dialog.addEventListener('keydown',e=>e.stopPropagation());
+const ink='#153d50',sea='#08796e',gold='#ffc858',rust='#a44522',ice='#d4eee6';
+const line=(x,y,u,v,c=ink,w=4)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const dot=(x,y,r,c=gold,edge=ink,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+const box=(x,y,w,h,c=ice,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const txt=(x,y,s,size=21,c=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+c+'" font-weight="750">'+s+'</text>';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>.5-.5*Math.cos(Math.PI*clamp(t));
+const shift=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const grid=(x,y,w,h,n)=>many(w+1,i=>line(x+i*n,y,x+i*n,y+h*n,'#accacb',1.5))+many(h+1,i=>line(x,y+i*n,x+w*n,y+i*n,'#accacb',1.5));
+const da=n=>n.toLocaleString('da-DK');
+function makeLesson(){
+const motion={shape,sx,sy,dx,dy,level};
+const poly=(p,c)=>'<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+c+'" stroke="'+ink+'" stroke-width="2.5"/>';
+if(motion.vertices){
+ const {vertices,center,target}=motion;
+ const angle=target,rel=vertices.map(([x,y])=>[(x-center[0])*.58,(y-center[1])*.58]);
+ const frame=(a,path)=>{
+ const rad=a*Math.PI/180,pt=([x,y])=>[x*Math.cos(rad)-y*Math.sin(rad),x*Math.sin(rad)+y*Math.cos(rad)];
+ const pts=rel.map(pt);
+ return grid(148,4,14,14,17.4)+shift(270,126,poly(rel,'#bfdadb')+
+ (path?many(24,i=>dot(...ptAt(i/24),2.6,sea,sea,0)):'')+
+ line(0,0,...pts[0],rust,3)+poly(pts,gold)+dot(...pts[0],6,'#fff')+dot(0,0,7,rust)+txt(-12,23,'P'))+
+ txt(65,118,Math.abs(angle)+'°',29)+txt(65,153,angle>0?'med uret':'mod uret',16)
+ function ptAt(f){const [x,y]=rel[0],r=rad*f;return [x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)]}
+ };
+ return {title:'Drej om punktet P',steps:[
+ ['Sæt tegnestiftens spids i P. Punktet skal stå stille.',t=>frame(0,false)+dot(270,126,18-8*t,'none',sea)],
+ ['Følg det hvide hjørne. Det holder samme afstand til P.',t=>frame(angle*ease(t),true)],
+ ['Drej '+Math.abs(angle)+'° '+(angle>0?'med uret':'mod uret')+'. Tjek hjørnerne, før du trykker figuren af.',()=>frame(angle,true)]
+ ]}
+}
+const base=shape.map(([x,y])=>[x*20,y*20]),x0=110+20*sx,y0=16+20*sy;
+const show=(x,y)=>grid(110,16,16,11,20)+shift(x0,y0,poly(base,'#c3dcdc')+line(0,0,x*20,0,rust,4)+line(x*20,0,x*20,y*20,sea,4)+shift(x*20,y*20,poly(base,'#ffc858cc'))+dot(0,0,4,rust)+dot(x*20,y*20,5,'white'));
+const steps=[['Følg det samme hjørne på figuren hele vejen.',()=>show(0,0)]];
+if(dx)steps.push(['Tæl felter mod '+(dx>0?'højre.':'venstre.'),t=>show(dx*ease(t),0)]);
+if(dy)steps.push(['Tæl felter '+(dy>0?'nedad.':'opad.'),t=>show(dx,dy*ease(t))]);
+steps.push(['Formen vender stadig samme vej. Prøv nu selv fra start.',()=>show(dx,dy)]);
+return {title:'Flyt figuren uden at dreje',steps}
+
+}
+})();
+</script></html>
