@@ -433,4 +433,161 @@ return {title:closed?'Undersøg din fold':'Hegn og areal',steps}
 
 }
 })();
-</script></body></html>
+</script><!-- KLASSEMENU --><script>
+(()=>{
+'use strict';
+const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[19,"Bygmesteren","../../","🔨","Byg folde, og undersøg areal og omkreds.","#mode","Spilform"];
+const el=name=>document.getElementById(name),all=q=>Array.from(document.querySelectorAll(q));
+const host=document.createElement('ks-start');
+document.body.append(host);
+const ui=host.attachShadow({mode:'open'});
+ui.innerHTML=`<style>:host{all:initial}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+dialog{color-scheme:light;position:fixed;inset:0;max-width:none;max-height:none;width:min(760px,94vw);margin:auto;border:0;border-radius:30px;padding:0;background:#fffdf6;color:#123850;box-shadow:0 24px 80px #001c3f59,0 6px #bcd8d7;font:600 clamp(16px,2.1vmin,20px)/1.3 system-ui;text-align:left}
+dialog::backdrop{background:radial-gradient(ellipse at 50% 20%,#2b8a9244,#02142aab),#042b4966;backdrop-filter:blur(6px)}
+.panel{display:flex;flex-direction:column;max-height:94dvh}
+header,footer,.hero,label{display:flex;align-items:center;gap:14px}
+header,footer{justify-content:space-between;padding:18px 26px;flex:none}
+header{background:#d6f1ed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 90'%3E%3Ccircle cx='490' cy='58' r='38' fill='%23ffd576'/%3E%3Cpath fill='%23fff' d='M200 45q0-15 17-11a22 22 0 0 1 43-4q21-4 23 15M530 30q0-12 15-10a15 15 0 0 1 30-2q18-4 20 12'/%3E%3Cpath fill='%2391d5bc' d='M0 85Q150 20 260 65T510 56T760 80V95H0'/%3E%3Cpath fill='%234eaa97' d='M0 54Q165 103 305 62T550 68T760 42V95H0'/%3E%3Cpath stroke='%23347479' stroke-width='3' fill='none' d='M365 32q7-2 10 5 6-7 12-4m-45-14q6 0 8 4 5-6 10-4'/%3E%3C/svg%3E") center bottom/cover;border-radius:inherit}
+button,a,select{font:inherit;color:inherit;cursor:pointer;min-height:48px;touch-action:manipulation;border:2px solid #c9dedf;border-radius:16px;background:white;padding:9px 15px}
+button,a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:750;box-shadow:0 3px #dce8e7}
+header>*{background:#ffffffed;border:none;font-size:.88em;box-shadow:0 3px #13486232}
+button:hover,a:hover{border-color:#097561;background:#edfdf7}
+:focus-visible{outline:3px solid #db7611;outline-offset:2px}
+section{padding:24px 32px 9px;overflow:auto;overscroll-behavior:contain}
+.hero span{background:#ffedbb;border-radius:25px;padding:9px;font-size:2em;line-height:1.2;transform:rotate(-6deg)}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4.2vw,37px);letter-spacing:-.04em;line-height:1.1}p{font-size:.92em;color:#476271;margin-top:5px;font-weight:500}
+h2,label span{font-size:.86em;color:#466170}h2{margin:22px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px}
+.tiles button{min-height:60px;font-size:.95em;line-height:1.2;overflow-wrap:anywhere;gap:7px}
+[aria-pressed=true]{color:white;border-color:#09665b;background:#107868!important;box-shadow:0 3px #064d46}
+[aria-pressed=true]::before{content:'✓';color:#ffdc76;font-weight:900}
+label{margin-top:18px;justify-content:space-between}
+select{max-width:76%;min-width:50%;font-size:.93em}
+footer{justify-content:center;padding-bottom:24px}
+#launch{background:#ffcb54;border-color:#f5b535;box-shadow:0 4px #ce881b;min-width:46%;min-height:54px;font-size:1.08em;color:#233c47}
+#launch:hover{background:#ffdb78}
+@media(prefers-reduced-motion:no-preference){dialog[open] .hero span{animation:appear .38s ease-out}@keyframes appear{from{transform:translateY(7px) rotate(-17deg)}to{transform:rotate(-6deg)}}}
+@media(min-width:601px){.settings:has(#second:not([hidden])){display:grid;grid-template-columns:1.35fr 1fr;gap:12px}.settings label{min-width:0;gap:5px}.settings select{min-width:0}}
+@media(max-width:600px){
+dialog{border-radius:20px}header,section,footer{padding:14px}section{padding-bottom:5px}.hero{gap:10px}.hero span{font-size:1.5em;border-radius:14px}
+.tiles{grid-template-columns:1fr 1fr;gap:9px}.tiles button{min-height:54px;padding:8px 5px}h2{margin:16px 0 8px}button,a,select{padding:7px 10px;border-radius:12px}footer{padding-bottom:18px}}
+@media(max-height:560px) and (min-width:601px){
+header,footer{padding:6px 16px}footer{padding-bottom:10px}section{padding:6px 18px}.hero span,p,h2{display:none}h1{font-size:21px;margin:0 0 7px}.tiles{gap:7px;grid-template-columns:repeat(4,1fr)}.tiles button,button,a,select,#launch{min-height:41px;padding:5px 8px;font-size:15px}label{margin-top:8px}.tiles:has(:only-child),.tiles:has(:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}.tiles:has(:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+</style>
+<dialog aria-labelledby="name">
+ <div class="panel">
+ <header><a id="back" aria-label="Tilbage til alle spil">← Tilbage</a><button id="screen">⛶ Fuld skærm</button></header>
+ <section>
+ <div class="hero"><span aria-hidden="true">${icon}</span><div><h1 id="name"></h1><p></p></div></div>
+ <div class="choices"><h2></h2><div class="tiles" role="group"></div></div>
+ <div class="settings"><label hidden><span></span><select></select></label>
+ <label hidden id="second"><span></span><select></select></label></div>
+ </section>
+ <footer><button id="resume">Fortsæt</button><button id="launch">Start spil →</button></footer>
+ </div>
+</dialog>`;
+const q=s=>ui.querySelector(s),box=q('dialog'),grid=q('.tiles'),resume=q('#resume'),launch=q('#launch'),option=q('select');
+q('h1').textContent=title;q('p').textContent=hint;q('h2').textContent=label;
+grid.setAttribute('aria-label',label);
+q('#back').href=root+(location.protocol==='file:'?'Spilmenu.html':'index.html#spillene');
+const screen=q('#screen');
+function updateScreen(){screen.hidden=!document.fullscreenEnabled;screen.textContent=document.fullscreenElement?'⛶ Luk fuld skærm':'⛶ Fuld skærm'}
+screen.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{screen.textContent='Ikke tilgængelig'}};
+document.addEventListener('fullscreenchange',updateScreen);
+const dock={1:'.language-toolbar',5:'nav.ks-top .ks-tools',8:'header nav',10:'.ks-tools',13:'.top .tools',15:'header .ks-tools',24:'header',25:'.top-tools'};
+const buttons=[];
+function addButton(parent,old){
+ const item=document.createElement('ks-retur');
+ item.style.cssText='display:inline-flex;flex:none;vertical-align:middle;align-self:center;line-height:1';
+ const shadow=item.attachShadow({mode:'open'});
+ shadow.innerHTML=`<style>button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:42px;padding:0 12px;border:1px solid #ffffff99;border-radius:14px;background:#113d55;color:white;box-shadow:0 2px 0 #092a40;font:700 15px system-ui;cursor:pointer;touch-action:manipulation}button:hover{background:#146664}button:focus-visible{outline:3px solid orange}svg{width:18px;height:18px}@media(max-width:980px),(max-height:510px){button{flex-direction:column;gap:1px;padding:2px 3px;font-size:11px;line-height:13px}svg{width:16px;height:16px}}</style><button aria-label="Menu" title="Menu" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect width="8" height="8" rx="2"/><rect x="12" width="8" height="8" rx="2"/><rect y="12" width="8" height="8" rx="2"/><rect x="12" y="12" width="8" height="8" rx="2"/></svg><span>Menu</span></button>`;
+ const b=shadow.querySelector('button');b.onclick=e=>{e.stopPropagation();openMenu()};buttons.push(b);
+ if(old){old.before(item);old.style.setProperty('display','none','important')}
+ else parent.append(item);
+}
+const full=document.querySelector('button#full,button#fullBtn,button#fullscreen,button#fullscreenBtn');
+if(dock[id])addButton(document.querySelector(dock[id]));
+if(!dock[id]||id===8)addButton(null,full);
+let playing=false,selected=0,original,targets,source,pauseAt;
+const second=id===13?'teamCount':id===23?'level':null;
+function choose(index){
+ selected=index;
+ [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+ q('label').hidden=!extra||(id===15&&index===1)||(id===23&&index===0);
+ q('#second').hidden=!second||(id===23&&index===0);
+}
+function openMenu(){
+ if(box.open)return;
+ if(playing&&[22,23].includes(id)&&s.phase==='work'){
+ pauseAt=performance.now();document.documentElement.setAttribute('data-robotpause','');
+ }
+ if(playing&&id===21)roundClock.stop();
+ if(playing&&[1,24,25].includes(id))window.speechSynthesis?.cancel();
+ updateScreen();resume.hidden=!playing;
+ const nodes=selector?all(selector):[];
+ source=nodes[0]?.tagName==='SELECT'?nodes[0]:null;
+ targets=source?[...source.options]:nodes;
+ let names=fixed||targets.map(e=>e.textContent.trim().split('\n')[0]);
+ if(id===1){names.unshift('Hele træet');targets.unshift(el('homeBtn'))}
+ if(id===7)names=targets.map(b=>b.firstChild.textContent.trim());
+ if(id===15)names=['Min by','Lærerværksted'];
+ if(id===25&&playing&&!el('reader').hidden)names=['Egen tekst','Eksempeltekst','Tag foto','Vælg billede','Læs ordkort','Find ordet'];
+ original=source?source.selectedIndex:Math.max(0,targets.findIndex(t=>t.matches('.active,.selected,[aria-pressed=true],[aria-current=page]')));
+ if(id===7&&playing)original=Math.max(0,targets.findIndex(b=>b.dataset.level===state?.level));
+ if(id===23&&playing)original=s.phase==='map'||s.node?0:1;
+ if(id===25&&names.length===6)original=el('gameMode').getAttribute('aria-pressed')==='true'?5:4;
+ grid.replaceChildren();
+ grid.style.setProperty('--cols',[2,4,8].includes(names.length)?2:3);
+ for(const [j,text] of names.entries()){
+ const b=document.createElement('button');b.textContent=text;b.onclick=()=>choose(j);b.disabled=!!targets[j]?.disabled;grid.append(b);
+ }
+ for(const [field,input,caption] of [[extra,option,extraLabel],[second,q('#second select'),id===13?'Hold':'Niveau']]){
+ if(!field)continue;
+ input.previousElementSibling.textContent=caption;
+ input.replaceChildren(...[...el(field).options].map(o=>o.cloneNode(true)));
+ input.value=el(field).value;
+ }
+ choose(original);launch.textContent=playing?'Vælg →':'Start spil →';
+ box.showModal();
+ (playing?resume:grid.children[selected]).focus({preventScroll:true});
+}
+function closeMenu(){
+ if(pauseAt!=null){s.deadline+=performance.now()-pauseAt;pauseAt=null;document.documentElement.removeAttribute('data-robotpause')}
+ box.close();grid.replaceChildren();buttons.find(b=>b.offsetWidth)?.focus({preventScroll:true})
+}
+function change(input,value){
+ if(input.value===value)return;
+ input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));
+}
+resume.onclick=closeMenu;
+box.oncancel=e=>{e.preventDefault();if(playing)closeMenu()};
+launch.onclick=()=>{
+ const j=selected,t=targets[j];
+ if(playing&&(id===7||([22,23].includes(id)&&!['map','setup'].includes(s.phase)))&&!confirm('Afslut runden og begynd igen?'))return;
+ closeMenu();
+ if(id===22&&playing)reset();
+ if(id===23&&playing)reset(j===0);
+ if(id===15&&j===0)t.click();
+ if(source)change(source,t.value);
+ else if(id===21)[null,el('bookBtn'),el('clockBtn')][j]?.click();
+ else if(id===22||id===23){if(id===23&&j===1&&!playing)el('freeFight').click()}
+ else if(id===24){if(j)el('openGuide').click()}
+ else if(id===25){
+ if(j<4&&!el('reader').hidden)el('editTop').click();
+ if(j<4)[null,el('demo'),el('take'),el('pick')][j]?.click();
+ else if((el('gameMode').getAttribute('aria-pressed')==='true')!==(j===5))el('gameMode').click();
+ }else if(id===7||id===1||j!==original||id===15&&j===1)t?.click();
+ if(extra&&!q('label').hidden)change(el(extra),option.value);
+ if(second&&!q('#second').hidden)change(el(second),q('#second select').value);
+ if(id===22)el('start').click();
+ playing=true;
+};
+for(const name of ['keydown','keyup','keypress'])window.addEventListener(name,e=>{
+ if(box.open&&e.composedPath().includes(host))e.stopPropagation();
+},true);
+openMenu();
+})();
+
+</script><!-- MENU SLUT --></body></html>
