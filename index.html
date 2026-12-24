@@ -96,7 +96,7 @@ async function load(){
   if(!response.ok)throw Error('HTTP '+response.status);
   const catalogue=await response.json();
   if(catalogue.version!==1||!Array.isArray(catalogue.games))throw Error('Ugyldig spiloversigt');
-  games=catalogue.games.map(g=>{
+  games=catalogue.games.filter(g=>g.path!=='spil/hoppeheltene-v4.html').map(g=>{
    g.grades=g.grades||[];
    g.card=buildCard(g,g.image);return g;
   }).sort((a,b)=>a.title.localeCompare(b.title,'da'));
