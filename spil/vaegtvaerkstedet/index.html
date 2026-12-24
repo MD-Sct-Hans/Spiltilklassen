@@ -269,11 +269,37 @@ function finish(){
  feedback(mode===2?'Rigtigt! '+task.input+' = '+task.render(task.n)+'.':mode===1?'Rigtigt! Kassen vejer '+readable(task.n)+'.':'Rigtigt! '+task.items.map(item=>grams(item.g)).join(' + ')+' = '+grams(task.n)+'.',true);
  balance();$('next').focus({preventScroll:true});
 }
+function weightC(v){
+ const g=n=>n.toLocaleString('da-DK')+' g';
+ const result=kg(v)+' = '+g(v);
+ feedback(result+' · '+(v<task.n?'For lidt':'For meget')+'.');
+ const button=document.createElement('button');button.id='buildC';button.textContent='Byg 1 kg';
+ $('feedback').append(' ',button);
+ button.onclick=()=>{
+ const d=document.createElement('dialog');d.className='ksB';d.id='weightC';d.setAttribute('aria-label','Byg et kilo');
+ d.innerHTML='<div class="headB">Byg 1 kg af lodder</div><div class="bodyB"><p></p><div class="scaleC"></div><p class="noteB" role="status"></p><div></div></div><div class="actionsB"><button class="goB">+ 100 g</button><button>Prøv igen</button></div>';
+ const [text,scale,status,groups]=d.children[1].children;
+ const [more,back]=d.lastChild.children;
+ text.textContent='Dit svar · '+result+' · Målet er '+g(task.n)+'.';
+ let count=0;
+ function drawC(){
+ scale.replaceChildren();
+ for(let i=0;i<10;i++){let b=document.createElement('span');if(i<count){b.textContent='100 g';b.className='fillC'}scale.append(b)}
+ status.textContent=count?count+' × 100 g = '+g(count*100)+(count===10?' = 1 kg':''):'Læg 100 g på ad gangen.';
+ if(count===10){
+ more.disabled=true;
+ groups.textContent='Målet · '+Math.floor(task.n/1000)+' hele kilo'+(task.n%1000?' og '+g(task.n%1000):'')+'. Sammenlign med dit svar.';
+ back.focus()
+ }}
+ more.onclick=()=>{if(count<10){count++;drawC()}};
+ back.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);drawC();d.showModal()
+ }
+}
 function answers(values,fmt){
  const box=$('choices');box.replaceChildren();box.hidden=false;
  for(const v of values){
   const btn=document.createElement('button');btn.type='button';btn.dataset.answer=String(v);btn.textContent=fmt(v);
-  btn.onclick=()=>{if(done)return;if(v!==task.n){btn.classList.add('incorrect');feedback(mode===2?'Husk: 1 kg = 1.000 g. Prøv igen.':'Se, hvad lodderne på højre side vejer tilsammen.');return} btn.classList.add('correct');[...box.children].forEach(b=>b.disabled=true);finish()};box.append(btn);
+  btn.onclick=()=>{if(done)return;if(v!==task.n){btn.classList.add('incorrect');if(mode===2)weightC(v);else feedback('Se, hvad lodderne på højre side vejer tilsammen.');return} btn.classList.add('correct');[...box.children].forEach(b=>b.disabled=true);finish()};box.append(btn);
  }
 }
 function check(){
@@ -394,7 +420,22 @@ return {title:'Find balancen',steps:[
 
 }
 })();
-</script><!-- KLASSEMENU --><script>
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#feedback #buildC{padding:3px 10px;min-height:38px;background:#124f50;color:white;font:700 15px system-ui;border-radius:12px}.scaleC{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.scaleC span{height:clamp(39px,8vh,70px);border:2px dashed #7ba89c;display:grid;place-items:center;border-radius:10px;font-size:clamp(13px,3vw,20px)}.scaleC .fillC{background:#ffcf61;border:2px solid #c48622;color:#312e1b}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[18,"Vægtværkstedet","../../","⚖️","Sammenlign vægte, og find balancen.","#mode","Aktivitet","level","Niveau"];

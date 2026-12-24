@@ -91,6 +91,10 @@ function check(){
   let cost=sum(basket.map(i=>prices[i]));
   if(basket.length<2)return msg('Vælg mindst to forskellige varer.');if(cost>budget)return msg('Du bruger for mange penge. Fjern eller byt en vare.')
  }
+ else if(val!==goal&&(mode===3||mode===6&&phase)&&val===total){
+ msg('Det var prisen. ');
+ const b=document.createElement('button');b.textContent='Vis spring';b.id='jumpsC';b.onclick=()=>$('showStepsC').click();$('msg').append(b);return
+ }
  else if(val!==goal)return msg(val<goal?'Beløbet er for lille. Prøv igen.':'Beløbet er for stort. Prøv igen.');
  done=true;score++;if(mode===6)turn++;
  msg('Godt klaret! '+(mode===4?basket.map(i=>money(prices[i])).join(' + ')+' = '+money(sum(basket.map(i=>prices[i])))+'. Du har '+money(budget-sum(basket.map(i=>prices[i])))+' tilbage.':mode===3||mode===6?money(paid)+' − '+money(total)+' = '+money(goal):mode===5?money(total)+' − '+money(prices[0])+' = '+money(goal):mode===2?prices.map(money).join(' + ')+' = '+money(goal):'Det er '+money(goal)+'.'));
@@ -186,10 +190,26 @@ function makeLesson(){
 const change=mode===3||mode===6&&phase,discount=mode===5,shopping=mode===4||mode===7&&!phase;
 const moneyText=v=>da(v)+' kr.';
 const coin=(x,y,v)=>shift(x,y,dot(0,0,31,v>=50?ice:gold,'#8e6532',3)+dot(0,0,25,'none','#a67b40',1)+txt(0,7,da(v),18));
+function jumpsC(a,b,t){
+ const middle=Math.min(b,(Math.floor(a/10)+1)*10);
+ const split=middle<b;
+ const vals=split?[a,middle,b]:[a,b];
+ let out=line(60,162,480,162);
+ vals.forEach((v,i)=>{
+ const x=60+i*420/(vals.length-1);
+ out+=dot(x,162,7)+txt(x,203,moneyText(v),20);
+ if(!i)return;
+ const from=60+(i-1)*420/(vals.length-1),progress=Math.max(0,Math.min(1,t*(vals.length-1)-i+1));
+ out+='<path d="M'+from+' 150 Q'+(x+from)/2+' 8 '+x+' 150" fill="none" stroke="#146957" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-progress)+'"/>';
+ if(progress>.8)out+=txt((x+from)/2,57,'+ '+moneyText(v-vals[i-1]),19)
+ });
+ return out
+}
 if(change||discount){
  const a=discount?prices[0]:total,b=discount?total:paid;
  return {title:discount?'Find besparelsen':'Giv penge tilbage',steps:[
  ['Start ved '+(discount?'tilbudsprisen.':'varens pris.'),()=>line(70,134,470,134)+dot(70,134,8)+txt(74,101,moneyText(a))],
+ ...(!discount?[[ 'Tæl fra prisen op til det, kunden betalte.',t=>jumpsC(a,b,t)]]:[]),
  ['Find afstanden op til '+(discount?'den gamle pris.':'det beløb, kunden betalte.'),t=>line(70,134,470,134)+line(70,134,70+400*t,134,sea,8)+dot(70,134,8)+dot(470,134,8)+txt(74,101,moneyText(a))+txt(460,101,moneyText(b))],
  ['Hvad skal du lægge til det lille beløb for at få det store?',()=>txt(270,134,moneyText(a)+'  +  ?  =  '+moneyText(b),28)]
  ]}
@@ -217,7 +237,22 @@ return {title:mode===0?'Tæl pengene':'Betal med penge',steps:[
 
 }
 })();
-</script><!-- KLASSEMENU --><script>
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#jumpsC{padding:3px 12px;min-height:40px;border-radius:12px;background:#165b53;color:white;font:700 16px system-ui;cursor:pointer}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[10,"Købmandsbutikken","../../","🛒","Øv dig med varer, mønter og sedler.","#ksMode","Aktivitet","level","Niveau"];

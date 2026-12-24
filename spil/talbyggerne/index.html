@@ -140,7 +140,7 @@ function show(){
  if(free){head='Lærerværksted';intro='Byg og veksl frit.';controls='<select aria-label="Talområde" onchange="tool=+this.value;teacher()">'+caps.map((c,i)=>'<option value="'+i+'" '+(tool===i?'selected':'')+'>Tal til '+fmt(c)+'</option>').join('')+'</select><button onclick="blocks=digits(rand(1,cap));draw()">Tilfældigt tal</button><button onclick="blocks=digits(sum(blocks));draw()">Saml alle tiere</button><label><input id="reveal" type="checkbox" checked onchange="draw()" style="min-height:auto"> Vis tal</label>'}
  else{
  head=['Byg tallet '+fmt(a),'Hvilket tal ser du?','Veksl 10 '+units[k].toLowerCase(),'Opdel '+fmt(a),'Hvilket tegn passer?',t===5?fmt(b)+' + '+fmt(a-b):'',t===6?fmt(a)+' − '+fmt(b):''][t];
- intro=['Tryk eller træk. Tryk igen for at fjerne.','Tæl klodsernes værdi. Skriv tallet.','Tryk på 10 → 1.','Skriv ét ciffer i hvert felt.','Tryk på det rigtige tegn.','Tilføj '+fmt(a-b)+'.','Fjern '+fmt(b)+'.'][t];
+ intro=['Tryk eller træk. Tryk igen for at fjerne.','Tæl klodsernes værdi. Skriv tallet.','Veksl ti små klodser til én større.','Skriv ét ciffer i hvert felt.','Tryk på det rigtige tegn.','Tilføj '+fmt(a-b)+'.','Fjern '+fmt(b)+'.'][t];
  controls='<span class="tag">'+icons[id]+' '+projects[area][id%3]+' · '+(data.p[id]+1)+'/3</span>'
  }
  let exercise=t===4?'<div class="row big">'+fmt(a)+['&lt;','=','&gt;'].map((x,i)=>'<button class="big" onclick="check('+(i-1)+')">'+x+'</button>').join('')+fmt(b)+'</div>':t===3?splitView(a):'<div id="stock" class="row"></div><div id="board"></div>'+(t===1?'<input id="number" class="answer" aria-label="Dit svar" inputmode="numeric" placeholder="Dit svar">':'');
@@ -150,17 +150,29 @@ function show(){
 }
 function resetBoard(){blocks=free?blank():q.kind===6?digits(q.a):q.kind===5?digits(q.b):blank();draw()}
 function piece(i,u=6){let j=i%3;return '<span class="piece '+(i>=3?'cube':'')+'" style="--c:'+colors[i]+';--u:'+u+'px;--w:'+(j===2?10:1)+';--h:'+(j?10:1)+'"></span>'}
+function tradeNameC(i,dir){
+ const lower=dir===1?i:i-1,high=lower+1;
+ const one=['ener','tier','hundred','tusind','titusind','hundredtusind'][high];
+ const a='10 '+units[lower].toLowerCase(),b='1 '+one;
+ return '<span class="longC">'+(dir===1?a+' → '+b:b+' → '+a)+'</span><span class="shortC" aria-hidden="true">'+(dir===1?'10×'+fmt(10**lower)+' → '+fmt(10**high):fmt(10**high)+' → 10×'+fmt(10**lower))+'</span>'
+}
 function draw(){
  let locked=q.kind===1,exchange=q.kind===2,take=q.kind===6;
  $('stock').innerHTML=locked||exchange||take?'':blocks.map((_,i)=>'<button class="stock" data-source="'+i+'" onclick="add('+i+')" aria-label="Tilføj '+fmt(10**i)+'">'+piece(i,i%3===0?17:5)+' +'+fmt(10**i)+'</button>').reverse().join('');
  $('board').style.setProperty('--places',blocks.length);
- $('board').innerHTML=blocks.map((n,i)=>'<div class="column" style="--c:'+colors[i]+'"><strong class="long">'+units[i]+'</strong><strong class="short" title="'+units[i]+'">'+fmt(10**i)+'</strong><div><small>'+fmt(10**i)+' pr. klods</small></div><span class="qty" aria-label="'+units[i]+': '+n+'">'+n+'</span><div class="blocks">'+Array.from({length:n},()=>locked||exchange?piece(i,i%3===0?19:i%3===1?10:6):'<button aria-label="Fjern '+fmt(10**i)+'" onclick="remove('+i+')">'+piece(i,i%3===0?19:i%3===1?10:6)+'</button>').join('')+'</div><div class="trade">'+(!locked?((i<blocks.length-1?'<button '+(n<10?'disabled':'')+' onclick="trade('+i+',1)">10 → 1</button>':'')+(i>0?'<button '+(!n?'disabled':'')+' onclick="trade('+i+',-1)">1 → 10</button>':'')) :'')+'</div></div>').reverse().join('');
- $('feedback').textContent=free&&$('reveal').checked?'I alt '+fmt(sum(blocks)):'';
+ $('board').innerHTML=blocks.map((n,i)=>'<div class="column" style="--c:'+colors[i]+'"><strong class="long">'+units[i]+'</strong><strong class="short" title="'+units[i]+'">'+fmt(10**i)+'</strong><div><small>'+fmt(10**i)+' pr. klods</small></div><span class="qty" aria-label="'+units[i]+': '+n+'">'+n+'</span><div class="blocks">'+Array.from({length:n},()=>locked||exchange?piece(i,i%3===0?19:i%3===1?10:6):'<button aria-label="Fjern '+fmt(10**i)+'" onclick="remove('+i+')">'+piece(i,i%3===0?19:i%3===1?10:6)+'</button>').join('')+'</div><div class="trade">'+(!locked?((i<blocks.length-1?'<button '+(n<10?'disabled':'')+' onclick="trade('+i+',1)">'+tradeNameC(i,1)+'</button>':'')+(i>0?'<button '+(!n?'disabled':'')+' onclick="trade('+i+',-1)">'+tradeNameC(i,-1)+'</button>':'')) :'')+'</div></div>').reverse().join('');
+ $('feedback').textContent=(exchange||free&&$('reveal').checked)?'I alt '+fmt(sum(blocks)):'';
 }
 function tell(s){$('feedback').textContent=s}
 function add(i){if(won)return;if(sum(blocks)+10**i>cap)return tell('Der er plads til højst '+fmt(cap)+'.');if(blocks[i]>=19)return tell('Veksl 10 til 1, før du lægger flere på.');blocks[i]++;draw()}
 function remove(i){if(!won&&blocks[i]){blocks[i]--;draw()}}
-function trade(i,d){if(won)return;if(d===1&&blocks[i]>=10){blocks[i]-=10;blocks[i+1]++}else if(d===-1&&blocks[i]){if(blocks[i-1]>=20)return tell('Brug nogle af de små klodser først.');blocks[i]--;blocks[i-1]+=10}draw()}
+function trade(i,d){if(won)return;if(d===1&&blocks[i]>=10){blocks[i]-=10;blocks[i+1]++}else if(d===-1&&blocks[i]){if(blocks[i-1]>=20)return tell('Brug nogle af de små klodser først.');blocks[i]--;blocks[i-1]+=10}else return;draw();
+ if(!free||$('reveal').checked){
+ const k=d===1?i:i-1;
+ tell('10 × '+fmt(10**k)+' = '+fmt(10**(k+1))+' · I alt '+fmt(sum(blocks)));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('feedback').animate([{opacity:.55},{opacity:1}],360)
+ }
+}
 function hint(){
  let {a,b,k,kind:t}=q;
  tell(['Begynd med den største plads. '+fmt(a)+' = '+digits(a).map((v,i)=>v?fmt(v*10**i):'').filter(Boolean).reverse().join(' + '),'Gang antallet i hver kolonne med værdien pr. klods. Læg derefter sammen.','Find kolonnen med ti klodser, og tryk på 10 → 1.','Det sidste ciffer hører til enerne. Fortsæt fra højre mod venstre.','Den åbne side af tegnet vender mod det største tal. Brug = ved samme værdi.','Del '+fmt(a-b)+' op i pladsværdier. Du har nu '+fmt(sum(blocks))+'.','Tryk på 1 → 10 for at dele en større klods. Du har nu '+fmt(sum(blocks))+'.'][t])
@@ -405,7 +417,7 @@ return {title:'Byt ti små til én stor',steps:[
 
 }
 })();
-</script><!-- KLASSEMENU --><script>
+</script><style>body{grid-template-columns:minmax(0,1fr)}#work,#work>*{min-width:0}#work .row{flex-wrap:wrap}#exerciseContent{max-width:100%}</style><style>#board .column .trade button{white-space:normal;line-height:1.04;font-size:clamp(11px,1.8vmin,16px);min-height:36px;padding:2px;max-width:100%;overflow-wrap:anywhere}#board .shortC{display:none}@container(max-width:130px){#board .shortC{display:inline}#board .longC{display:none}#board .column .trade button{font-size:11px}}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[15,"Talbyggerne","../../","🏗️","Byg en by med enere, tiere og hundreder.","button[onclick=\"home()\"],button[onclick=\"teacher()\"]","Aktivitet","district","Område"];

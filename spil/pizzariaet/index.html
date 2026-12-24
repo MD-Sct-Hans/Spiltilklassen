@@ -199,8 +199,18 @@ recent=[];equalAt=Math.floor(Math.random()*5);round=0;score=0;streak=0;teamIndex
 </script><script id="fitSecond">
 (()=>{const target=document.querySelector('.layout');if(!target)return;
 let pending=false,last='';
-function fit(){pending=false;const old=target.style.zoom;target.style.zoom='1';const r=target.getBoundingClientRect();const available=Math.max(1,innerHeight-r.top-14);let need=r.height;document.querySelectorAll('main').forEach(n=>{const s=n.getBoundingClientRect();if(s.width&&s.height&&n.scrollHeight>n.clientHeight+1)need=Math.max(need,s.bottom-r.top+(n.scrollHeight-n.clientHeight));});if(need>available){target.style.height=need+'px';target.style.zoom=String(Math.min(1,available/need));}else{target.style.height='';target.style.zoom='1';}}
+function fit(){pending=false;target.style.height='';target.style.zoom='1';const r=target.getBoundingClientRect();const available=Math.max(1,innerHeight-r.top-scrollY-14);let need=r.height;document.querySelectorAll('main').forEach(n=>{const s=n.getBoundingClientRect();if(s.width&&s.height&&n.scrollHeight>n.clientHeight+1)need=Math.max(need,s.bottom-r.top+(n.scrollHeight-n.clientHeight));});if(need>available){target.style.height=need+'px';target.style.zoom=String(Math.min(1,available/need));
+ // Når bredden ændres, kan knapper og paneler få en ny højde.
+ for(let i=0;i<4;i++){
+   const box=target.getBoundingClientRect();
+   const room=innerHeight-box.top-scrollY-8;
+   if(room<=0||box.height<=room)break;
+   target.style.zoom=String(Number(target.style.zoom)*room/box.height)
+ }}else{target.style.height='';target.style.zoom='1';}}
 function run(){if(!pending){pending=true;requestAnimationFrame(fit)}}
+new ResizeObserver(()=>{
+ if(target.getBoundingClientRect().bottom+scrollY>innerHeight+1)run()
+}).observe(target);
 addEventListener('resize',()=>{target.style.height='';run()});new MutationObserver(m=>{if(m.some(x=>x.type!=='attributes'||x.attributeName!=='style'||x.target!==target)){target.style.height='';run()}}).observe(target,{childList:true,subtree:true,attributes:true,characterData:true});run();})();
 </script><style>body #showStepsC{display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:5px;border:1px solid #18596a;border-radius:22px;background:#075e61;color:#fff;padding:6px 12px;min-height:38px;min-width:40px;font:bold 14px/1.1 system-ui;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 #showStepsC span:first-child{color:#ffdc81;display:inline}
@@ -282,10 +292,24 @@ function show(divide,lit,toppings=false){
  return dot(270+dist*Math.sin(theta),124-dist*Math.cos(theta),Math.min(6,dist/d*.9),'#bc432d','#902d1f',1)
  })):'')
 }
-if(mode==='compare')return {title:'Sammenlign lige store pizzaer',steps:[
+if(mode==='compare'){
+ const gcdC=(x,y)=>y?gcdC(y,x%y):x;
+ const den=d*d2/gcdC(d,d2),l=a*den/d,r=a2*den/d2;
+ function barC(y,num,parts,pieces,t){
+ const start=50,width=440,end=start+width*num/parts;
+ return '<rect x="50" y="'+y+'" width="440" height="51" rx="3" fill="#fff" stroke="#1b374b" stroke-width="3"/>'+
+ '<rect x="50" y="'+y+'" width="'+(end-start)+'" height="51" fill="#ed9d33" fill-opacity=".72"/>'+
+ many(den-1,i=>{let x=start+(i+1)*width/den;
+ return '<path d="M'+x+' '+y+'v51" stroke="#163348" stroke-width="'+((i+1)%(den/parts)===0?3:1)+'" opacity="'+((i+1)%(den/parts)===0?1:t)+'"/>'})+
+ '<path d="M'+end+' '+(y-5)+'v61" stroke="#112830" stroke-width="5"/>'+
+ txt(270,y-12,num+'/'+parts+' = '+pieces+'/'+den,22)+
+ many(pieces,i=>dot(start+(i+.5)*width/den,y+25,Math.min(5,145/den),'#163348'))
+}
+ return {title:'Sammenlign lige store pizzaer',steps:[
  ['Se på nævnerne. Hvor mange stykker er der i hver pizza?',t=>pizza(138,112,89,d,0,t)+pizza(402,112,89,d2,0,t)],
- ['Se på de farvede dele. Hvilken pizza har mest markeret?',t=>pizza(138,112,89,d,Math.round(a*t))+pizza(402,112,89,d2,Math.round(a2*t))+txt(138,236,a+'/'+d)+txt(402,236,a2+'/'+d2)]
-]};
+ ['Se på de farvede dele. Hvilken pizza har mest markeret?',t=>pizza(138,112,89,d,Math.round(a*t))+pizza(402,112,89,d2,Math.round(a2*t))+txt(138,236,a+'/'+d)+txt(402,236,a2+'/'+d2)],
+ ['Del begge i '+den+' lige store dele. '+l+'/'+den+(l===r?' = ':l>r?' > ':' < ')+r+'/'+den+'. Forklar hvorfor.',t=>barC(42,a,d,l,t)+barC(157,a2,d2,r,t)]
+ ]};}
 return {title:groups?'Brøk af et antal':'Del pizzaen',steps:[
  ['Nævneren er '+d+'. Del hele pizzaen i '+d+' lige store stykker.',t=>show(t,0)],
  [groups?'Fordel de '+k*d+' skiver ligeligt. Tæl skiverne på ét stykke.':'Tælleren fortæller, hvor mange stykker du skal markere.',t=>show(1,Math.ceil(t),groups)],

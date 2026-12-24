@@ -2178,9 +2178,17 @@ function closeSide(){stopReading();state.opened=false;state.skill=null;state.qui
 function draw(){const total=state.completed.size+state.teacher.size; $('stats').textContent=`${state.completed.size} selv gennemført · ${state.teacher.size} lærergodkendt`;$('heading').textContent='Matematiktræet';drawMenu589();tree();const woodland=$('woodlandProgress');if(woodland)woodland.textContent=woodlandProgress();const side=$('side');side.classList.toggle('hidden',!state.opened);side.classList.toggle('gamefit-quiz',Boolean(state.opened&&!state.teacherMode&&state.quiz));if(!state.opened)return;if(state.teacherMode){teacherPanel();return}if(state.skill){showSkill();return}branchPanel()}
 function topSide(title){return `<button class="close" id="closeBtn" aria-label="Luk vindue">×</button><h2>${esc(title)}</h2>`}
 function listenClose(){$('closeBtn').onclick=closeSide}
+let shortB=true;
 function branchPanel(){const b=DB.branches.find(b=>b.id===state.selected),list=DB.nodes.filter(n=>n.branch===b.id);let s=topSide(b.title)+`<p class="hint">${masterCount(b.id)} af ${list.length} færdigheder markeret som mestret. Gå fra begreberne nær stammen ud mod sværere færdigheder.</p>`;
 if(!branchReady(b.id))s+='<div class="notice">Denne gren er endnu ikke åben. Se de låste færdigheder nedenfor for at finde deres forudsætninger.</div>';
-s+='<div class="skills">';for(const n of list){const done=mastered(n.id),lock=!ready(n),cls=done?(state.teacher.has(n.id)?'teacher':'done'):lock?'locked':'';let tag=state.teacher.has(n.id)?'Lærergodkendt':state.completed.has(n.id)?'Gennemført':lock?'Låst':PLAYABLE.includes(n.id)?'Klar til spil':'Under udvikling';s+=`<button class="skill ${cls}" data-skill="${n.id}"><span class="mark">${state.teacher.has(n.id)?'L':state.completed.has(n.id)?'✓':lock?'🔒':PLAYABLE.includes(n.id)?'★':'○'}</span><span><b>${n.id} · ${esc(n.title)}</b><span class="tiny">${tag}</span></span></button>`}s+='</div>';$('side').innerHTML=s;listenClose();$('side').querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{state.skill=b.dataset.skill;state.quiz=null;state.feedback='';state.helpUsed=false;draw()})}
+const picks=list.filter(n=>ready(n)&&!mastered(n.id)&&PLAYABLE.includes(n.id)).slice(0,3);
+ const missing=new Set();
+ function findB(n){if(mastered(n.id)||missing.has(n))return;if(ready(n))missing.add(n);else for(const id of n.requires)if(by[id])findB(by[id])}
+ if(!picks.length)for(const n of list)findB(n);
+ const optionsB=picks.length?picks:missing.size?[...missing].slice(0,3):list.filter(n=>mastered(n.id)).slice(0,3);
+ s+='<button type="button" id="focusB">'+(shortB?'Vis hele grenen':'Vis højst tre valg')+'</button>';
+ if(shortB)s+='<p class="hint">'+(picks.length?'Vælg en opgave.':missing.size?'Øv dette først på en anden gren.':'Flot! Gentag en opgave.')+'</p>';
+ s+='<div class="skills">';for(const n of (shortB?optionsB:list)){const done=mastered(n.id),lock=!ready(n),cls=done?(state.teacher.has(n.id)?'teacher':'done'):lock?'locked':'';let tag=state.teacher.has(n.id)?'Lærergodkendt':state.completed.has(n.id)?'Gennemført':lock?'Låst':PLAYABLE.includes(n.id)?'Klar til spil':'Under udvikling';s+=`<button class="skill ${cls}" data-skill="${n.id}"><span class="mark">${state.teacher.has(n.id)?'L':state.completed.has(n.id)?'✓':lock?'🔒':PLAYABLE.includes(n.id)?'★':'○'}</span><span><b>${n.id} · ${esc(n.title)}</b><span class="tiny">${tag}</span>${shortB?'<span class="tiny">Først · '+esc(n.requires.length?n.requires.map(name).slice(0,2).join(' og '):'Her kan du begynde')+'</span>':''}</span></button>`}s+='</div>';$('side').innerHTML=s;listenClose();$('focusB').onclick=()=>{shortB=!shortB;branchPanel()};$('side').querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{state.skill=b.dataset.skill;state.selected=by[state.skill].branch;state.quiz=null;state.feedback='';state.helpUsed=false;draw()})}
 function showSkill(){let n=by[state.skill],missing=n.requires.filter(x=>!mastered(x)),has=PLAYABLE.includes(n.id);let s=(state.quiz?quizBar5815(n.title,state.quiz):topSide(n.title))+(state.quiz?'':`<p class="hint"><b>${n.id}</b> · ${esc(n.objective||'Træn færdigheden.')}</p><div class="lesson"><b>Faglig forudsætning</b><p>${n.requires.length?n.requires.map(x=>`${esc(x)}: ${esc(name(x))}`).join('<br>'):'Dette er et startbegreb.'}</p></div>`);
 if(missing.length)s+=`<div class="notice"><b>Låst.</b> Gennemfør først: ${missing.map(x=>esc(x+' '+name(x))).join(', ')}.</div>`;
 else if(!has)s+=`<div class="notice">Dette begreb findes i netværket, men har endnu ikke spilbare opgaver. Læreren kan godkende det særskilt efter egen vurdering.</div>`;
@@ -7579,7 +7587,7 @@ fitWholeTree588();
  new MutationObserver(hitArea).observe(scene,{childList:true,subtree:true});
  new ResizeObserver(hitArea).observe(scene);hitArea()
 })();
-</script><!-- KLASSEMENU --><script>
+</script><style>#side #focusB{display:block;margin:10px auto;background:#155a48;color:white;border:0;border-radius:14px;min-height:44px;padding:8px 15px;font-weight:bold}.skill .tiny{display:block}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[1,"Matematiktræet","../","🌳","Vælg en gren, eller gå på opdagelse i hele træet.","[data-menu-branch]","Område","appLanguage","Sprog"];
@@ -7630,6 +7638,7 @@ header,footer{padding:6px 16px}footer{padding-bottom:10px}section{padding:6px 18
  <div class="choices"><h2></h2><div class="tiles" role="group"></div></div>
  <div class="settings"><label hidden><span></span><select></select></label>
  <label hidden id="second"><span></span><select></select></label></div>
+ <label id="modeB" hidden><span></span><select></select></label>
  </section>
  <footer><button id="resume">Fortsæt</button><button id="launch">Start spil →</button></footer>
  </div>
@@ -7663,9 +7672,16 @@ function choose(index){
  [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
  q('label').hidden=!extra||(id===15&&index===1)||(id===23&&index===0);
  q('#second').hidden=!second||(id===23&&index===0);
+ q('#modeB').hidden=!window.ksChoiceB||(id===16&&index!==4);
 }
 function openMenu(){
  if(box.open)return;
+ if(window.ksChoiceB){
+ const {caption,options,current}=window.ksChoiceB;
+ q('#modeB span').textContent=caption;
+ q('#modeB select').replaceChildren(...options.map(([v,t])=>new Option(t,v)));
+ q('#modeB select').value=current();
+ }
  if(playing&&[22,23].includes(id)&&s.phase==='work'){
  pauseAt=performance.now();document.documentElement.setAttribute('data-robotpause','');
  }
@@ -7727,6 +7743,7 @@ launch.onclick=()=>{
  }else if(id===7||id===1||j!==original||id===15&&j===1)t?.click();
  if(extra&&!q('label').hidden)change(el(extra),option.value);
  if(second&&!q('#second').hidden)change(el(second),q('#second select').value);
+ if(!q('#modeB').hidden)window.ksChoiceB.apply(q('#modeB select').value);
  if(id===22)el('start').click();
  playing=true;
 };

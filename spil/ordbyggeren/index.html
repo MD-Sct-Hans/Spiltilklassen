@@ -98,7 +98,7 @@ body #machine .machine-actions{gap:8px;bottom:7px;right:7px}
 </svg>
 <header><h1>Ordbyggeren</h1><span>Dansk · lyt og stav</span><button type="button" id="openGuide">Sådan</button></header>
 <main>
-<p class="instruction">Hør ordet. Træk bogstaver op på linjen.</p>
+<p class="instruction">Lyt. Træk en brik op på linjen. Træk den ned for at fjerne den.</p>
 <div class="scene" id="machine"><div id="picture" class="picture" role="img" aria-label="En tegning. Brug højttaleren for at høre billedets ord."></div><span class="spark" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✧</span><div class="machine-actions"><button id="hearPicture" class="pill" type="button" title="Hør ordet på billedet">🔊 Hør ordet</button><button id="hearSentence" class="pill" type="button">Hør sætning</button></div><span id="feedback" aria-live="polite"></span></div>
 <div id="line" tabindex="0" role="group" aria-label="Ordlinje"><div id="placed"></div></div>
 <div class="toolbar">
@@ -204,7 +204,7 @@ function render(){
  for(const id of ['hearParts','hearWord','check','reset'])$(id).disabled=tiles.length===0;
  $('line').setAttribute('aria-label',tiles.length?'Ordlinje: '+spelling():'Tom ordlinje');
 }
-function changed(focusId){
+function changed(focusId){$('placed').classList.remove('gapC');
  stopAudio();feedback();render();
  $('machine').classList.remove('success');$('picture').classList.remove('run');
 
@@ -300,7 +300,14 @@ $('next').onclick=()=>{wordIndex=(wordIndex+1)%words.length;show()};
 $('check').onclick=()=>{
  if(!spelling())return;
  
- if(spelling()!==words[wordIndex]){feedback('Prøv igen. Lyt til ordet.');return}
+ if(spelling()!==words[wordIndex]){const target=words[wordIndex],trial=spelling();let i=0;
+ while(i<trial.length&&trial[i]===target[i])i++;
+ const tile=$('placed').children[i];
+ if(tile)tile.classList.add('lookC');else $('placed').classList.add('gapC');
+ if(!target[i]){feedback('Fjern det ekstra bogstav på plads '+(i+1)+'.');return}
+ feedback((tile?'Byt':'Tilføj')+' nr. '+(i+1)+' ');
+ const b=document.createElement('button');b.type='button';b.id='listenC';b.textContent='🔊 Hør lyden';b.onclick=()=>sayLetter(target[i]);$('feedback').append(b);
+ return}
  if(!$('machine').classList.contains('success')){
   $('machine').classList.add('success');$('picture').classList.add('run');
  }
@@ -328,7 +335,7 @@ for(const id of ['hearPicture','hearSentence','hearParts','hearWord','reset','ne
 }
 
 </script>
-<script></script><!-- KLASSEMENU --><script>
+<script></script><style>#placed .lookC,#placed.gapC:after{background:#ffe897!important;color:#16304d;outline:3px dashed #9a4016;outline-offset:-3px}#placed.gapC:after{content:'?';display:inline-grid;place-items:center;min-width:36px;border-radius:10px;font-size:24px}#feedback:has(#listenC){pointer-events:auto;background:#fff9de;color:#133c4c;padding:3px 7px;border-radius:13px;font-size:16px;max-width:96%}#listenC{min-height:40px;padding:4px 10px;font-size:15px;background:#166651;color:white;border:0;border-radius:10px}@media(prefers-reduced-motion:no-preference){#placed .lookC,#placed.gapC:after{animation:lookC .32s ease-out}@keyframes lookC{from{transform:translateY(-7px)}}}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[24,"Ordbyggeren","../../","🔤","Lyt til ordet, og sæt bogstaverne i rækkefølge.","","Aktivitet",null,null,["Byg ord","Sådan gør du"]];

@@ -138,8 +138,8 @@ body.drag #shot circle{filter:drop-shadow(0 0 7px var(--play))}
 </svg>
 </main>
 <footer><p id="status" role="status" aria-live="polite">Flyt kometen med fingeren i venstre side, og svirp frem.</p></footer>
-<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Kometen følger din finger i venstre side. Slip roligt for at placere den, eller svirp frem for at kaste. Den hopper fra banens kanter. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Bouncer kometen og giver dobbelt ved landing. Hopcirklen roterer også.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
-<dialog id="resetDialog" class="dialog"><h2>Start en ny kamp?</h2><p>Pointene i den nuværende kamp nulstilles.</p><form method="dialog" class="actions"><button value="nej">Fortsæt spil</button><button value="ja">Ny kamp</button></form></dialog>
+<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><label id="pauseE"><input type="checkbox" id="mathE"> Regnestop efter hvert kast</label><p>Kometen følger din finger i venstre side. Slip roligt for at placere den, eller svirp frem for at kaste. Den hopper fra banens kanter. Feltet, den lander på, giver point eller en bonus og skifter så.</p><ul class="hintlist"><li><b>Tal:</b> så mange point får holdet.</li><li><b>×2-felt:</b> 10 point nu, dobbelt på næste kast.</li><li><b>Hopcirkel:</b> Bouncer kometen og giver dobbelt ved landing. Hopcirklen roterer også.</li><li><b>Ekstra kast:</b> 15 point og et bonuskast. Højst ét pr. tur.</li><li><b>Sort hul:</b> Holdet mister alle sine point.</li></ul><form method="dialog" class="actions"><button>Luk</button></form></dialog>
+<dialog class="ksB" id="sumE" aria-labelledby="teamE"><div class="headB" id="teamE"></div><div class="bodyB"><div id="calcE"></div><p id="boostE"></p><strong id="answerE" aria-live="polite"></strong></div><div class="actionsB"><button id="showE" class="goB">Vis summen</button><button id="playE">Fortsæt</button></div></dialog><dialog id="resetDialog" class="dialog"><h2>Start en ny kamp?</h2><p>Pointene i den nuværende kamp nulstilles.</p><form method="dialog" class="actions"><button value="nej">Fortsæt spil</button><button value="ja">Ny kamp</button></form></dialog>
 <dialog id="finish" class="dialog"><h2 id="finalTitle">Kampen er slut</h2><p id="finalText"></p><form method="dialog" class="actions"><button value="vis">Se banen</button><button value="igen" id="again">Spil igen</button></form></dialog>
 <script>
 'use strict';
@@ -417,7 +417,7 @@ function throwBall(vx,vy){
 }
 function settle(dest,banked=false,pads=[]){
  const hit=hitAt(dest.x,dest.y),player=current,wasBonus=bonus,spent=double[player],boosted=spent||banked,gain=(hit?.base||0)*(boosted?2:1);
- const loss=hit?.kind==='hole'?score[player]:0;
+ const previousE=score[player],baseE=hit?.base||0;const loss=hit?.kind==='hole'?score[player]:0;
  playCount++;score[player]+=gain-loss;double[player]=hit?.kind==='double';
  if(!wasBonus)normal[player]++;
  const extra=hit?.kind==='extra'&&!wasBonus;
@@ -447,6 +447,18 @@ function settle(dest,banked=false,pads=[]){
   $('finalTitle').textContent=winner?winner.name+' vinder!':'Uafgjort!';
   $('finalText').textContent='Sol '+score[0]+' · Måne '+score[1];
   if(!$('finish').open){for(const id of ['rules','resetDialog'])if($(id).open)$(id).close();$('finish').showModal()}
+ }
+ if($('mathE').checked){
+ const box=$('sumE');
+ $('teamE').textContent=teams[player].name+' · Regnestop';
+ $('calcE').textContent=previousE+(loss?' − '+loss:' + '+baseE+(boosted?' × 2':''))+' = ?';
+ $('boostE').textContent=[hit?.kind==='hole'?'Sort hul · alle point væk.':boosted?(banked?'Hopcirkel · dobbelt nu.':'Bonus · dobbelt nu.'):hit?.kind==='double'?'10 point nu.':hit?'Point fra feltet.':'Forbi feltet.',double[player]?'×2 på holdets næste kast.':'',extra?'Ekstrakast!':'Byt kaster og regner.'].join(' ');
+ $('answerE').textContent='';$('showE').hidden=false;
+ $('showE').onclick=()=>{
+ $('answerE').textContent=(boosted&&!loss?baseE+' × 2 = '+gain+' · ':'')+previousE+(loss?' − '+loss:' + '+gain)+' = '+score[player]+' point';
+ $('showE').hidden=true;$('playE').focus()
+ };
+ $('playE').onclick=()=>box.close();box.showModal()
  }
 }
 board.onkeydown=e=>{
@@ -490,7 +502,22 @@ document.addEventListener('fullscreenchange',()=>{let s=document.fullscreenEleme
 art();resetGame();dimensions();new ResizeObserver(dimensions).observe(board);
 
 </script>
-<!-- KLASSEMENU --><script>
+<style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#pauseE{display:flex;align-items:center;gap:12px;padding:8px;background:#ffe48b;color:#213150;border-radius:12px;font-weight:bold}#mathE{width:24px;height:24px}#sumE{text-align:center}#calcE{font-size:clamp(24px,6vmin,44px);color:#00665d}#sumE [hidden]{display:none}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[11,"Kometkamp","../../","☄️","Kast kometen, og saml point til dit hold.","#length","Kast pr. hold"];

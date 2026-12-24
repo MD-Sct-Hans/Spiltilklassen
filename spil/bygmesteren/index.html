@@ -84,7 +84,7 @@ h2{font:830 clamp(20px,3.3vw,40px)/1.06 Georgia,serif;margin:0}p{margin:0;max-wi
   <div class="row"><button id="submit" type="button">Gem folden</button><button id="next" type="button" hidden>Næste runde</button></div>
  </section>
 </main>
-<dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Ræv og Hare bygger en fold hver. Tryk på en nabostolpe eller kanten hen til den. Hvert tryk sætter 1 m hegn. Byg tilbage til startstolpen for at lukke folden.</p><p><b>Omkreds</b> er hegnet udenom. <b>Areal</b> er pladsen indenfor. Ét dyr viser 1 m².</p><p>Brug hele hegnslængden. I en almindelig kamp vinder den største fold runden.</p><form method="dialog"><button>Luk</button></form></dialog>
+<dialog class="ksB" id="pairE" aria-label="To folde"><div class="headB">Sammenlign foldene</div><div class="bodyB"><div id="foldsE"></div><div id="whyE"></div></div><div class="actionsB"><button id="againE">Ret fold 2</button><button class="goB" id="clearE">Nyt par</button></div></dialog><dialog id="rules" class="dialog"><h2>Sådan spilles</h2><p>Ræv og Hare bygger en fold hver. Tryk på en nabostolpe eller kanten hen til den. Hvert tryk sætter 1 m hegn. Byg tilbage til startstolpen for at lukke folden.</p><p><b>Omkreds</b> er hegnet udenom. <b>Areal</b> er pladsen indenfor. Ét dyr viser 1 m².</p><p>Brug hele hegnslængden. I en almindelig kamp vinder den største fold runden.</p><form method="dialog"><button>Luk</button></form></dialog>
 <dialog id="resetDialog" class="dialog"><h2>Start forfra?</h2><p>De nuværende point og folde bliver nulstillet.</p><form method="dialog"><button value="nej">Tilbage</button><button value="ja">Start forfra</button></form></dialog>
 <script>'use strict';
 const $=id=>document.getElementById(id);
@@ -267,9 +267,10 @@ function sync(){
  $('heading').textContent=free?'Byg frit':build?(fc==='max'?'Byg den største fold':fc==='min'?'Byg den mindste fold':'Ram 24 m²'):phase==='end'?(scores[0]===scores[1]?'Uafgjort':teams[scores[0]>scores[1]?0:1].name+' vinder!'):'Sammenlign foldene';
  $('guide').textContent=free?'Byg meter for meter, og luk folden.':build?teams[turn].name+' bygger. Tryk ved den gyldne stolpe.':phase==='end'?'Sidste runde:':'Samme mængde hegn. Se pladsen indenfor.';
  $('buildControls').hidden=!build;$('metrics').hidden=!build;$('comparison').hidden=build;
- $('submit').hidden=free||!build;$('next').hidden=build;
+ $('submit').hidden=!build;$('next').hidden=build;
  $('next').textContent=phase==='end'?'Spil igen':'Næste runde';
- $('submit').textContent='Gem folden';
+ $('submit').textContent=free?(entries.length?'Sammenlign':'Gem fold 1'):'Gem folden';
+ if(free&&entries.length)$('guide').textContent='Byg fold 2 med '+entries[0].length+' m hegn.';
  paint();
 }
 function mini(entry,i){
@@ -302,7 +303,21 @@ function compare(){
  sync();$('next').focus({preventScroll:true});
 }
 function submit(){
- if(mode==='free'||phase!=='build')return;
+ if(phase!=='build')return;
+ if(mode==='free'){
+ if(!isClosed(path)){showMessage('Luk folden ved startstolpen først.');return}
+ const cells=cellsOf(path),entry={path:[...path],cells,area:cells.length,length:measure()};
+ if(!entries.length){entries.push(entry);path=[[0,0]];sync();showMessage('Fold 1 er gemt. Byg en ny fold.');return}
+ const a=entries[0];
+ entries.push(entry);
+ $('foldsE').innerHTML=mini(a,0)+mini(entry,1);
+ entries.pop();
+ [...$('foldsE').querySelectorAll('strong')].forEach((el,i)=>el.textContent='Fold '+(i+1));
+ $('whyE').textContent=(a.length===entry.length?'Lige langt hegn. ':'Forskelligt hegn. ')+
+ (a.area===entry.area?'Samme areal.':'Fold '+(a.area>entry.area?1:2)+' har '+Math.abs(a.area-entry.area)+' m² mere plads.')+' Tæl ternene. Hvorfor?';
+ $('againE').onclick=()=>$('pairE').close();$('clearE').onclick=()=>{$('pairE').close();reset('free')};
+ $('pairE').showModal();return
+ }
  const budget=budgets[round],p=measure();
  if(!isClosed(path)){showMessage('Folden skal lukkes ved startstolpen.');return}
  if(p!==budget){const d=Math.abs(budget-p);showMessage(p<budget?'Brug '+d+' m hegn mere.':'Brug '+d+' m hegn mindre.');return}
@@ -433,7 +448,22 @@ return {title:closed?'Undersøg din fold':'Hegn og areal',steps}
 
 }
 })();
-</script><!-- KLASSEMENU --><script>
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#foldsE{display:grid;grid-template-columns:1fr 1fr;gap:12px}#foldsE .mini{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto auto;text-align:center;background:#edf5df;border-radius:16px;padding:4px;color:#203e34}#foldsE .mini svg{width:100%;height:min(32dvh,34vw);grid-column:1;grid-row:2}#foldsE .mini :is(b,strong,span){grid-column:1;grid-row:auto;font-size:17px}#whyE{margin-top:8px;text-align:center}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[19,"Bygmesteren","../../","🔨","Byg folde, og undersøg areal og omkreds.","#mode","Spilform"];

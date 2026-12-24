@@ -79,7 +79,7 @@ body.solved #choices button:not(.good){display:none}
 <div class="top-controls"><select id="activity" aria-label="Vælg aktivitet"></select><select id="level" aria-label="Sværhedsgrad"><option value="60">Hele timer</option><option value="30">Halve timer</option><option value="15">Kvarter</option><option value="5">5 minutter</option><option value="1">Alle minutter</option></select><button id="full" type="button" aria-label="Fuld skærm" title="Fuld skærm">⛶</button></div></header>
 <main><div class="clock-stage"><div class="clock-holder"><svg id="clock" viewBox="-200 -200 400 400" aria-label="Analogt ur" role="img"></svg></div>
 <div class="row"><label><input id="marks" type="checkbox"> Vis minuttal</label><label id="digitalLabel"><input id="digital" type="checkbox" checked> Vis digital tid</label></div></div>
-<section aria-labelledby="question"><span id="score"></span><h2 id="question"></h2><div id="target"></div><p id="guide"></p><div id="choices"></div><div class="row" id="tools"></div><div id="message" role="status"></div><div class="row" id="actions"><button type="button" id="listen">♫ Hør tiden</button><button type="button" class="primary" id="next"></button></div></section></main>
+<section aria-labelledby="question"><span id="score"></span><h2 id="question"></h2><select id="spanD" aria-label="Tidsrum" hidden><option value="classic">1–6 trin</option><option value="short">Kort tidsrum</option><option value="long">Langt tidsrum</option></select><div id="target"></div><p id="guide"></p><div id="choices"></div><div class="row" id="tools"></div><div id="message" role="status"></div><div class="row" id="actions"><button type="button" id="listen">♫ Hør tiden</button><button type="button" class="primary" id="next"></button></div></section></main>
 <script>
 const $=id=>document.getElementById(id), names=['Aflæs uret','Sig tiden','Stil uret','Hvor lang tid?','Tavleur'],words='tolv et to tre fire fem seks syv otte ni ti elleve'.split(' ');
 let mode=0,t=0,goal=0,step=60,done=false,score=0,drag=null,last=0,history=[];
@@ -101,18 +101,28 @@ $('clock').onlostpointercapture=()=>drag=null;
 function check(ok,b){if(done)return;if(!ok){if(b)b.className='bad';$('message').textContent=mode===3?'Tæl frem fra starttiden til sluttiden.':mode===2?'Den korte røde viser timer. Den lange blå viser minutter.':'Se først på den korte viser. Prøv igen.';return}
 done=true;document.body.classList.add('solved');if(b)b.className='good';$('score').textContent='★ '+(++score)+' rigtige';$('message').textContent=mode===3?'Rigtigt! Der går '+goal+' minutter.':'Rigtigt! Klokken er '+say(t)+'.';$('message').style.color='#147957';$('next').hidden=false;$('next').textContent='Næste opgave →';$('next').focus({preventScroll:true});$('tools').hidden=true}
 function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);$(parent).append(b);return b}
-function task(){done=false;document.body.classList.remove('solved');drag=null;window.speechSynthesis?.cancel();let free=mode===4,set=mode===2;step=+$('level').value;
+let exampleD=true;
+$('spanD').onchange=()=>start(3);
+function task(){
+ $('spanD').hidden=mode!==3;done=false;document.body.classList.remove('solved');drag=null;window.speechSynthesis?.cancel();let free=mode===4,set=mode===2;step=+$('level').value;
 let times=Array.from({length:720/step},(_,i)=>i*step).filter(n=>!history.includes(n));goal=pick(times);history=[goal,...history].slice(0,6);t=set?mod(goal+pick([60,120,-60,step*2])):free?610:goal;
 $('score').textContent='★ '+score+' rigtige';$('score').hidden=free;$('question').textContent=['Hvad er klokken?','Hvordan siger du tiden?','Stil uret på','Hvor lang tid går der?','Prøv dig frem'][mode];$('target').textContent=set?fmt(goal):'';
 $('guide').textContent=['Vælg det tidspunkt, der passer til uret.','Vælg det rigtige udtryk.','Træk i viserne, eller brug knapperne.','Uret viser starttiden. Tæl frem til sluttiden.','Træk i viserne. Den korte røde viser timer, og den lange blå viser minutter.'][mode];
 $('choices').replaceChildren();$('tools').replaceChildren();$('tools').hidden=!(set||free);$('digitalLabel').hidden=!free;$('listen').hidden=!(free||set);$('message').textContent='';$('message').style.color='';$('next').hidden=!set;$('next').textContent='Tjek svar';$('clock').style.touchAction=set||free?'none':'auto';$('clock').style.cursor=set||free?'grab':'default';
 if(set||free){for(let d of [...new Set([60,step,...(step===60?[15]:[])])])for(let sign of [-1,1])button('tools',(sign<0?'−':'+')+(d===60?'1 time':d+' min'),()=>update(t+d*sign));if(free)button('tools','Nyt tidspunkt',()=>update(pick(times.filter(n=>n!==t))))}
 else{let values=new Set(),label=mode===1?say:fmt;
-if(mode===3){let unit=Math.max(step,1);goal=unit*pick([1,2,3,4,5,6]);$('target').textContent=fmt(t)+' → '+fmt(t+goal);label=n=>n+' min';values.add(goal);while(values.size<3)values.add(unit*pick([1,2,3,4,5,6]))}
+if(mode===3){let unit=Math.max(step,1);const length=$('spanD').value;
+ const n=length==='classic'?6:Math.max(2,Math.floor(60/unit));
+ const offset=length==='long'?n:0;
+ goal=unit*(offset+1+Math.floor(Math.random()*n));
+ if(exampleD&&unit===1&&length!=='classic'){
+   [t,goal]=length==='long'?[527,78]:[595,17];
+ }
+ exampleD=false;$('target').textContent=fmt(t)+' → '+fmt(t+goal);label=n=>n+' min';values.add(goal);for(const delta of shuffle([-unit,unit,2*unit,-2*unit,60])){if(goal+delta>0)values.add(goal+delta);if(values.size===3)break}}
 else{values.add(goal);for(let d of shuffle([step,-step,60,-60,2*step,-2*step])){values.add(mod(goal+d));if(values.size===3)break}}
 for(let v of shuffle([...values]))button('choices',label(v),b=>check(v===goal,b))}
 draw()}
-function start(i){mode=i;score=0;history=[];$('activity').value=String(i);document.body.dataset.mode=String(i);task()}
+function start(i){exampleD=true;mode=i;score=0;history=[];$('activity').value=String(i);document.body.dataset.mode=String(i);task()}
 names.forEach((v,i)=>$('activity').add(new Option(v,i)));$('activity').onchange=()=>start(+$('activity').value);$('next').onclick=()=>done?(task(),($('choices').querySelector('button')||$('tools').querySelector('button')||$('activity')).focus({preventScroll:true})):check(t===goal);$('level').onchange=()=>start(mode);$('marks').onchange=$('digital').onchange=draw;
 $('listen').onclick=()=>{let text='Klokken er '+say(mode===2?goal:t);if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('message').textContent=text;return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='da-DK';u.rate=.85;u.onerror=()=>{if(!done)$('message').textContent=text};speechSynthesis.speak(u)};const full=$('full');full.hidden=!document.documentElement.requestFullscreen;
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{ $('message').textContent='Fuld skærm er ikke tilgængelig her.' }};
@@ -188,11 +198,18 @@ const dial=(m,hour,minute)=>{
  line(270,126,...point(m/12,56),hour?rust:'#aec0c3',9)+line(270,126,...point(m,94),minute?sea:'#aec0c3',6)+dot(270,126,7)
 };
 const base=time-time%60;
-if(mode===3)return {title:'Hvor lang tid går der?',steps:[
+if(mode===3){
+ const jumps=[],times=[t];let left=goal;
+ while(left){const d=Math.min(left,60-times.at(-1)%60);jumps.push(d);times.push(times.at(-1)+d);left-=d}
+ const x=i=>48+444*i/jumps.length;
+ const pathD=p=>times.map((m,i)=>dot(x(i),162,7,sea)+txt(x(i),199,fmt(m),17)+
+ (i<jumps.length?'<g opacity="'+Math.min(1,Math.max(0,p*jumps.length-i))+'"><path d="M'+x(i)+' 150 Q '+((x(i)+x(i+1))/2)+' 54 '+x(i+1)+' 150" fill="none" stroke="'+sea+'" stroke-width="5"/>'+txt((x(i)+x(i+1))/2,82,'+'+jumps[i],21,rust)+'</g>':'')).join('');
+ return {title:'Hvor lang tid går der?',steps:[
  ['Find starttiden. Se på begge visere.',()=>dial(t,true,true)],
  ['Følg minutviseren. Hver hel omgang er én time.',p=>dial(t+goal*p,true,true)+txt(65,120,Math.floor(goal*p/60)+' omg.',18)],
- ['Tæl hele timer og de sidste minutter hver for sig.',()=>dial(t+goal,true,true)]
-]};
+ ['Tæl minutterne frem til hver hel time og til sidst til målet.',pathD],
+ [jumps.join(' + ')+(jumps.length>1?' = '+goal:'')+' min. Forklar springene for din makker.',()=>pathD(1)]
+ ]};}
 return {title:mode===2?'Stil viserne':'Læs viserne',steps:[
  ['Den korte viser peger på timen eller er på vej mod den næste.',p=>dial(time-60+60*ease(p),true,false)+txt(67,117,'Timer',21,rust)],
  ['Den lange viser tæller minutter fra 12. Der er fem minutter mellem to tal.',p=>dial(base+(time%60)*p,false,true)+txt(65,117,'Minutter',20,sea)],
@@ -201,7 +218,7 @@ return {title:mode===2?'Stil viserne':'Læs viserne',steps:[
 
 }
 })();
-</script><!-- KLASSEMENU --><script>
+</script><style>#spanD{font:700 16px system-ui;color:#164450;background:#e1f3eb;border:1px solid #67978a;border-radius:12px;padding:7px 12px;min-height:40px}#spanD[hidden]{display:none}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[9,"Klokkemesteren","../../","🕰️","Øv klokken med viserne på uret.","#activity","Aktivitet","level","Niveau"];

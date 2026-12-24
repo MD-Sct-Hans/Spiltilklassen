@@ -60,7 +60,7 @@ body:not(.playing)>header nav button,.play-toolbar button,.play-toolbar summary{
     <label>Overemne<input id="topic" placeholder="Energi"></label>
   </div>
   <div class="je-controls">
-    <div class="je-status"><h3>Kategorier og spørgsmål</h3><span id="progress" class="small"></span><label class="je-public-share" for="autoBankShare" title="Andre kan se kategorinavn, spørgsmål, facit, fag og klassetrin. Ekstra AI-instruktioner deles ikke. Indstillingen gælder denne fane."><input id="autoBankShare" type="checkbox" checked> Automatisk deling i fælles Idébank</label></div>
+    <div class="je-status"><h3>Kategorier og spørgsmål</h3><span id="progress" class="small"></span><label class="je-public-share">Forslag gemmes som kladde. Del først efter gennemgang.</label></div>
     <div class="je-actions">
       <button id="aiNamed" class="primary" aria-label="Generér alle navngivne kategorier med AI">✦ Udfyld</button>
       <button id="aiAll" class="secondary" aria-label="Find på hele spillet med AI">AI · Forslag</button>
@@ -124,33 +124,7 @@ function renderEditor(){
  $('progress').textContent=game.categories.flatMap(c=>c.questions).filter(q=>q.q&&q.a).length+' af '+game.categories.length*5+' udfyldt';
 }
 function changed(){persist();renderEditor()}$('add').onclick=()=>{if(game.categories.length<8){game.categories.push(cat('Kategori '+(game.categories.length+1)));editorCat=game.categories.length-1;changed()}};$('remove').onclick=()=>{if(game.categories.length>1&&confirm('Fjern sidste kategori?')){game.categories.pop();changed()}};$('new').onclick=()=>{if(confirm('Opret nyt spil? Gem først, hvis du vil beholde det gamle.')){game=fresh();used.clear();teams=[];persist();sync()}};function openEdit(i,j){editPos={i,j};let q=game.categories[i].questions[j];$('editHeading').textContent=game.categories[i].name+' · '+(j+1)*100+' point';for(const [id,k] of [['question','q'],['answer','a'],['image','image']])$(id).value=q[k]||'';$('editDialog').showModal()}function safeImage(s){try{return new URL(s).protocol==='https:'?s:''}catch{return ''}}$('saveCell').onclick=()=>{let {i,j}=editPos;game.categories[i].questions[j]={q:$('question').value.trim(),a:$('answer').value.trim(),image:safeImage($('image').value)};changed();$('editDialog').close()};$('closeEdit').onclick=()=>$('editDialog').close();$('aiCell').onclick=()=>{$('editDialog').close();openAI({type:'question',...editPos})};$('aiAll').onclick=()=>openAI({type:'game'});$('aiNamed').onclick=()=>generateNamed({type:'named'});function initTeams(){teams=Array.from({length:Number($('teamCount').value)},(_,i)=>({name:'Hold '+(i+1),score:0}));active=0}function start(){if(!game.categories.some(c=>c.questions.some(q=>q.q&&q.a))){say('Udfyld mindst ét spørgsmål og facit først.');return}used.clear();initTeams();page('play')}$('start').onclick=start;$('teamCount').onchange=()=>{if(teams.some(t=>t.score)&&!confirm('Ændre antal hold og nulstille point?')){$('teamCount').value=String(teams.length);return}initTeams();renderPlay()};$('reset').onclick=()=>{if(confirm('Nulstil spilleplade og point?')){used.clear();initTeams();renderPlay()}};$('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>say('Fuldskærm understøttes ikke her.'))};function renderPlay(){$('playTitle').textContent=game.title;let t=$('teams');t.replaceChildren();$('teamNames').replaceChildren();teams.forEach((team,i)=>{let box=btn('',()=>{active=i;renderPlay()},'team '+(active===i?'active':''));box.setAttribute('aria-pressed',String(active===i));box.append(el('span',team.name),el('strong',team.score));t.append(box);let label=el('label','Navn på hold '+(i+1)),n=el('input');n.value=team.name;n.onchange=()=>{team.name=n.value.trim()||'Hold '+(i+1);renderPlay()};label.append(n);$('teamNames').append(label)});let g=$('playGrid');g.style.setProperty('--n',game.categories.length);g.replaceChildren();game.categories.forEach((c,i)=>{let col=el('div',undefined,'column');col.append(el('div',c.name,'category'));c.questions.forEach((q,j)=>{let b=btn(used.has(i+':'+j)?'—':String((j+1)*100),()=>showClue(i,j),'tile');b.disabled=used.has(i+':'+j)||!q.q||!q.a;col.append(b)});g.append(col)})}function showClue(i,j){cluePos={i,j};let q=game.categories[i].questions[j];$('clueHeading').textContent=game.categories[i].name+' · '+(j+1)*100;$('clue').textContent=q.q;$('facit').textContent=q.a;$('facit').classList.add('hidden');$('reveal').disabled=false;let img=safeImage(q.image||'');$('clueImage').classList.toggle('hidden',!img);if(img)$('clueImage').src=img;else $('clueImage').removeAttribute('src');options($('awardTeam'),teams.map((t,i)=>String(i)));Array.from($('awardTeam').options).forEach((o,i)=>o.textContent=teams[i].name);$('awardTeam').value=String(active);$('playDialog').showModal();clearInterval(tick);let sec=Number($('seconds').value);$('timer').textContent=sec?sec+' s':'';if(sec)tick=setInterval(()=>{sec--; $('timer').textContent=sec?sec+' s':'Tiden er gået';if(!sec)clearInterval(tick)},1000)}$('reveal').onclick=()=>{$('facit').classList.remove('hidden');$('reveal').disabled=true;clearInterval(tick)};function award(mult){let {i,j}=cluePos,k=Number($('awardTeam').value);teams[k].score+=mult*(j+1)*100;used.add(i+':'+j);active=(k+1)%teams.length;$('playDialog').close();renderPlay()}$('correct').onclick=()=>award(1);$('wrong').onclick=()=>award(-1);$('skip').onclick=()=>award(0);$('cancelClue').onclick=()=>$('playDialog').close();$('playDialog').onclose=()=>clearInterval(tick);function validate(x){if(!x||!Array.isArray(x.categories)||x.categories.length<1||x.categories.length>8)throw Error('Spillet skal have 1–8 kategorier.');let str=v=>typeof v==='string'?v.slice(0,10000):'';let result={...fresh(),title:str(x.title)||'Importeret spil',grade:levels.includes(x.grade)?x.grade:'Voksen',subject:str(x.subject),topic:str(x.topic),instructions:str(x.instructions),categories:x.categories.map(c=>{if(!c||!Array.isArray(c.questions)||c.questions.length!==5)throw Error('Hver kategori skal have præcis fem spørgsmål.');return {name:str(c.name)||'Kategori',questions:c.questions.map(q=>({q:str(q?.q),a:str(q?.a),image:safeImage(str(q?.image))}))}})};return result}function saveGame(){let copy=JSON.parse(JSON.stringify(game));saved=[...saved.filter(x=>x.id!==copy.id),copy];if(write('stjk.saved',saved))say('Spillet er gemt på denne enhed.')} $('save').onclick=saveGame;$('export').onclick=()=>{let a=el('a');let u=URL.createObjectURL(new Blob([JSON.stringify(game,null,2)],{type:'application/json'}));a.href=u;a.download='jeopardy.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{game=validate(JSON.parse(await $('file').files[0].text()));used.clear();teams=[];persist();sync();say('Spil importeret.')}catch(e){say('Import mislykkedes: '+e.message)}$('file').value=''};function loadGame(x){game=validate(x);teams=[];used.clear();persist();page('editor')}function renderSaved(){let box=$('savedCards');box.replaceChildren();if(!saved.length)box.append(el('p','Ingen gemte spil endnu.'));saved.forEach(x=>{let a=el('article');a.append(el('h3',x.title),el('p',x.grade+' · '+x.categories.length+' kategorier'),btn('Åbn',()=>{game=JSON.parse(JSON.stringify(x));teams=[];used.clear();persist();page('editor')}),btn('Slet',()=>{if(confirm('Slet gemt spil?')){saved=saved.filter(y=>y.id!==x.id);write('stjk.saved',saved);renderSaved()}},'danger'));box.append(a)})}
-const example={title:'Energi',grade:'6. klasse',subject:'Natur/teknologi',categories:[{name:'Energi',questions:[{q:'Hvilken stjerne giver Jorden lys og varme?',a:'Solen.'},{q:'Hvilken energiform har en bold, der triller?',a:'Bevægelsesenergi.'},{q:'Nævn tre vedvarende energikilder.',a:'Fx sol, vind og vandkraft.'},{q:'Hvilke energiomdannelser sker i en lommelygte med batterier?',a:'Kemisk energi → elektrisk energi → lys og varme.'},{q:'Hvorfor bliver hænder varme, når man gnider dem mod hinanden?',a:'Friktion omdanner bevægelsesenergi til varme. Energien bevares.'}]}]};function api(path,body){if(!CONFIG.endpoint)throw Error('Onlineforbindelsen er ikke konfigureret.');return fetch(CONFIG.endpoint.replace(/\/$/,'')+'/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{'x-teacher-code':accessCode()}:{}),...(CONFIG.anonKey?{'Authorization':'Bearer '+CONFIG.anonKey,'apikey':CONFIG.anonKey}:{})},...(body?{body:JSON.stringify(body)}:{})}).then(async r=>{let v=await r.json();if(r.status===401)sessionStorage.removeItem('stjk.code');if(!r.ok)throw Error(v.error||'Serverfejl');return v})}function accessCode(){let code=sessionStorage.getItem('stjk.code');if(!code){code=prompt('Indtast lærerens adgangskode til onlinefunktionen:');if(!code)throw Error('Adgangskode mangler.');sessionStorage.setItem('stjk.code',code)}return code}const autoBankSwitch=$('autoBankShare');
-const autoBankKey='stjk.autoBankShare.v1';
-const sentBankCategories=new Set();
-try{autoBankSwitch.checked=sessionStorage.getItem(autoBankKey)!=='no'}catch(_){}
-if(!CONFIG.endpoint){autoBankSwitch.checked=false;autoBankSwitch.disabled=true}
-function updateAutoBankLabel(){
- const on=autoBankSwitch.checked;
- $('autoBankIndicator').hidden=!on;
- const named=$('aiNamed'), all=$('aiAll');
- named.textContent=on?'✦ Udfyld og del':'✦ Udfyld';
- named.setAttribute('aria-label',on?'Generér og del alle navngivne kategorier i den fælles Idébank':'Generér alle navngivne kategorier med AI');
- all.textContent=on?'AI · Forslag og del':'AI · Forslag';
- all.setAttribute('aria-label',on?'Generér kategorier til hele spillet og del dem i den fælles Idébank':'Find på hele spillet med AI');
- document.querySelectorAll('#editGrid .category-ai').forEach((el,i)=>{
-  el.title=on?'Generér 5 spørgsmål, og del kategorien i den fælles Idébank':'Generér 5 spørgsmål med AI';
-  el.setAttribute('aria-label',on?'Generér og del kategori '+(i+1):'Generér 5 spørgsmål i kategori '+(i+1));
- });
-}
-autoBankSwitch.addEventListener('change',()=>{
- if(autoBankSwitch.checked&&!confirm('Del nye AI-kategorier automatisk i den fælles online Idébank i denne fane? Andre kan se kategorinavn, spørgsmål, facit, fag og klassetrin. Undlad personoplysninger.')){
-   autoBankSwitch.checked=false;
- }
- try{sessionStorage.setItem(autoBankKey,autoBankSwitch.checked?'yes':'no')}catch(_){}
- updateAutoBankLabel();
-});
-updateAutoBankLabel();
-function bankShareItem(categories,{single=false,automatic=false}={}){
+const example={title:'Energi',grade:'6. klasse',subject:'Natur/teknologi',categories:[{name:'Energi',questions:[{q:'Hvilken stjerne giver Jorden lys og varme?',a:'Solen.'},{q:'Hvilken energiform har en bold, der triller?',a:'Bevægelsesenergi.'},{q:'Nævn tre vedvarende energikilder.',a:'Fx sol, vind og vandkraft.'},{q:'Hvilke energiomdannelser sker i en lommelygte med batterier?',a:'Kemisk energi → elektrisk energi → lys og varme.'},{q:'Hvorfor bliver hænder varme, når man gnider dem mod hinanden?',a:'Friktion omdanner bevægelsesenergi til varme. Energien bevares.'}]}]};function api(path,body){if(!CONFIG.endpoint)throw Error('Onlineforbindelsen er ikke konfigureret.');return fetch(CONFIG.endpoint.replace(/\/$/,'')+'/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{'x-teacher-code':accessCode()}:{}),...(CONFIG.anonKey?{'Authorization':'Bearer '+CONFIG.anonKey,'apikey':CONFIG.anonKey}:{})},...(body?{body:JSON.stringify(body)}:{})}).then(async r=>{let v=await r.json();if(r.status===401)sessionStorage.removeItem('stjk.code');if(!r.ok)throw Error(v.error||'Serverfejl');return v})}function accessCode(){let code=sessionStorage.getItem('stjk.code');if(!code){code=prompt('Indtast lærerens adgangskode til onlinefunktionen:');if(!code)throw Error('Adgangskode mangler.');sessionStorage.setItem('stjk.code',code)}return code}function updateAutoBankLabel(){} function bankShareItem(categories,{single=false,automatic=false}={}){
  const item=validate({
   title:single?categories[0].name:game.title,
   grade:game.grade,subject:game.subject,
@@ -160,33 +134,40 @@ function bankShareItem(categories,{single=false,automatic=false}={}){
  delete item.instructions;
  return item;
 }
-function categoryShareKey(item){
- return JSON.stringify([item.grade,item.subject,item.categories]);
-}
-async function autoPublishCategories(target){
- const indexes=target.type==='category'?[target.i]:target.type==='named'?target.indices:game.categories.map((_,i)=>i);
- const items=indexes.map(i=>bankShareItem([game.categories[i]],{single:true,automatic:true}));
- const result={sent:0,failed:0,existing:0};
- for(let i=0;i<items.length;i++){
-   const item=items[i],key=categoryShareKey(item);
-   if(sentBankCategories.has(key)){result.existing++;continue}
-   say('Deler AI-kategori '+(i+1)+' af '+items.length+' i Idébanken…');
-   try{
-    await api('publish',{game:item});
-    sentBankCategories.add(key);result.sent++;
-   }catch(_){result.failed++}
- }
- return result;
+function review(item,sharing){
+ return new Promise(resolve=>{
+ const d=document.createElement('dialog');d.className='ksB';d.id='reviewB';
+ d.setAttribute('aria-label','Gennemgå spørgsmål');
+ d.innerHTML='<div class="headB"></div><div class="bodyB"></div><div class="actionsB"><button id="cancelB"></button><button class="goB" id="approveB"></button></div>';
+ d.firstChild.textContent=(sharing?'Gennemgå før deling':'Nyt forslag · ikke delt')+' · '+item.grade;
+ const list=d.children[1];
+ function line(tag,txt){let e=document.createElement(tag);e.textContent=txt;list.append(e);return e}
+ line('p',item.title+' · '+item.subject);
+ line('p',sharing?(CONFIG.endpoint?'Offentlig Idébank · Kontrollér facit og fjern personoplysninger.':'Kun på denne enhed'):'Gem som kladde for at rette teksten. Der deles ikke noget.').className='noteB';
+ for(const c of item.categories){
+ if(!sharing&&!c.questions.some(q=>q.q||q.a))continue;
+ line('h3',c.name);for(const [i,q] of c.questions.entries()){
+ if(!sharing&&!q.q&&!q.a)continue;
+ line('strong',(i+1)+'. '+(q.q||'Spørgsmål mangler'));
+ line('p','Facit · '+(q.a||'Mangler'));
+ if(q.image){const img=line('img','');img.alt='Billede til spørgsmål '+(i+1);img.style.maxWidth='100%';img.src=q.image}
+ }}
+ const [back,go]=d.lastChild.children;
+ back.textContent=sharing?'Tilbage':'Kassér';go.textContent=sharing?(CONFIG.endpoint?'Del offentligt':'Gem lokalt'):'Gem kladde';
+ back.onclick=()=>d.close();go.onclick=()=>d.close('yes');
+ d.onclose=()=>{d.remove();resolve(d.returnValue==='yes')};
+ document.body.append(d);d.showModal()
+ })
 }
 async function publish(i){
  const single=Number.isInteger(i);
  const item=bankShareItem(single?[game.categories[i]]:game.categories,{single});
  if(item.categories.some(c=>c.questions.some(q=>!q.q||!q.a))){say('Udfyld alle spørgsmål og facit i det, du deler.');return}
- if(!confirm(CONFIG.endpoint?'Del offentligt? Undlad personoplysninger.':'Gem i den lokale idébank på denne enhed?'))return;
+ if(!await review(item,true))return;
  try{
   if(CONFIG.endpoint){
    await api('publish',{game:item});
-   if(single)sentBankCategories.add(categoryShareKey(item));
+   
   }else if(!write('stjk.bank',[...localBank,item]))return;
   else localBank.push(item);
   say(CONFIG.endpoint?'Sendt til idébanken.':'Gemt i lokal idébank.');
@@ -208,15 +189,15 @@ function qualityIssue(q){const question=normalized(q.q),answer=normalized(q.a);c
 function validateAI(x,t){const seen=new Set();const check=q=>{if(typeof q?.q!=='string'||!q.q.trim()||typeof q?.a!=='string'||!q.a.trim())throw Error('Et spørgsmål mangler tekst eller facit.');const issue=qualityIssue(q);if(issue)throw Error(issue+': '+q.q.slice(0,160));const key=normalized(q.q);if(seen.has(key))throw Error('Gentaget spørgsmål');seen.add(key);return {q:q.q.trim(),a:q.a.trim(),image:''}};const five=qs=>{if(!Array.isArray(qs)||qs.length!==5)throw Error('Der skal være fem spørgsmål.');return qs.map(check)};if(t.type==='question')return check(x);if(t.type==='category')return five(x.questions);if(!Array.isArray(x.categories)||x.categories.length!==(t.type==='named'?t.indices.length:game.categories.length))throw Error('Forkert antal kategorier.');return x.categories.map((c,j)=>{if(typeof c.name!=='string'||!c.name.trim())throw Error('Kategorinavn mangler');if(t.type==='named'&&c.name!==game.categories[t.indices[j]].name)throw Error('Kategorinavn eller rækkefølge er ændret');return {name:c.name,questions:five(c.questions)}})}
 function installAI(result,t){if(t.type==='question')game.categories[t.i].questions[t.j]=result;else if(t.type==='category')game.categories[t.i].questions=result;else if(t.type==='named')t.indices.forEach((i,j)=>{game.categories[i].questions=result[j].questions});else game.categories=result;changed()}
 let aiBusy=false;
-async function openAI(t){if(aiBusy)return;const existing=t.type==='question'?[game.categories[t.i].questions[t.j]]:t.type==='category'?game.categories[t.i].questions:t.type==='named'?t.indices.flatMap(i=>game.categories[i].questions):game.categories.flatMap(c=>c.questions);if(!t.approved&&existing.some(q=>q.q||q.a)&&!confirm('Erstat eksisterende spørgsmål i det valgte område?'))return;const shareAfter=Boolean(CONFIG.endpoint&&autoBankSwitch.checked&&t.type!=='question');aiBusy=true;const editor=$('editor'),header=document.querySelector('header');editor.inert=true;header.inert=true;const status=$('notice');status.classList.add('ai-working');status.setAttribute('aria-busy','true');say('AI genererer spørgsmål og kontrollerer formuleringer…');try{const prompt=makePrompt(t);let response=await api('generate',{prompt});let result;try{result=validateAI(response.result,t)}catch(e){say('AI retter en fejl i spørgsmålene…');response=await api('generate',{prompt:prompt+'\nFørste svar blev afvist: '+e.message+'\nLav et nyt, komplet svar, hvor fejlen og lignende fejl er rettet.'});result=validateAI(response.result,t)}installAI(result,t);
-let feedback='AI-spørgsmål indsat. Kontrollér facit før spil.';
-if(shareAfter){
- const shared=await autoPublishCategories(t);
- if(shared.sent)feedback+=' '+(shared.sent===1?'1 kategori delt':shared.sent+' kategorier delt')+' i Idébanken.';
- if(shared.existing)feedback+=' '+shared.existing+' allerede delt.';
- if(shared.failed)feedback+=' Deling kunne ikke bekræftes for '+shared.failed+'. Spørgsmålene ligger stadig i kladden. Tjek Idébanken før du deler igen.';
-}
-say(feedback)}catch(e){say('AI kunne ikke udfylde: '+e.message+'. Dine eksisterende spørgsmål er bevaret.');}finally{aiBusy=false;editor.inert=false;header.inert=false;status.classList.remove('ai-working');status.removeAttribute('aria-busy')}}
+async function openAI(t){if(aiBusy)return;const existing=t.type==='question'?[game.categories[t.i].questions[t.j]]:t.type==='category'?game.categories[t.i].questions:t.type==='named'?t.indices.flatMap(i=>game.categories[i].questions):game.categories.flatMap(c=>c.questions);if(!t.approved&&existing.some(q=>q.q||q.a)&&!confirm('Erstat eksisterende spørgsmål i det valgte område?'))return;aiBusy=true;const editor=$('editor'),header=document.querySelector('header');editor.inert=true;header.inert=true;const status=$('notice');status.classList.add('ai-working');status.setAttribute('aria-busy','true');say('AI genererer spørgsmål og kontrollerer formuleringer…');try{const prompt=makePrompt(t);let response=await api('generate',{prompt});let result;try{result=validateAI(response.result,t)}catch(e){say('AI retter en fejl i spørgsmålene…');response=await api('generate',{prompt:prompt+'\nFørste svar blev afvist: '+e.message+'\nLav et nyt, komplet svar, hvor fejlen og lignende fejl er rettet.'});result=validateAI(response.result,t)}const candidate=structuredClone(game);
+ if(t.type==='question')candidate.categories[t.i].questions[t.j]=result;
+ else if(t.type==='category')candidate.categories[t.i].questions=result;
+ else if(t.type==='named')t.indices.forEach((i,j)=>candidate.categories[i].questions=result[j].questions);
+ else candidate.categories=result;
+ if(!await review(candidate,false)){say('Forslaget er kasseret. Den tidligere kladde er bevaret.');return}
+ installAI(result,t);
+ const feedback='Gemt i kladden. Ret spørgsmål og facit, før du vælger Del.';
+ say(feedback)}catch(e){say('AI kunne ikke udfylde: '+e.message+'. Dine eksisterende spørgsmål er bevaret.');}finally{aiBusy=false;editor.inert=false;header.inert=false;status.classList.remove('ai-working');status.removeAttribute('aria-busy')}}
 async function generateNamed(t){const named=c=>c.name.trim()&&!/^(kategori\s*\d*|ny kategori)$/i.test(c.name.trim());if(t.type==='named'){t.indices=game.categories.map((c,i)=>named(c)?i:-1).filter(i=>i>=0);if(!t.indices.length){say('Skriv mindst ét kategorinavn først.');return}}else if(!named(game.categories[t.i])){say('Skriv kategoriens navn først.');return}await openAI(t)}
 for(const id of ['save','export','new'])$(id).addEventListener('click',()=>$('editorTools').close());
 $('file').addEventListener('change',()=>$('editorTools').close());
@@ -377,6 +358,21 @@ body #editor label:has(#autoBankShare){min-height:36px}
 body #editor .je-picker{height:auto}
 }
 @media(max-width:520px){body header nav button{padding-inline:7px}body #editor .je-actions button{padding-inline:5px}}
+</style><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
 </style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
@@ -428,6 +424,7 @@ header,footer{padding:6px 16px}footer{padding-bottom:10px}section{padding:6px 18
  <div class="choices"><h2></h2><div class="tiles" role="group"></div></div>
  <div class="settings"><label hidden><span></span><select></select></label>
  <label hidden id="second"><span></span><select></select></label></div>
+ <label id="modeB" hidden><span></span><select></select></label>
  </section>
  <footer><button id="resume">Fortsæt</button><button id="launch">Start spil →</button></footer>
  </div>
@@ -461,9 +458,16 @@ function choose(index){
  [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
  q('label').hidden=!extra||(id===15&&index===1)||(id===23&&index===0);
  q('#second').hidden=!second||(id===23&&index===0);
+ q('#modeB').hidden=!window.ksChoiceB||(id===16&&index!==4);
 }
 function openMenu(){
  if(box.open)return;
+ if(window.ksChoiceB){
+ const {caption,options,current}=window.ksChoiceB;
+ q('#modeB span').textContent=caption;
+ q('#modeB select').replaceChildren(...options.map(([v,t])=>new Option(t,v)));
+ q('#modeB select').value=current();
+ }
  if(playing&&[22,23].includes(id)&&s.phase==='work'){
  pauseAt=performance.now();document.documentElement.setAttribute('data-robotpause','');
  }
@@ -525,6 +529,7 @@ launch.onclick=()=>{
  }else if(id===7||id===1||j!==original||id===15&&j===1)t?.click();
  if(extra&&!q('label').hidden)change(el(extra),option.value);
  if(second&&!q('#second').hidden)change(el(second),q('#second select').value);
+ if(!q('#modeB').hidden)window.ksChoiceB.apply(q('#modeB select').value);
  if(id===22)el('start').click();
  playing=true;
 };

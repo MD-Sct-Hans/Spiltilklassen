@@ -1,8 +1,16 @@
 <!doctype html><html lang="da"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="game:title" content="Geometriværkstedet"><meta name="game:grades" content="3,4,5,6"><meta name="game:subject" content="Matematik"><meta name="game:description" content="Træk Hoppehelten på et gitter, eller drej figurer med digitalt madpapir."><title>Geometriværkstedet</title>
 <style>*{box-sizing:border-box}body{margin:0;font:600 16px system-ui;color:#153943;background:#f6f5ef;height:100dvh;display:flex;flex-direction:column}nav{display:flex;align-items:center;gap:10px;padding:10px 3%;background:white;flex-wrap:wrap}strong{font-size:clamp(16px,2vw,24px);margin-right:auto}button{font:inherit;color:inherit;background:#edf2ef;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}button[aria-pressed=true]{background:#ffd085}iframe{width:100%;border:0;flex:1}output{color:#17634f}dialog{border:none;border-radius:22px;color:inherit;max-width:min(420px,95vw);padding:30px}dialog::backdrop{background:#123640aa}@media(max-width:740px){nav{gap:5px;font-size:13px}strong{width:100%}button{padding:8px}}</style><style id="klasse-fit">body{overflow:hidden}iframe{min-height:0}nav{gap:4px;padding:5px 2%}nav button{padding:6px 8px}dialog{max-height:92dvh;overflow:auto}</style>
 <nav class="ks-top" aria-label="Spilmenu"><strong class="ks-title">◩ Geometriværkstedet</strong><div class="ks-tools"><button onclick="showTab(0)">↗ Flytninger</button><button onclick="showTab(1)">↻ Drejning</button><output></output><button onclick="info.showModal()">ⓘ Sådan gør du</button></div></nav>
-<dialog id="info"><h2>To slags bevægelse</h2><p><b>Flytning</b> · Træk den orange Hoppehelt, eller brug pilene. Følg ét hjørne, tæl felterne, og tryk Tjek svar. På Svær aflæser du i stedet flytningen.</p><p><b>Drejning</b> · Træk papiret over figuren og P. Sæt stiften i P, tegn kanterne fra hjørne til hjørne og drej papiret. Tryk af, når vinklen passer.</p><p>Klar 10 af hver. Du kan skifte fane undervejs. Dine opgaver bliver stående, indtil du lukker eller genindlæser siden.</p><button onclick="info.close()">Tilbage</button></dialog>
-<dialog id="end"><h2>20 opgaver klaret!</h2><p>Hvad sker der med afstanden fra hvert hjørne til P, når du drejer figuren?</p><button onclick="end.close()">Øv videre</button> <button onclick="location.reload()">Ny runde</button></dialog>
+<dialog id="info"><h2>To slags bevægelse</h2><p><b>Flytning</b> · Træk den orange Hoppehelt, eller brug pilene. Følg ét hjørne, tæl felterne, og tryk Tjek svar. På Svær aflæser du i stedet flytningen.</p><p><b>Drejning</b> · Træk papiret over figuren og P. Sæt stiften i P, tegn kanterne fra hjørne til hjørne og drej papiret. Tryk af, når vinklen passer.</p><p>Klar 10 af hver. Du kan skifte fane undervejs. Dine opgaver bliver stående, indtil du lukker eller genindlæser siden.</p><button id="compareD">Flyttet eller drejet?</button> <button onclick="info.close()">Tilbage</button></dialog>
+<dialog class="ksB" id="pairD" aria-labelledby="titleD"><div class="headB" id="titleD">Flyttet eller drejet?</div><div class="bodyB">
+<svg viewBox="0 0 400 180" role="img" aria-label="Før og efter. Følg det gule hjørne.">
+<defs><pattern id="gridD" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ecf7f3" stroke="#bfd9d9"/></pattern>
+<g id="pieceD"><path d="M0 0V-60H40V-40H80V0Z" fill="#1c8988" stroke="#104359" stroke-width="3"/><circle cx="40" cy="-60" r="7" stroke="#683e14" stroke-width="2" fill="#ffd264"/></g></defs>
+<rect width="400" height="180" fill="url(#gridD)"/><path d="M200 0V180" stroke="#fffdf6" stroke-width="9"/>
+<g fill="#163a50" font-size="15"><text x="10" y="18">Før</text><text x="210" y="18">Efter</text>
+<use href="#pieceD" x="80" y="100"/><g transform="translate(280 100)"><use id="afterD" href="#pieceD"/></g>
+<circle cx="80" cy="100" r="4"/><circle cx="280" cy="100" r="4"/><text x="63" y="115">P</text><text x="263" y="115">P</text></g></svg>
+<div role="status" id="whyD"></div></div><div class="actionsB"><button>Flyttet</button><button>Drejet</button><button class="goB" hidden>Næste</button><button>Tilbage</button></div></dialog><dialog id="end"><h2>20 opgaver klaret!</h2><p>Hvad sker der med afstanden fra hvert hjørne til P, når du drejer figuren?</p><button onclick="end.close()">Øv videre</button> <button onclick="location.reload()">Ny runde</button></dialog>
 <script>let points=[0,0],active=0;
 function showTab(i){active=i;document.querySelectorAll('iframe').forEach((el,j)=>el.hidden=j!==i);document.querySelectorAll('nav button').forEach((b,j)=>{if(j<2)b.setAttribute('aria-pressed',j===i)});document.querySelector('output').textContent=points.join(' + ')+' / 20'}
 function clearOne(i){points[i]=0;showTab(active)}
@@ -184,6 +192,39 @@ return {title:'Flyt figuren uden at dreje',steps}
 
 }
 })();
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#pairD svg{display:block;width:100%;height:min(32dvh,42vw)}#pairD button[hidden]{display:none}#whyD{text-align:center}</style><script>
+(function setup(){
+ const q=id=>document.getElementById(id),box=q('pairD'),[move,turn,next,close]=box.querySelectorAll('button');
+ let spin=false;
+ function draw(){
+ q('afterD').setAttribute('transform',spin?'rotate(-90)':'translate(-40 40)');
+ q('whyD').textContent='Følg det gule hjørne. Hvad sker der ved P?';
+ next.hidden=true;move.disabled=turn.disabled=false;
+ }
+ q('compareD').onclick=()=>{q('info').close();draw();box.showModal()};
+ function check(answer){
+ if(answer!==spin){q('whyD').textContent='Prøv igen. Peg på det hjørne, der startede ved P.';return}
+ q('whyD').textContent=spin?'Ja! P ligger fast. Figuren drejer 90° mod uret.':'Ja! Alle hjørner flytter to felter til venstre og to ned.';
+ next.hidden=false;move.disabled=turn.disabled=true;next.focus()
+ }
+ move.onclick=()=>check(false);turn.onclick=()=>check(true);
+ next.onclick=()=>{spin=!spin;draw();move.focus()};close.onclick=()=>box.close()
+})()
 </script><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';

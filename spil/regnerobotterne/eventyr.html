@@ -330,7 +330,7 @@ dialog .type-key{color:#dce7fe;font-size:clamp(.65rem,1.9vmin,.85rem);margin:2px
       <div id="mapGrid" aria-label="Ruter gennem robotbyen">
         
       </div>
-      <div class="site"><div class="site-text" aria-live="polite"><strong id="siteTitle"></strong><p id="siteStory"></p></div><button id="siteFight" class="primary">Start kamp</button></div>
+      <div class="site"><div class="site-text" aria-live="polite"><strong id="siteTitle"></strong><p id="siteStory"></p></div><button id="practiceC" aria-label="Øv tre opgaver uden tid">Øv 3</button><button id="siteFight" class="primary">Start kamp</button></div>
     </section>
     <section class="panel setup" id="setup" aria-labelledby="setupTitle">
       <p class="eyebrow">Matematik · 1 mod computeren</p><h2 id="setupTitle">Gør din robot klar</h2>
@@ -698,6 +698,45 @@ function rivalArt(){
  const t=add('text',{x:100,y:124,fill:n.tone,'font-size':20,'text-anchor':'middle','font-weight':900});t.textContent=n.icon;
  $('botCpu').style.filter='drop-shadow(0 0 8px '+n.tone+'66)';
 }
+function practiceC(){
+ if(s.phase!=='map'||!unlocked(selectedNode,pathState.done))return;
+ const node=MAP_NODES[selectedNode],visited=new Set();
+ const d=document.createElement('dialog');d.id='trainC';d.className='ksB';d.setAttribute('aria-label','Øv uden ur');
+ d.innerHTML='<div class="headB"></div><form class="bodyB"><p class="taskC"><label for="numberC"></label> <input id="numberC" inputmode="numeric" autocomplete="off" maxlength="3"></p><div id="frameC" aria-hidden="true"></div><p class="noteB" role="status"></p><button class="goB" type="submit">Tjek svar</button></form><div class="actionsB"><button>Tilbage til kortet</button></div>';
+ const [head,form,bar]=d.children,[task,frame,note,go]=form.children,input=task.lastElementChild;
+ let index=0,problem,ready=false;
+ function nextC(){
+ ready=false;go.textContent='Tjek svar';
+ const op=node.op==='all'?OPS[index%OPS.length]:node.op;
+ do{problem=routeProblem(op,node.band)}while(visited.has(problem.id));
+ visited.add(problem.id);
+ const {a,b}=problem;
+ head.textContent=node.name+' · Øv uden ur · '+(index+1)+' af 3';
+ task.firstElementChild.textContent=a+' '+op+' '+b+' =';
+ input.value='';input.disabled=false;frame.replaceChildren();
+ if(op==='+'&&a+b<=20){
+ for(let j=0;j<(a+b<=10?10:20);j++){const dot=document.createElement('span');dot.className=j<a?'firstC':j<a+b?'lastC':'';frame.append(dot)}
+ }
+ note.textContent='Fortæl en makker, hvordan du regner.';
+ input.focus()
+ }
+ form.onsubmit=e=>{
+ e.preventDefault();
+ if(ready){nextC();return}
+ if(!/^[0-9]+$/.test(input.value.trim())){note.textContent='Skriv et helt tal.';input.focus();return}
+ const {a,b,op,answer}=problem;
+ if(Number(input.value)!==answer){
+ note.textContent='Prøv igen. '+({'+':'Tæl videre fra '+Math.max(a,b)+'.','−':b+' + □ = '+a,'×':'Lav '+a+' grupper med '+b+'.','÷':b+' × □ = '+a})[op];
+ input.focus();input.select();return
+ }
+ index++;input.disabled=true;
+ if(index===3){go.hidden=true;note.textContent='3 af 3 rigtige! Du er klar til at prøve kampen.';bar.firstChild.focus()}
+ else{note.textContent='Rigtigt! Forklar, hvordan du fandt svaret.';ready=true;go.textContent='Næste opgave';go.focus()}
+ };
+ bar.firstChild.onclick=()=>d.close();d.onclose=()=>{d.remove();$('practiceC').focus()};
+ document.body.append(d);d.showModal();nextC()
+}
+$('practiceC').onclick=practiceC;
 $('siteFight').onclick=adventureStart;
 $('mapGear').onclick=openGear;
 $('freeFight').onclick=()=>{s=fresh();gearSetup();stage('setup');$('start').focus()};
@@ -956,7 +995,22 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock()});
 settings();gearSetup();stage('map');renderMap();
-</script><!-- KLASSEMENU --><script>
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#practiceC{flex:none;color:#122941;background:#a2f5db;border-radius:10px;min-height:40px;padding:4px 9px}#trainC{text-align:center;width:min(520px,94vw)}#trainC .bodyB{display:grid;justify-items:center;gap:7px}#trainC .taskC{font-size:clamp(24px,6vmin,40px);margin:0}#numberC{width:3.3em;padding:3px;font:inherit;color:#123440;text-align:center;background:white;border:2px solid #138366;border-radius:10px}#frameC{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#frameC span{width:clamp(17px,3vmin,30px);aspect-ratio:1;border:2px solid #83a097;border-radius:4px}#frameC .firstC{background:#166a64;border-radius:50%}#frameC .lastC{background:#ffbe47;border-color:#976015}#trainC .goB[hidden]{display:none!important}#trainC .noteB{margin:2px}#trainC label{display:inline;color:inherit;font:inherit}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[23,"Regnerobotterne: Eventyr","../../","⚡","Udforsk Robotbyen, eller spil en enkelt kamp.","","Spilform","op","Regneart",["Robotbyen","Fri kamp"]];

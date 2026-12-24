@@ -472,6 +472,26 @@ function render(effect){
  if(choosing)choices();
  scene(effect);roundClock.reflect();
 }
+function ask(k){
+ const d=DATA[k],box=document.createElement('dialog');
+ box.className='ksB';box.id='natureD';box.setAttribute('aria-labelledby','questionD');
+ box.innerHTML='<div class="headB" id="questionD"></div><div class="bodyB"><div id="picturesD"></div><div id="reasonD" role="status">Tal sammen, og vælg et billede.</div></div><div class="actionsB"><button>Spring over</button></div>';
+ document.body.append(box);box.querySelector('.headB').textContent=k==='trunk'?'Hvor kan billelarver finde dødt træ?':d.question;
+ const close=box.querySelector('button');close.onclick=()=>box.close();box.onclose=()=>box.remove();
+ const options=[[k,d.name],[d.icon,d.alt]];
+ if(Math.random()<.5)options.reverse();
+ for(const [icon,label] of options){
+ const b=document.createElement('button');
+ b.innerHTML='<svg viewBox="0 0 52 42" aria-hidden="true"><use href="#icon-'+icon+'"/></svg>';
+ b.append(label);box.querySelector('#picturesD').append(b);
+ b.onclick=()=>{
+ const ok=icon===k;
+ box.querySelector('#reasonD').textContent=ok?({sticks:'Pindsvinet kan gemme sig under grene og blade.',nettles:'Larverne spiser nældens blade.',nest:'Kassen giver blåmejsen et hulrum til reden.',stones:'Solen varmer stenene, så firbenet kan få varme.',bath:'Spurven kan stå på kanten og drikke af det lave vand.'}[k]||d.clue)+' Kig efter tegn på dyret udenfor.':d.why+' Prøv igen.';
+ if(ok){for(const btn of box.querySelectorAll('#picturesD button'))btn.disabled=true;b.classList.add('goB');close.textContent='Til haven';close.focus()}
+ };
+ }
+ box.showModal()
+}
 function completedRound(){
  const k=state.selected;
  if(!k||state.parked)return;
@@ -482,7 +502,7 @@ function completedRound(){
  const habitat=$('place-'+k);
  sceneFX.sparks(habitat,'#caff98',10);
  sceneFX.play($('title'),[{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'none'}],400);
- if(refocus)($('choices').firstElementChild||$('compareBtn')).focus();
+ if(refocus)($('choices').firstElementChild||$('compareBtn')).focus();ask(k);
 }
 $('more').onclick=()=>{choicePage=(choicePage+1)%Math.ceil((order.length-state.built.length)/3);choices()};
 $('change').onclick=()=>{
@@ -676,7 +696,22 @@ for(const k of order){
  wrap.classList.add('motion');node.insertBefore(wrap,art);wrap.append(art);
 }
 new ResizeObserver(frame).observe($('mural'));frame();render();
-</script><!-- KLASSEMENU --><script>
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#picturesD{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}#picturesD svg{display:block;width:100%;height:min(22dvh,29vw)}#picturesD button{white-space:normal;height:auto;opacity:1}#reasonD{text-align:center}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[21,"Naturværkstedet","../../","🌱","Skab nye levesteder for dyrene.","","Aktivitet",null,null,["Min have","Naturbog","Timer"]];

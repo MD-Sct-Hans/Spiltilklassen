@@ -321,7 +321,7 @@ function stage(phase){
 function feedback(msg='',wrong=false){
  $('feedback').textContent=msg;$('feedback').classList.toggle('wrong',wrong);
 }
-function displayProblem(focus=false){
+function displayProblem(focus=false){s.errorsB=0;
  const p=s.current, e=$('expression');
  e.textContent=p.a+' '+p.op+' '+p.b;
  e.setAttribute('aria-label',p.a+' '+({'+':'plus','−':'minus','×':'gange','÷':'divideret med'}[p.op])+' '+p.b);
@@ -332,12 +332,23 @@ function startRound(){
  if(s.acting)return;
  s.round++;s.correct=0;s.digits='';s.current=getProblem();feedback();
  s.deadline=performance.now()+ROUND_MS;
+ s.practice=!!window.practiceB;
+ document.body.classList.toggle('practiceB',s.practice);
  stage('work');displayProblem(true);
+ $('timer').classList.remove('low');
+ $('timer').setAttribute('aria-label',s.practice?'Uden tid':'Tid tilbage');
+ if(s.practice){
+ clearInterval(clockId);clockId=0;
+ $('timer').textContent='Øvelse';
+ $('phaseHelp').textContent='Uden tid · To fejl giver et tip';
+ return
+ }
  clearInterval(clockId);clockId=setInterval(updateClock,80);updateClock();
 }
 function updateClock(){
  if(document.documentElement.hasAttribute("data-robotpause"))return false;
  if(s.phase!=='work')return false;
+ if(s.practice)return true;
  const left=Math.max(0,s.deadline-performance.now()), whole=Math.ceil(left/1000);
  $('timer').textContent=Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0');
  $('timer').classList.toggle('low',whole<=10);
@@ -354,7 +365,9 @@ function key(k){
 function answer(){
  if(!updateClock()||s.digits==='')return;
  if(Number(s.digits)!==s.current.answer){
-  s.digits='';$('answer').textContent='?';feedback('Prøv igen',true);sceneFX.focus($('answer'),false);return;
+  s.digits='';$('answer').textContent='?';const {a,b,op}=s.current;
+ const tip={'+':a+' + '+b+' · Tæl videre fra '+Math.max(a,b),'−':b+' + □ = '+a,'×':a+' grupper med '+b,'÷':b+' × □ = '+a};
+ feedback(s.practice&&++s.errorsB>=2?'Tip · '+tip[op]:'Prøv igen',true);sceneFX.focus($('answer'),false);return;
  }
  s.energy++;s.correct++;s.total++;stat();s.current=getProblem();displayProblem();feedback('Rigtigt! +1 energi');
  const meter=$('energyNow').parentElement;
@@ -430,7 +443,7 @@ async function attack(i){
  }
  $('resultTitle').focus();
 }
-function reset(){
+function reset(){window.practiceB=false;document.body.classList.remove('practiceB');
  generation++;clearInterval(clockId);clockId=0;
  for(const id of ['guide','confirm'])if($(id).open)$(id).close();
  s=fresh();$('pulse').hidden=true;$('botYou').classList.remove('hit');$('botCpu').classList.remove('hit');
@@ -469,6 +482,8 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock()});
 settings();stage('setup');
+</script><style>.practiceB .time-track{visibility:hidden}.practiceB #timer{font-size:clamp(15px,2.5vh,23px);color:#abf8df}.practiceB #feedback.wrong{color:#ffdc81;font-size:clamp(13px,2.4vh,20px)}</style><script>
+window.ksChoiceB={caption:'Spilform',options:[['kamp','Kamp · 30 sekunder'],['fri','Øvelse uden ur']],current:()=>s.practice?'fri':'kamp',apply:v=>window.practiceB=v==='fri'};
 </script><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
@@ -520,6 +535,7 @@ header,footer{padding:6px 16px}footer{padding-bottom:10px}section{padding:6px 18
  <div class="choices"><h2></h2><div class="tiles" role="group"></div></div>
  <div class="settings"><label hidden><span></span><select></select></label>
  <label hidden id="second"><span></span><select></select></label></div>
+ <label id="modeB" hidden><span></span><select></select></label>
  </section>
  <footer><button id="resume">Fortsæt</button><button id="launch">Start spil →</button></footer>
  </div>
@@ -553,9 +569,16 @@ function choose(index){
  [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
  q('label').hidden=!extra||(id===15&&index===1)||(id===23&&index===0);
  q('#second').hidden=!second||(id===23&&index===0);
+ q('#modeB').hidden=!window.ksChoiceB||(id===16&&index!==4);
 }
 function openMenu(){
  if(box.open)return;
+ if(window.ksChoiceB){
+ const {caption,options,current}=window.ksChoiceB;
+ q('#modeB span').textContent=caption;
+ q('#modeB select').replaceChildren(...options.map(([v,t])=>new Option(t,v)));
+ q('#modeB select').value=current();
+ }
  if(playing&&[22,23].includes(id)&&s.phase==='work'){
  pauseAt=performance.now();document.documentElement.setAttribute('data-robotpause','');
  }
@@ -617,6 +640,7 @@ launch.onclick=()=>{
  }else if(id===7||id===1||j!==original||id===15&&j===1)t?.click();
  if(extra&&!q('label').hidden)change(el(extra),option.value);
  if(second&&!q('#second').hidden)change(el(second),q('#second select').value);
+ if(!q('#modeB').hidden)window.ksChoiceB.apply(q('#modeB select').value);
  if(id===22)el('start').click();
  playing=true;
 };

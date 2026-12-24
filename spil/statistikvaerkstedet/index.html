@@ -72,7 +72,7 @@ body .toolbar{height:auto;min-height:44px}
 <section class="headline"><div><div class="kicker">Find tricket</div><h1 id="challengeQ"></h1><p id="challengeHint"></p></div><div id="step" class="info"></div></section>
 <div class="board compare"><div class="chartBox"><h2>Diagram A</h2><svg id="chartA" role="img"></svg></div><div class="chartBox"><h2>Diagram B</h2><svg id="chartB" role="img"></svg></div></div>
 <div class="options challengeAnswers" id="answers"></div>
-<div class="feedback"><span id="feedback" aria-live="polite">Tal sammen, og vælg så et svar.</span><button id="next" hidden>Næste</button></div>
+<div class="feedback"><span id="feedback" aria-live="polite">Stem i klassen, før I vælger svar.</span><button id="next" hidden>Næste</button></div>
 </main>
 <div id="announce" class="sr" role="status"></div>
 </div>
@@ -136,7 +136,8 @@ function draw(el, labels, vals, cfg={}){
  });
 }
 function refreshChart(){if(view==='vote'){if(closedResult())return;const c=counts(),dots=mode==='dot'&&Math.max(...c)<=35;$('chartTitle').textContent=dots?'Én prik pr. stemme':'Stemmer';draw($('mainChart'),poll.labels,c,{dots,numbered:poll.labels.length>4})}else{
- const {labels,vals,min,max,cut}=levels[round];draw($('chartA'),labels,vals,{min:cut===0?min:0,max,unit:'Antal',step:max===40?(cut===0?2:10):(cut===0?5:15)});draw($('chartB'),labels,vals,{min:cut===1?min:0,max,unit:'Antal',step:max===40?(cut===1?2:10):(cut===1?5:15)});
+ const {labels,vals,min,max,cut}=levels[round];
+ ['A','B'].forEach((v,i)=>$('chart'+v).previousElementSibling.textContent='Diagram '+v+' · '+(cut===i?'↯ ':'● ')+(cut===i?min:0));draw($('chartA'),labels,vals,{min:cut===0?min:0,max,unit:'Antal',step:max===40?(cut===0?2:10):(cut===0?5:15)});draw($('chartB'),labels,vals,{min:cut===1?min:0,max,unit:'Antal',step:max===40?(cut===1?2:10):(cut===1?5:15)});
  }}
 function updateVote(){
  const total=poll.votes.length,hidden=closedResult();
@@ -175,7 +176,20 @@ const levels=[
  {labels:['Morgen','Middag'],vals:[50,55],min:45,max:60,cut:0,q:'Hvad er den rigtige forskel?',hint:'Brug tallene, ikke søjlernes højde.',opts:['5','10','15'],answer:0,why:'55 − 50 = 5. Det ændrer sig ikke, når aksen beskæres.'},
  {labels:['Hold 1','Hold 2'],vals:[48,54],min:45,max:60,cut:1,q:'Hvilket diagram starter ved nul?',hint:'Kig på det nederste tal på hver akse.',opts:['Diagram A','Diagram B','Begge'],answer:0,why:'A starter ved 0. Så svarer hele søjlens højde til antallet.'}
 ];
-function renderRound(){const l=levels[round];solved=false;$('challengeQ').textContent=l.q;$('challengeHint').textContent=l.hint;$('step').textContent=(round+1)+' / '+levels.length;$('feedback').textContent='Tal sammen, og vælg så et svar.';$('next').hidden=true;$('answers').replaceChildren();$('answers').style.setProperty('--n',l.opts.length);l.opts.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{
+let cycleE=0;
+function prepareE(){
+ const side=cycleE%2?0:1,labels=[['Ræv','Ugle'],['Kat','Hund'],['Sol','Måne'],['Blå','Gul']][cycleE%4];
+ const low=34+cycleE%3;
+ const visual={...levels[0],labels,vals:[low,low+2],cut:side,answer:side,why:(side?'B':'A')+' starter ved 30. Forskellen er stadig 2 i begge diagrammer.'};
+ const delta=3+(cycleE+2)%5,first=49+(cycleE+1)%3;
+ const opts=[delta,delta+2,delta+4];opts.push(...opts.splice(0,cycleE%3));
+ levels[0]=visual;
+ levels[1]={...levels[1],labels:['Bus','Tog'],vals:[first,first+delta],cut:1-side,opts:opts.map(String),answer:opts.indexOf(delta),why:(first+delta)+' − '+first+' = '+delta+'. Samme tal i begge diagrammer.'};
+ levels[2]={...levels[2],vals:[48+cycleE%4,55+cycleE%4],cut:side,answer:1-side,why:(side?'A':'B')+' starter ved 0. Hele søjlens højde viser antallet.'};
+ levels[3]={...visual,labels:['Æble','Pære'],vals:[32+cycleE%3,37+cycleE%3],cut:-1,answer:2,why:'Begge akser går fra 0 til 40. Forskellen ser lige stor ud og er 5.'};
+ cycleE++
+}
+function renderRound(){if(round===0)prepareE();const l=levels[round];solved=false;$('challengeQ').textContent=l.q;$('challengeHint').textContent=l.hint;$('step').textContent=(round+1)+' / '+levels.length;$('feedback').textContent='Tal sammen, og vælg så et svar.';$('next').hidden=true;$('answers').replaceChildren();$('answers').style.setProperty('--n',l.opts.length);l.opts.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{
 if(solved)return;if(i!==l.answer){$('feedback').textContent='Prøv igen. '+l.hint;return}
 solved=true;b.classList.add('picked');$('feedback').textContent=l.why;$('next').textContent=round===levels.length-1?'Spil igen':'Næste';$('next').hidden=false;
 };$('answers').append(b)});refreshChart()}

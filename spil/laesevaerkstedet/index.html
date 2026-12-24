@@ -355,18 +355,38 @@ window.addEventListener('resize',()=>{
  const start=readPage*oldSize;oldSize=size;
  if(!$('reader').hidden){stopTalk();readPage=Math.floor(start/size);picked=-1;leaveGame();renderReader()}
 });
+function previewB(draft,ok){
+ if(demoB){demoB=false;ok();return}
+ const d=document.createElement('dialog');d.className='ksB';d.id='listenB';d.setAttribute('aria-label','Tjek lyd');
+ d.innerHTML='<div class="headB">Tjek lyd før læsning</div><div class="bodyB"><p></p><p class="noteB"></p><div></div></div><div class="actionsB"><button>Ret tekst</button><button>Prøvetekst</button><button class="goB">Åbn ordkort</button></div>';
+ const [summary,tip,list]=d.children[1].children;
+ const words=new Set();
+ let count=0;
+ for(const c of draft){
+ const token=document.createElement('span'),sound=canTalk(c.text);
+ if(sound){count++;words.add(key(c.text))}else token.className='missingB';
+ token.textContent=c.text+(sound?'':' (uden lyd)');list.append(token,' ');
+ }
+ summary.textContent=count+' af '+draft.length+' ordkort har lydstøtte på denne enhed.';
+ tip.textContent=words.size<2?'Find ordet kræver to forskellige ord med lyd. Tilføj ord, eller brug prøveteksten.':'Du kan spille Find ordet med '+words.size+' forskellige ord. Ved behov låner spillet ord fra andre sider.';
+ const [back,demo,go]=d.lastChild.children;
+ back.onclick=()=>d.close();go.onclick=()=>{d.close();ok()};
+ demo.onclick=()=>{d.close();const original=draftPages.slice();$('demo').click();draftPages=original;editIndex=0;paintEditor()};
+ d.onclose=()=>d.remove();document.body.append(d);d.showModal()
+}
 $('cards').onclick=()=>{
- cleanDraft();cards=tokens(draftPages.join(' '));
- if(!cards.length){sourceMsg('Der er ingen ordkort at vise. Indsæt noget tekst først.');return}
- readPage=0;picked=-1;leaveGame();view(true);renderReader();
- $('wordGrid').firstElementChild?.focus();
+ cleanDraft();const previousB=sentences,draftB=tokens(draftPages.join(' ')),nextB=sentences;sentences=previousB;
+ if(!draftB.length){sourceMsg('Der er ingen ordkort at vise. Indsæt noget tekst først.');return}
+ previewB(draftB,()=>{sentences=nextB;cards=draftB;readPage=0;picked=-1;leaveGame();view(true);renderReader();
+ $('wordGrid').firstElementChild?.focus()});
 };
 $('editTop').onclick=()=>{
  const isReader=!$('reader').hidden;
  if(isReader){leaveGame();view(false);paintEditor();$('draft').focus()}
  else{stopScan();view(true);renderReader();$('wordGrid').firstElementChild?.focus()}
 };
-$('demo').onclick=()=>{setText(DEMO);sourceMsg('Eksempelteksten er klar.');$('cards').click()};
+let demoB=false;
+$('demo').onclick=()=>{demoB=true;setText(DEMO);sourceMsg('Eksempelteksten er klar.');$('cards').click()};
 $('help').onclick=()=>$('guide').showModal();$('closeHelp').onclick=()=>$('guide').close();
 $('take').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 for(const id of ['camera','file'])$(id).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
@@ -445,7 +465,22 @@ async function scan(file){
  }
 }
 view(false);paintEditor();
-</script><!-- KLASSEMENU --><script>
+</script><style>dialog.ksB{position:fixed;inset:0;margin:auto;padding:0;width:min(720px,94vw);max-width:96vw;max-height:94dvh;border:0;border-radius:22px;background:#fffdf6;color:#143d50;font:600 clamp(16px,2.1vmin,21px)/1.4 system-ui;box-shadow:0 12px 70px #001c3f56;overflow:auto;text-align:left}
+dialog.ksB::backdrop{background:#031d36a6;backdrop-filter:blur(4px)}
+dialog.ksB[open]{display:flex;flex-direction:column}
+.ksB>*{box-sizing:border-box;flex:none;margin:0;padding:14px 20px}
+.ksB .headB{background:linear-gradient(112deg,#105962,#15796d);color:white;font-size:1.13em}
+.ksB .bodyB{flex:auto;overflow:auto;overscroll-behavior:contain;min-height:60px}
+.ksB .actionsB{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#e6f3ef}
+.ksB button,.toolB{cursor:pointer;min-height:42px;padding:7px 13px;border-radius:13px;border:1px solid #a1c9c1;background:#fff;color:#103e4e;font:700 16px/1.2 system-ui;box-shadow:0 2px #a5c5b9;touch-action:manipulation}
+.ksB button.goB{background:#ffd264;border-color:#dfa633;color:#142e40}
+.ksB button:disabled{opacity:.55;cursor:default}
+.ksB button:focus-visible,.toolB:focus-visible{outline:3px solid #dc7820;outline-offset:1px}
+.ksB [hidden]{display:none!important}
+.ksB p{font:inherit;margin:5px 0 12px;color:inherit;overflow-wrap:anywhere}
+.ksB .noteB{border-left:5px solid #128072;padding:8px 12px;background:#e5f4ed;margin:10px 0}
+@media(max-height:500px),(max-width:510px){.ksB>*{padding:9px 12px}.ksB button{padding:5px 8px;font-size:15px}}
+</style><style>#listenB .missingB{color:#7d270d;background:#ffe1b9;border-bottom:2px dashed #aa481f}#listenB .bodyB{overflow-wrap:anywhere;line-height:1.7}</style><!-- KLASSEMENU --><script>
 (()=>{
 'use strict';
 const [id,title,root,icon,hint,selector,label,extra,extraLabel,fixed]=[25,"Læseværkstedet","../../","📖","Vælg en tekst til dine ordkort.","","Start med",null,null,["Egen tekst","Eksempeltekst","Tag foto","Vælg billede"]];
@@ -496,6 +531,7 @@ header,footer{padding:6px 16px}footer{padding-bottom:10px}section{padding:6px 18
  <div class="choices"><h2></h2><div class="tiles" role="group"></div></div>
  <div class="settings"><label hidden><span></span><select></select></label>
  <label hidden id="second"><span></span><select></select></label></div>
+ <label id="modeB" hidden><span></span><select></select></label>
  </section>
  <footer><button id="resume">Fortsæt</button><button id="launch">Start spil →</button></footer>
  </div>
@@ -529,9 +565,16 @@ function choose(index){
  [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
  q('label').hidden=!extra||(id===15&&index===1)||(id===23&&index===0);
  q('#second').hidden=!second||(id===23&&index===0);
+ q('#modeB').hidden=!window.ksChoiceB||(id===16&&index!==4);
 }
 function openMenu(){
  if(box.open)return;
+ if(window.ksChoiceB){
+ const {caption,options,current}=window.ksChoiceB;
+ q('#modeB span').textContent=caption;
+ q('#modeB select').replaceChildren(...options.map(([v,t])=>new Option(t,v)));
+ q('#modeB select').value=current();
+ }
  if(playing&&[22,23].includes(id)&&s.phase==='work'){
  pauseAt=performance.now();document.documentElement.setAttribute('data-robotpause','');
  }
@@ -593,6 +636,7 @@ launch.onclick=()=>{
  }else if(id===7||id===1||j!==original||id===15&&j===1)t?.click();
  if(extra&&!q('label').hidden)change(el(extra),option.value);
  if(second&&!q('#second').hidden)change(el(second),q('#second select').value);
+ if(!q('#modeB').hidden)window.ksChoiceB.apply(q('#modeB select').value);
  if(id===22)el('start').click();
  playing=true;
 };
